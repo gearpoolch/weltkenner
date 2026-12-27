@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { answer, buildRound, Session, matchCapital, level, L, dayOf } from '../src/learn.js';
+import { Exam, answer, buildRound, Session, matchCapital, level, L, dayOf } from '../src/learn.js';
 const mid = () => .5;
 test('neu und richtig: 7 Tage, neu und falsch: morgen', () => {
   assert.equal(answer(null, true, 100, { rnd: mid }).due, 107);
@@ -56,3 +56,15 @@ test('Hauptstädte tippen', () => {
   assert.ok(!matchCapital('Kingston', ['Kingstown'], ['Kingston']));
 });
 test('Tageswechsel folgt der Ortszeit', () => assert.equal(dayOf(new Date(2026, 0, 2, 0, 5)) - dayOf(new Date(2026, 0, 1, 23, 55)), 1));
+test('Test: jede Karte genau einmal, unterbrechen und fortsetzen', () => {
+  const ids = [...Array(46)].map((_, i) => 'x' + i); let st = Exam.fresh(ids), seen = [], n = 0;
+  while (true) { const e = new Exam(st), id = e.next(); if (!id) break; assert.equal(e.next(), id); seen.push(id); e.submit(n++ % 5 !== 0); st = JSON.parse(JSON.stringify(st)); assert.equal(new Exam(st).total, 46); }
+  assert.deepEqual([...seen].sort(), [...ids].sort()); const e = new Exam(st); assert.equal(e.progress(), 1); assert.equal(e.results().filter(r => r.first).length, 36);
+});
+test('Länder benennen: alle Namen gelten, Verwechslungen nicht', async () => {
+  const list = JSON.parse((await import('node:fs')).readFileSync('src/countries.json'));
+  const check = (v, c) => matchCapital(v, [c.name, ...c.names], list.filter(x => x !== c).flatMap(x => [x.name, ...x.names]));
+  for (const c of list) for (const n of [c.name, ...c.names]) for (const o of list) assert.equal(check(n, o), o === c, `${n} bei ${o.name}`);
+  const get = id => list.find(c => c.id === id);
+  assert.ok(check('usa', get('USA'))); assert.ok(check('Rumaenien', get('ROU'))); assert.ok(check('Östereich', get('AUT'))); assert.ok(!check('Iran', get('IRQ'))); assert.ok(!check('Niger', get('NGA')));
+});

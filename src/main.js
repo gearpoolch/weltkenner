@@ -3,7 +3,7 @@ import './style.css';
 import list from './countries.json';
 import { Globe } from './globe.js';
 import { store } from './store.js';
-import { Session, answer, buildRound, dayOf, level, matchCapital, shuffle, NEW_PER_DAY } from './learn.js';
+import { Exam, Session, answer, buildRound, dayOf, level, matchCapital, shuffle, NEW_PER_DAY } from './learn.js';
 
 const REGIONS = {
   welt: { name: 'Ganze Welt', c: [14, 24], deg: 90 },
@@ -76,8 +76,14 @@ function startLine() {
   return s.due ? `${s.due} zu wiederholen` : fresh || !s.seen ? 'Neues entdecken' : 'Freie Übung';
 }
 // Knopf für Neues: immer da, solange es im Bereich Ungesehenes gibt
-const newName = () => (store.me.mode === 'land' ? 'Neue Länder' : 'Neue Hauptstädte');
-function newButton() { const s = stats(store.me.region), n = s.total - s.seen; return `<button class="btn fresh" data-act="more" ${n ? '' : 'hidden'}>${newName()}<small>noch ${n}</small></button>`; }
+const what = () => (store.me.mode === 'stadt' ? 'Hauptstädte' : 'Länder'), newName = () => 'Neue ' + what();
+const examKey = me => me.mode + '.' + me.region;
+function newButton() {
+  const me = store.me, s = stats(me.region), n = s.total - s.seen, t = me.tests[examKey(me)], best = me.best[examKey(me)];
+  if (n && !t) return `<button class="btn fresh" data-act="more">${newName()}<small>noch ${n}</small></button>`;
+  if (t) { const e = new Exam(t); return `<button class="btn fresh" data-act="exam">Test fortsetzen<small>${e.done} von ${e.total}</small></button>`; }
+  return `<button class="btn fresh" data-act="exam">Test: alle ${s.total}<small>${best === undefined ? 'Alles gesehen' : `Bestwert ${best}`}</small></button>`;
+}
 function homeMap() {
   const me = store.me, c = cardsOf(); globe.active = me.region === 'welt' ? null : new Set(pool(me.region).map(x => x.id));
   globe.fill = id => [COL.base, COL.learn, COL.known, COL.firm][level(c[id])]; globe.invalidate();
@@ -98,7 +104,7 @@ function home() {
     <div class="pill glass week" role="img" aria-label="${n} von 4 Lerntagen diese Woche"><span>Woche</span>${[0, 1, 2, 3].map(i => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</div>
     <button class="round glass" data-act="settings" aria-label="Einstellungen">${icon('gear')}</button></header><div class="side">${toggle()}</div>
   <section class="sheet glass">
-    <div class="seg" role="group" aria-label="Was lernen?"><button data-act="mode" data-v="land" aria-pressed="${me.mode === 'land'}">Länder</button><button data-act="mode" data-v="stadt" aria-pressed="${me.mode === 'stadt'}">Hauptstädte</button></div>
+    <div class="seg" role="group" aria-label="Was lernen?"><button data-act="mode" data-v="land" aria-pressed="${me.mode === 'land'}">Finden</button><button data-act="mode" data-v="nenn" aria-pressed="${me.mode === 'nenn'}">Benennen</button><button data-act="mode" data-v="stadt" aria-pressed="${me.mode === 'stadt'}">Hauptstädte</button></div>
     <div class="rail" role="group" aria-label="Region">${Object.entries(REGIONS).map(([k, r]) => { const t = stats(k); return `<button class="tile ${k}" data-act="region" data-v="${k}" aria-pressed="${me.region === k}"><span class="ring" style="--s:${(t.seen / t.total * 100).toFixed(1)}%;--k:${(t.known / t.total * 100).toFixed(1)}%"><em>${t.known}</em></span><b>${r.name}</b><small>von ${t.total}</small></button>`; }).join('')}</div>
     <button class="btn primary big" data-act="start"><b>Runde starten</b><small>${startLine()}</small></button>${newButton()}
   </section>`);
@@ -168,16 +174,27 @@ function label(id, extra, soft) {
 // ---------- Runde ----------
 function start(extraNew = false) {
   const me = store.me, c = cardsOf(), land = me.land;
-  const ids = buildRound(pool(me.region), c, today(), newToday(c, me.region), { extraNew, prefer: id => me.mode === 'stadt' && land[id]?.days ? 1 : 0 });
+  const ids = buildRound(pool(me.region), c, today(), newToday(c, me.region), { extraNew, prefer: id => me.mode !== 'land' && land[id]?.days ? 1 : 0 });
   sess = new Session(ids, id => !c[id]); sess.extraNew = extraNew; next();
   for (const id of ids) if (by.get(id).photo) new Image().src = './fotos/' + by.get(id).photo.file; // Bilder der Runde vorladen, auch für offline
 }
+// Alle Karten des Bereichs einmal abfragen; ein angefangener Test geht dort weiter
+function startExam() {
+  const me = store.me, k = examKey(me), ids = pool(me.region).map(c => c.id), old = me.tests[k];
+  if (old) { old.left = [...new Set(old.left)].filter(id => ids.includes(id) && !(id in old.res)); for (const id in old.res) if (!ids.includes(id)) delete old.res[id]; }
+  me.tests[k] = old?.left.length ? old : Exam.fresh(ids); store.save(); sess = new Exam(me.tests[k]); sess.key = k; next();
+}
+function finishExam() {
+  const me = store.me, good = sess.results().filter(r => r.first).length; sess.old = me.best[sess.key];
+  me.best[sess.key] = Math.max(good, sess.old ?? 0); delete me.tests[sess.key]; store.save(); summary();
+}
+function drill() { const ids = sess.results().filter(r => !r.first).map(r => r.id); sess = new Session(shuffle(ids), () => false); next(); }
 function playTop(prompt, small) {
-  return `<header class="top play ${prompt ? 'glass' : ''}"><div class="bar"><button class="round glass" data-act="quit" aria-label="Runde beenden">${icon('x')}</button><div class="prog glass" role="progressbar" aria-label="Fortschritt der Runde" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(sess.progress() * 100)}"><i style="width:${sess.progress() * 100}%"></i></div>${toggle()}</div>
+  return `<header class="top play ${prompt ? 'glass' : ''}"><div class="bar"><button class="round glass" data-act="quit" aria-label="Runde beenden">${icon('x')}</button><div class="prog glass" role="progressbar" aria-label="Fortschritt der Runde" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(sess.progress() * 100)}"><i style="width:${sess.progress() * 100}%"></i></div>${sess.exam ? `<span class="cnt glass">${sess.done} / ${sess.total}</span>` : ''}${toggle()}</div>
   ${prompt ? `<div class="prompt"><small>${small}</small><h1>${prompt}</h1></div>` : ''}</header>`;
 }
 function next() {
-  run++; const id = sess.next(); if (!id) return summary();
+  run++; const id = sess.next(); if (!id) return sess.exam ? finishExam() : summary();
   const me = store.me, c = by.get(id), R = REGIONS[me.region]; q = { id, done: false };
   globe.clearLabels(); globe.pulse = null; globe.interactive = true;
   if (me.mode === 'land') {
@@ -188,16 +205,17 @@ function next() {
     else globe.flyTo(R.c, { deg: R.deg, ms: 800 });
     say(`Finde auf dem Globus: ${c.name}`);
   } else {
-    const card = me.stadt[id], g = globe.byId.get(id); globe.onTap = null; globe.active = null; globe.focus = id;
+    const card = cardsOf()[id], city = me.mode === 'stadt', g = globe.byId.get(id); globe.onTap = null; globe.active = null; globe.focus = id;
     globe.fill = k => (k === id ? COL.ask : COL.rest);
     let body;
-    if (!card?.days) {
+    if (!sess.exam && !card?.days) {
       const others = shuffle(list.filter(x => x.id !== id && x.continent === c.continent)).sort((a, b) => (b.sub === c.sub) - (a.sub === c.sub));
       q.options = shuffle([c, ...others.slice(0, 3)]);
-      body = `<div class="opts">${q.options.map(o => `<button class="btn" data-act="opt" data-id="${o.id}">${esc(o.capital)}</button>`).join('')}</div>`;
-    } else body = `<form data-form="city"><div class="row"><input name="city" aria-label="Hauptstadt" placeholder="Hauptstadt eintippen" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="done"><button class="btn primary">Prüfen</button></div></form>`;
-    show('ask', playTop() + `<section class="sheet glass"><div class="who">${flag(c, 'lg')}<div><p><span>Welche Hauptstadt gehört zu</span></p><h2>${esc(c.name)}</h2></div></div>${body}<button class="link" data-act="skip">Weiss ich nicht</button></section>`);
-    measure(); globe.flyTo(g.c, { deg: Math.max(4, Math.min(45, g.r * 2.4)), ms: 900 }); say(`Welche Hauptstadt gehört zu: ${c.name}`);
+      body = `<div class="opts">${q.options.map(o => `<button class="btn" data-act="opt" data-id="${o.id}">${esc(city ? o.capital : o.name)}</button>`).join('')}</div>`;
+    } else body = `<form data-form="city"><div class="row"><input name="city" aria-label="${city ? 'Hauptstadt' : 'Name des Landes'}" placeholder="${city ? 'Hauptstadt eintippen' : 'Land eintippen'}" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="done"><button class="btn primary">Prüfen</button></div></form>`;
+    show('ask', playTop() + `<section class="sheet glass">${city ? `<div class="who">${flag(c, 'lg')}<div><p><span>Welche Hauptstadt gehört zu</span></p><h2>${esc(c.name)}</h2></div></div>` : '<h2>Wie heisst dieses Land?</h2>'}${body}<button class="link" data-act="skip">Weiss ich nicht</button></section>`);
+    measure(); globe.pulse = city ? null : { id, t0: performance.now() + 700 };
+    globe.flyTo(g.c, { deg: city ? Math.max(4, Math.min(45, g.r * 2.4)) : Math.max(9, Math.min(48, g.r * 2.8)), ms: 900 }); say(city ? `Welche Hauptstadt gehört zu: ${c.name}` : 'Wie heisst das markierte Land?');
   }
 }
 function askTap(x, y) {
@@ -212,25 +230,41 @@ function resolve(ok, tapped, typed) {
   if (sess.submit(ok)) { cards[id] = answer(cards[id], ok, t, { easy: !multi }); if (isNew) cards[id].born = t; }
   me.days[t] = 1; store.save();
   let detail = '';
-  if (!ok) detail = me.mode === 'land' ? (tapped ? `Angetippt: ${by.get(tapped).name}` : 'Hier liegt es.') : typed ? `Deine Antwort: ${typed}` : tapped ? `${by.get(tapped).capital} gehört zu: ${by.get(tapped).name}` : 'So heisst sie.';
+  if (!ok) detail = me.mode === 'land' ? (tapped ? `Angetippt: ${by.get(tapped).name}` : 'Hier liegt es.') : typed ? `Deine Antwort: ${typed}` : me.mode === 'nenn' ? (tapped ? `Deine Antwort: ${by.get(tapped).name}` : 'So heisst es.') : tapped ? `${by.get(tapped).capital} gehört zu: ${by.get(tapped).name}` : 'So heisst sie.';
+  if (sess.exam && ok) { // im Test geht es nach einer richtigen Antwort von selbst weiter
+    const my = ++run; globe.onTap = null; globe.focus = id; globe.fill = k => (k === id ? COL.right : me.mode === 'land' ? COL.base : COL.rest); globe.invalidate(); say('Richtig');
+    show('reveal', playTop() + `<section class="sheet glass"><div class="who">${flag(c)}<div><h2>${esc(me.mode === 'stadt' ? c.capital : c.name)}</h2></div><div class="verdict ok"><b>${icon('check')}Richtig</b></div></div></section>`);
+    return void setTimeout(() => { if (my === run && screen === 'reveal') next(); }, 850);
+  }
   const verdict = `<div class="verdict ${ok ? 'ok' : 'no'}" ><b>${ok ? icon('check') + 'Richtig' : 'Noch nicht'}</b><span>${esc(ok ? '' : detail)}</span></div>`;
   show('reveal', playTop() + sheet(c, verdict, `<button class="btn primary" data-act="next">Weiter${icon('next')}</button>`));
   globe.onTap = null;
   const colors = { [id]: COL.right }; if (!ok && tapped && me.mode === 'land') colors[tapped] = COL.wrong;
   reveal(id, colors); say(`${ok ? 'Richtig' : 'Noch nicht. ' + detail}. ${c.name}, Hauptstadt ${c.capital}.`);
 }
+const resList = r => `<ul class="res">${[...r].sort((a, b) => a.first - b.first).map(x => `<li><button data-act="info" data-id="${x.id}">${flag(by.get(x.id))}<b>${esc(by.get(x.id).name)}</b><small>${esc(by.get(x.id).capital)}</small><em class="${x.first ? 'ok' : 'no'}">${x.first ? 'gewusst' : 'kommt wieder'}</em></button></li>`).join('')}</ul>`;
+function examSummary() {
+  const r = sess.results(), me = store.me, good = r.filter(x => x.first).length, all = good === r.length, up = sess.old !== undefined && good > sess.old;
+  globe.clearLabels(); globe.active = new Set(r.map(x => x.id)); globe.onTap = null; const ok = new Set(r.filter(x => x.first).map(x => x.id));
+  globe.fill = id => (ok.has(id) ? COL.known : COL.wrong);
+  show('sum', `<header class="top bar"><button class="round glass" data-act="home" aria-label="Schliessen">${icon('x')}</button>${toggle()}</header><section class="sheet glass"><h2>${all ? `Perfekt! Alle ${r.length} richtig` : `${good} von ${r.length} richtig`}</h2>
+  <p class="soft">Test ${REGIONS[me.region].name}: ${Math.floor(good / r.length * 100)} Prozent.${up ? ` Neuer Bestwert, vorher ${sess.old}.` : ''}${all ? '' : ' Was gefehlt hat, kommt morgen wieder.'}</p>
+  ${resList(r)}
+  <div class="row acts"><button class="btn" data-act="exam">Nochmals</button>${all ? '<button class="btn primary" data-act="home">Fertig</button>' : '<button class="btn primary" data-act="drill">Fehler üben</button>'}</div></section>`);
+  measure(); const R = REGIONS[me.region]; globe.flyTo(R.c, { deg: R.deg }); say(`${good} von ${r.length} richtig`);
+}
 function summary() {
+  if (sess.exam) return examSummary();
   const r = sess.results(), me = store.me, c = cardsOf(); if (!r.length) return home();
   const good = r.filter(x => x.first).length, s = stats(me.region);
   const quota = !s.due && newToday(c, me.region) >= NEW_PER_DAY && s.seen < s.total;
-  const rows = [...r].sort((a, b) => a.first - b.first);
   globe.clearLabels(); globe.active = new Set(r.map(x => x.id)); globe.onTap = null;
   globe.fill = id => (r.find(x => x.id === id)?.first ? COL.known : COL.learn);
   show('sum', `<header class="top bar"><button class="round glass" data-act="home" aria-label="Schliessen">${icon('x')}</button>${toggle()}</header><section class="sheet glass"><h2>${good === r.length ? 'Alles gewusst!' : `${good} von ${r.length} auf Anhieb`}</h2>
   <p class="soft">${good === r.length ? 'Die Abstände bis zur nächsten Wiederholung werden länger.' : 'Was noch nicht sass, kommt morgen wieder.'}</p>
-  <ul class="res">${rows.map(x => `<li><button data-act="info" data-id="${x.id}">${flag(by.get(x.id))}<b>${esc(by.get(x.id).name)}</b><small>${esc(by.get(x.id).capital)}</small><em class="${x.first ? 'ok' : 'no'}">${x.first ? 'gewusst' : 'kommt wieder'}</em></button></li>`).join('')}</ul>
+  ${resList(r)}
   ${quota ? `<p class="soft">Für heute hast du ${NEW_PER_DAY} neue gesehen. Wiederholen bringt jetzt am meisten.</p>` : ''}
-  <div class="row acts">${s.seen < s.total ? `<button class="btn" data-act="more">${newName()}</button>` : '<button class="btn" data-act="home">Fertig</button>'}<button class="btn primary" data-act="start">Nächste Runde</button></div></section>`);
+  <div class="row acts">${s.seen < s.total ? `<button class="btn" data-act="more">${newName()}</button>` : '<button class="btn" data-act="exam">Test starten</button>'}<button class="btn primary" data-act="start">Nächste Runde</button></div></section>`);
   measure(); const R = REGIONS[me.region]; globe.flyTo(R.c, { deg: R.deg }); say(`${good} von ${r.length} auf Anhieb gewusst`);
 }
 
@@ -241,7 +275,8 @@ function settings() {
   show('settings', `<header class="top bar"><button class="round glass" data-act="home" aria-label="Schliessen">${icon('x')}</button></header><section class="sheet glass"><h2>Einstellungen</h2>
   <p class="soft">Lernstand und Eselsbrücken liegen nur auf diesem Gerät. Eine Sicherung schützt sie, falls Safari die Daten löscht.</p>
   <div class="stack"><button class="btn" data-act="export">Sicherung speichern</button><button class="btn" data-act="import">Sicherung einlesen</button><button class="btn danger" data-act="kill">Profil «${esc(store.me.name)}» löschen</button></div>
-  <details><summary>So lernt die App</summary><p>Falsches kommt nach vier anderen Ländern wieder und am nächsten Tag nochmals. Was du weisst, kommt in wachsenden Abständen: 1, 3, 7, 16, 35, 80 und 180 Tage. Als gelernt gilt, was du an drei verschiedenen Tagen richtig hattest.</p></details>
+  <details><summary>So lernt die App</summary><p>Falsches kommt nach vier anderen Ländern wieder und am nächsten Tag nochmals. Was du weisst, kommt in wachsenden Abständen: 1, 3, 7, 16, 35, 80 und 180 Tage. Als gelernt gilt, was du an drei verschiedenen Tagen richtig hattest. Finden, Benennen und Hauptstädte haben je einen eigenen Lernstand.</p></details>
+  <details><summary>So geht der Test</summary><p>Hast du in einem Bereich alles gesehen, kannst du den Test starten. Jedes Land kommt genau einmal, ohne Auswahl zum Antippen. Du kannst jederzeit schliessen und später weitermachen.</p></details>
   <details><summary>Daten und Lizenzen</summary><p>Karte: Natural Earth (gemeinfrei). Satellitenbild: NASA Blue Marble (gemeinfrei), eingefärbt. Flaggen: flag-icons (MIT). Fotos: Wikimedia Commons, zugeschnitten; Urheber und Lizenz stehen beim Bild. Funfacts: geprüft mit Wikipedia. Schrift: Figtree (OFL). Länderliste: world-countries (ODbL). Die Karte zeigt Grenzen vereinfacht; umstrittene Gebiete folgen der UNO-Sicht. Kosovo, Palästina, Taiwan und der Vatikan werden als eigene Länder abgefragt.</p></details></section>`);
   measure();
 }
@@ -261,7 +296,7 @@ const acts = {
   pick: b => { store.select(b.dataset.id); home(); }, profiles, home, settings, import: doImport, export: doExport,
   mode: b => { store.me.mode = b.dataset.v; store.save(); home(); }, region: b => setRegion(b.dataset.v),
   style: b => { const me = store.me; me.map = mapStyle() === 'karte' ? 'satellit' : 'karte'; store.save(); globe.setStyle(me.map); b.outerHTML = toggle(); ui.querySelector('[data-act=style]').focus({ preventScroll: true }); },
-  start: () => start(), more: () => start(true), next, skip: () => resolve(false), quit: () => (sess?.results().length ? summary() : home()),
+  start: () => start(), more: () => start(true), next, skip: () => resolve(false), exam: startExam, drill, quit: () => (sess?.exam ? home() : sess?.results().length ? summary() : home()),
   opt: b => resolve(b.dataset.id === q.id, b.dataset.id === q.id ? null : b.dataset.id),
   info: b => info(b.dataset.id, summary), back: () => (back || home)(),
   fact: b => { const f = $('#fact'); f.hidden = !f.hidden; b.setAttribute('aria-expanded', !f.hidden); f.parentElement.classList.toggle('open', !f.hidden); if (!f.hidden) f.parentElement.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); },
@@ -277,7 +312,9 @@ ui.addEventListener('submit', e => {
   if (f.dataset.form === 'memo') closeMemo();
   if (f.dataset.form === 'city') {
     const v = f.city.value.trim(); if (!v) return; const c = by.get(q.id); document.activeElement?.blur();
-    resolve(matchCapital(v, [c.capital, ...c.alias], list.filter(x => x.id !== c.id && !c.alias.includes(x.capital)).map(x => x.capital)), null, v);
+    const rest = list.filter(x => x.id !== c.id);
+    resolve(store.me.mode === 'nenn' ? matchCapital(v, [c.name, ...c.names], rest.flatMap(x => [x.name, ...x.names]))
+      : matchCapital(v, [c.capital, ...c.alias], rest.filter(x => !c.alias.includes(x.capital)).map(x => x.capital)), null, v);
   }
 });
 ui.addEventListener('input', e => { const t = e.target; if (!t.dataset.note) return; const n = store.me.notes; if (t.value.trim()) n[t.dataset.note] = t.value; else delete n[t.dataset.note]; store.save(); });

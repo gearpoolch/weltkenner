@@ -78,6 +78,18 @@ export class Session {
   results() { return [...this.state].filter(([, s]) => s.first !== null).map(([id, s]) => ({ id, first: s.first, open: s.need > 0 })); }
 }
 
+// Test: jede Karte genau einmal, ohne Wiederholung. state wird gespeichert, damit man später weitermachen kann.
+export class Exam {
+  constructor(state) { this.exam = true; this.state = state; }
+  static fresh(ids, rnd = Math.random) { return { left: shuffle(ids, rnd), res: {} }; }
+  get done() { return Object.keys(this.state.res).length; }
+  get total() { return this.done + this.state.left.length; }
+  next() { return this.state.left[0] ?? null; }
+  submit(correct) { this.state.res[this.state.left.shift()] = correct ? 1 : 0; return true; }
+  progress() { return this.total ? this.done / this.total : 1; }
+  results() { return Object.entries(this.state.res).map(([id, ok]) => ({ id, first: !!ok })); }
+}
+
 const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ø/g, 'o').replace(/ß/g, 'ss').replace(/ı/g, 'i').replace(/\bsankt\b|\bsaint\b/g, 'st').replace(/[^a-z0-9]/g, '');
 const dist = (a, b) => { // Damerau-Levenshtein (Buchstabendreher zählt als ein Fehler)
   const d = Array.from({ length: a.length + 1 }, (_, i) => [i]); for (let j = 1; j <= b.length; j++) d[0][j] = j;

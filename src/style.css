@@ -89,3 +89,4 @@ details{font-size:15px;line-height:1.45}summary{font-weight:700;padding:6px 0;cu
 .side{position:absolute;top:calc(env(safe-area-inset-top) + 64px);right:max(14px,calc(50% - 246px))}
 
 .same .sheet{animation:none}
+.cnt{height:44px;border-radius:22px;padding:0 13px;display:grid;place-items:center;font-weight:700;font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}.play.glass .cnt{background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0 4px}.play.glass .cnt::before{display:none}.who .verdict{margin-left:auto}
