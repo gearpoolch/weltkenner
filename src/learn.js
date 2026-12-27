@@ -25,14 +25,15 @@ export const level = c => !c ? 0 : c.days >= 3 && c.iv >= 35 ? 3 : c.days >= 3 ?
 // Runde zusammenstellen. pool: [{id, sub}], cards: Map-artiges Objekt
 export function buildRound(pool, cards, today, newToday, { rnd = Math.random, prefer = () => 0, extraNew = false } = {}) {
   const due = pool.filter(p => cards[p.id] && cards[p.id].due <= today).sort((a, b) => cards[a.id].due - cards[b.id].due);
-  const list = due.slice(0, ROUND);
-  let quota = due.length > DUE_STOP ? 0 : extraNew ? ROUND : Math.max(0, NEW_PER_DAY - newToday);
+  const list = extraNew ? [] : due.slice(0, ROUND); // ausdrücklich Neues gewünscht: Fälliges füllt nur auf
+  let quota = extraNew ? ROUND : due.length > DUE_STOP ? 0 : Math.max(0, NEW_PER_DAY - newToday);
   // Neues aus einer Teilregion: möglichst dort weitermachen, wo schon begonnen wurde
   const fresh = pool.filter(p => !cards[p.id]), subs = [...new Set(fresh.map(p => p.sub))];
   const started = s => pool.some(p => p.sub === s && cards[p.id]);
   const order = shuffle(subs, rnd).sort((a, b) => started(b) - started(a));
   const neu = order.flatMap(s => shuffle(fresh.filter(p => p.sub === s), rnd).sort((a, b) => prefer(b.id) - prefer(a.id)));
   while (list.length < ROUND && quota > 0 && neu.length) { list.push(neu.shift()); quota--; }
+  if (extraNew) list.push(...due.slice(0, ROUND - list.length));
   if (list.length < ROUND) {
     const weak = pool.filter(p => cards[p.id] && !list.includes(p)).sort((a, b) => cards[a.id].s - cards[b.id].s || cards[b.id].lapses - cards[a.id].lapses || cards[a.id].last - cards[b.id].last);
     list.push(...weak.slice(0, ROUND - list.length));

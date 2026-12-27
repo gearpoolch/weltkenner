@@ -43,6 +43,13 @@ test('ausgeschöpftes Tageslimit sperrt keinen Bereich', () => {
   assert.equal(buildRound(pool, {}, 10, 15).length, 10); assert.equal(buildRound(pool, {}, 10, 99).length, 10);
   assert.equal(buildRound(pool.slice(0, 3), {}, 10, 15).length, 3);
 });
+test('Knopf für Neues: nur Ungesehenes, auch wenn viel fällig ist; Rest wird aufgefüllt', () => {
+  const pool = [...Array(60)].map((_, i) => ({ id: 'c' + i, sub: 's' })), cards = {};
+  for (let i = 0; i < 45; i++) cards['c' + i] = { s: 1, due: 5, lapses: 1, days: 0, last: 4 };
+  assert.ok(buildRound(pool, cards, 10, 15, { extraNew: true }).every(id => !cards[id]));
+  const r = buildRound(pool.slice(0, 48), cards, 10, 15, { extraNew: true });
+  assert.equal(r.length, 10); assert.equal(new Set(r).size, 10); assert.equal(r.filter(id => !cards[id]).length, 3);
+});
 test('Hauptstädte tippen', () => {
   assert.ok(matchCapital('bogota', ['Bogotá'])); assert.ok(matchCapital('St Georges', ["Saint George's"])); assert.ok(matchCapital('Kopenhaagn', ['Kopenhagen']));
   assert.ok(!matchCapital('Rim', ['Rom'])); assert.ok(!matchCapital('', ['Rom'])); assert.ok(!matchCapital('Budapest', ['Bukarest'], ['Budapest']));

@@ -38,7 +38,7 @@ button:active{transform:scale(.96)}
 .btn{min-height:52px;border-radius:26px;padding:0 18px;font-weight:700;font-size:18px;background:var(--fill);display:flex;align-items:center;justify-content:center;gap:7px}
 .btn.primary{background:var(--yellow);color:var(--ink);box-shadow:0 6px 18px rgba(255,190,0,.32)}
 .btn.big{justify-content:space-between;min-height:58px;border-radius:29px;padding:0 22px;font-size:20px}.btn.big small{font-size:15px;font-weight:400;color:var(--ink)}
-.btn.danger{background:var(--orange)}.acts .btn{flex:1}
+.btn[hidden]{display:none}.btn.fresh{justify-content:space-between;padding:0 22px}.btn.fresh small{font-size:15px;font-weight:400}.btn.danger{background:var(--orange)}.acts .btn{flex:1;padding:0 8px;white-space:nowrap}.btn.big,.btn.fresh{white-space:nowrap}
 .link{color:var(--soft);font-size:15px;font-weight:700;min-height:44px;margin:-6px auto -8px;padding:0 14px}
 input,textarea{user-select:text;-webkit-user-select:text}
 input{flex:1;min-width:0;height:52px;border-radius:26px;padding:0 18px;font-size:18px;background:var(--fill);}

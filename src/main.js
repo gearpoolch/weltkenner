@@ -73,8 +73,11 @@ const newToday = (c, r) => pool(r).filter(x => c[x.id]?.born === today()).length
 function week(me) { const t = today(), mon = t - ((t + 3) % 7); return [0, 1, 2, 3, 4, 5, 6].map(i => ({ on: !!me.days[mon + i], now: mon + i === t, l: 'MDMDFSS'[i] })); }
 function startLine() {
   const me = store.me, c = cardsOf(), s = stats(me.region), fresh = Math.min(s.total - s.seen, Math.max(0, NEW_PER_DAY - newToday(c, me.region)));
-  return s.due ? `${s.due} ${s.due === 1 ? 'Wiederholung' : 'Wiederholungen'} fällig` : fresh || !s.seen ? 'Neues entdecken' : 'Freie Übung';
+  return s.due ? `${s.due} zu wiederholen` : fresh || !s.seen ? 'Neues entdecken' : 'Freie Übung';
 }
+// Knopf für Neues: immer da, solange es im Bereich Ungesehenes gibt
+const newName = () => (store.me.mode === 'land' ? 'Neue Länder' : 'Neue Hauptstädte');
+function newButton() { const s = stats(store.me.region), n = s.total - s.seen; return `<button class="btn fresh" data-act="more" ${n ? '' : 'hidden'}>${newName()}<small>noch ${n}</small></button>`; }
 function homeMap() {
   const me = store.me, c = cardsOf(); globe.active = me.region === 'welt' ? null : new Set(pool(me.region).map(x => x.id));
   globe.fill = id => [COL.base, COL.learn, COL.known, COL.firm][level(c[id])]; globe.invalidate();
@@ -84,7 +87,7 @@ function homeMap() {
 function setRegion(r) {
   store.me.region = r; store.save();
   for (const b of ui.querySelectorAll('.tile')) b.setAttribute('aria-pressed', b.dataset.v === r);
-  ui.querySelector('[data-act=start] small').textContent = startLine(); homeMap();
+  ui.querySelector('[data-act=start] small').textContent = startLine(); ui.querySelector('.fresh').outerHTML = newButton(); measure(); homeMap();
 }
 function home() {
   const me = store.me; if (!me) return profiles();
@@ -97,7 +100,7 @@ function home() {
   <section class="sheet glass">
     <div class="seg" role="group" aria-label="Was lernen?"><button data-act="mode" data-v="land" aria-pressed="${me.mode === 'land'}">Länder</button><button data-act="mode" data-v="stadt" aria-pressed="${me.mode === 'stadt'}">Hauptstädte</button></div>
     <div class="rail" role="group" aria-label="Region">${Object.entries(REGIONS).map(([k, r]) => { const t = stats(k); return `<button class="tile ${k}" data-act="region" data-v="${k}" aria-pressed="${me.region === k}"><span class="ring" style="--s:${(t.seen / t.total * 100).toFixed(1)}%;--k:${(t.known / t.total * 100).toFixed(1)}%"><em>${t.known}</em></span><b>${r.name}</b><small>von ${t.total}</small></button>`; }).join('')}</div>
-    <button class="btn primary big" data-act="start"><b>Runde starten</b><small>${startLine()}</small></button>
+    <button class="btn primary big" data-act="start"><b>Runde starten</b><small>${startLine()}</small></button>${newButton()}
   </section>`);
   measure(); globe.interactive = true; globe.onTap = homeTap; homeMap();
 }
@@ -227,7 +230,7 @@ function summary() {
   <p class="soft">${good === r.length ? 'Die Abstände bis zur nächsten Wiederholung werden länger.' : 'Was noch nicht sass, kommt morgen wieder.'}</p>
   <ul class="res">${rows.map(x => `<li><button data-act="info" data-id="${x.id}">${flag(by.get(x.id))}<b>${esc(by.get(x.id).name)}</b><small>${esc(by.get(x.id).capital)}</small><em class="${x.first ? 'ok' : 'no'}">${x.first ? 'gewusst' : 'kommt wieder'}</em></button></li>`).join('')}</ul>
   ${quota ? `<p class="soft">Für heute hast du ${NEW_PER_DAY} neue gesehen. Wiederholen bringt jetzt am meisten.</p>` : ''}
-  <div class="row acts"><button class="btn" data-act="${quota ? 'more' : 'home'}">${quota ? 'Trotzdem Neues' : 'Fertig'}</button><button class="btn primary" data-act="start">Nächste Runde</button></div></section>`);
+  <div class="row acts">${s.seen < s.total ? `<button class="btn" data-act="more">${newName()}</button>` : '<button class="btn" data-act="home">Fertig</button>'}<button class="btn primary" data-act="start">Nächste Runde</button></div></section>`);
   measure(); const R = REGIONS[me.region]; globe.flyTo(R.c, { deg: R.deg }); say(`${good} von ${r.length} auf Anhieb gewusst`);
 }
 
