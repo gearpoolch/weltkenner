@@ -1,0 +1,3350 @@
+[
+ {
+  "id": "AFG",
+  "iso2": "af",
+  "num": "004",
+  "continent": "asien",
+  "sub": "Southern Asia",
+  "name": "Afghanistan",
+  "capitalEn": "Kabul",
+  "lat": 33,
+  "lon": 65,
+  "landlocked": true,
+  "borders": [
+   "IRN",
+   "PAK",
+   "TKM",
+   "UZB",
+   "TJK",
+   "CHN"
+  ]
+ },
+ {
+  "id": "AGO",
+  "iso2": "ao",
+  "num": "024",
+  "continent": "afrika",
+  "sub": "Middle Africa",
+  "name": "Angola",
+  "capitalEn": "Luanda",
+  "lat": -12.5,
+  "lon": 18.5,
+  "landlocked": false,
+  "borders": [
+   "COG",
+   "COD",
+   "ZMB",
+   "NAM"
+  ]
+ },
+ {
+  "id": "ALB",
+  "iso2": "al",
+  "num": "008",
+  "continent": "europa",
+  "sub": "Southeast Europe",
+  "name": "Albanien",
+  "capitalEn": "Tirana",
+  "lat": 41,
+  "lon": 20,
+  "landlocked": false,
+  "borders": [
+   "MNE",
+   "GRC",
+   "MKD",
+   "XKX"
+  ]
+ },
+ {
+  "id": "AND",
+  "iso2": "ad",
+  "num": "020",
+  "continent": "europa",
+  "sub": "Southern Europe",
+  "name": "Andorra",
+  "capitalEn": "Andorra la Vella",
+  "lat": 42.5,
+  "lon": 1.5,
+  "landlocked": true,
+  "borders": [
+   "FRA",
+   "ESP"
+  ]
+ },
+ {
+  "id": "ARE",
+  "iso2": "ae",
+  "num": "784",
+  "continent": "asien",
+  "sub": "Western Asia",
+  "name": "Vereinigte Arabische Emirate",
+  "capitalEn": "Abu Dhabi",
+  "lat": 24,
+  "lon": 54,
+  "landlocked": false,
+  "borders": [
+   "OMN",
+   "SAU"
+  ]
+ },
+ {
+  "id": "ARG",
+  "iso2": "ar",
+  "num": "032",
+  "continent": "suedamerika",
+  "sub": "South America",
+  "name": "Argentinien",
+  "capitalEn": "Buenos Aires",
+  "lat": -34,
+  "lon": -64,
+  "landlocked": false,
+  "borders": [
+   "BOL",
+   "BRA",
+   "CHL",
+   "PRY",
+   "URY"
+  ]
+ },
+ {
+  "id": "ARM",
+  "iso2": "am",
+  "num": "051",
+  "continent": "asien",
+  "sub": "Western Asia",
+  "name": "Armenien",
+  "capitalEn": "Yerevan",
+  "lat": 40,
+  "lon": 45,
+  "landlocked": true,
+  "borders": [
+   "AZE",
+   "GEO",
+   "IRN",
+   "TUR"
+  ]
+ },
+ {
+  "id": "ATG",
+  "iso2": "ag",
+  "num": "028",
+  "continent": "nordamerika",
+  "sub": "Caribbean",
+  "name": "Antigua und Barbuda",
+  "capitalEn": "Saint John's",
+  "lat": 17.05,
+  "lon": -61.8,
+  "landlocked": false,
+  "borders": []
+ },
+ {
+  "id": "AUS",
+  "iso2": "au",
+  "num": "036",
+  "continent": "ozeanien",
+  "sub": "Australia and New Zealand",
+  "name": "Australien",
+  "capitalEn": "Canberra",
+  "lat": -27,
+  "lon": 133,
+  "landlocked": false,
+  "borders": []
+ },
+ {
+  "id": "AUT",
+  "iso2": "at",
+  "num": "040",
+  "continent": "europa",
+  "sub": "Central Europe",
+  "name": "Österreich",
+  "capitalEn": "Vienna",
+  "lat": 47.33333333,
+  "lon": 13.33333333,
+  "landlocked": true,
+  "borders": [
+   "CZE",
+   "DEU",
+   "HUN",
+   "ITA",
+   "LIE",
+   "SVK",
+   "SVN",
+   "CHE"
+  ]
+ },
+ {
+  "id": "AZE",
+  "iso2": "az",
+  "num": "031",
+  "continent": "asien",
+  "sub": "Western Asia",
+  "name": "Aserbaidschan",
+  "capitalEn": "Baku",
+  "lat": 40.5,
+  "lon": 47.5,
+  "landlocked": true,
+  "borders": [
+   "ARM",
+   "GEO",
+   "IRN",
+   "RUS",
+   "TUR"
+  ]
+ },
+ {
+  "id": "BDI",
+  "iso2": "bi",
+  "num": "108",
+  "continent": "afrika",
+  "sub": "Eastern Africa",
+  "name": "Burundi",
+  "capitalEn": "Gitega",
+  "lat": -3.5,
+  "lon": 30,
+  "landlocked": true,
+  "borders": [
+   "COD",
+   "RWA",
+   "TZA"
+  ]
+ },
+ {
+  "id": "BEL",
+  "iso2": "be",
+  "num": "056",
+  "continent": "europa",
+  "sub": "Western Europe",
+  "name": "Belgien",
+  "capitalEn": "Brussels",
+  "lat": 50.83333333,
+  "lon": 4,
+  "landlocked": false,
+  "borders": [
+   "FRA",
+   "DEU",
+   "LUX",
+   "NLD"
+  ]
+ },
+ {
+  "id": "BEN",
+  "iso2": "bj",
+  "num": "204",
+  "continent": "afrika",
+  "sub": "Western Africa",
+  "name": "Benin",
+  "capitalEn": "Porto-Novo",
+  "lat": 9.5,
+  "lon": 2.25,
+  "landlocked": false,
+  "borders": [
+   "BFA",
+   "NER",
+   "NGA",
+   "TGO"
+  ]
+ },
+ {
+  "id": "BFA",
+  "iso2": "bf",
+  "num": "854",
+  "continent": "afrika",
+  "sub": "Western Africa",
+  "name": "Burkina Faso",
+  "capitalEn": "Ouagadougou",
+  "lat": 13,
+  "lon": -2,
+  "landlocked": true,
+  "borders": [
+   "BEN",
+   "CIV",
+   "GHA",
+   "MLI",
+   "NER",
+   "TGO"
+  ]
+ },
+ {
+  "id": "BGD",
+  "iso2": "bd",
+  "num": "050",
+  "continent": "asien",
+  "sub": "Southern Asia",
+  "name": "Bangladesch",
+  "capitalEn": "Dhaka",
+  "lat": 24,
+  "lon": 90,
+  "landlocked": false,
+  "borders": [
+   "MMR",
+   "IND"
+  ]
+ },
+ {
+  "id": "BGR",
+  "iso2": "bg",
+  "num": "100",
+  "continent": "europa",
+  "sub": "Southeast Europe",
+  "name": "Bulgarien",
+  "capitalEn": "Sofia",
+  "lat": 43,
+  "lon": 25,
+  "landlocked": false,
+  "borders": [
+   "GRC",
+   "MKD",
+   "ROU",
+   "SRB",
+   "TUR"
+  ]
+ },
+ {
+  "id": "BHR",
+  "iso2": "bh",
+  "num": "048",
+  "continent": "asien",
+  "sub": "Western Asia",
+  "name": "Bahrain",
+  "capitalEn": "Manama",
+  "lat": 26,
+  "lon": 50.55,
+  "landlocked": false,
+  "borders": []
+ },
+ {
+  "id": "BHS",
+  "iso2": "bs",
+  "num": "044",
+  "continent": "nordamerika",
+  "sub": "Caribbean",
+  "name": "Bahamas",
+  "capitalEn": "Nassau",
+  "lat": 24.25,
+  "lon": -76,
+  "landlocked": false,
+  "borders": []
+ },
+ {
+  "id": "BIH",
+  "iso2": "ba",
+  "num": "070",
+  "continent": "europa",
+  "sub": "Southeast Europe",
+  "name": "Bosnien und Herzegowina",
+  "capitalEn": "Sarajevo",
+  "lat": 44,
+  "lon": 18,
+  "landlocked": false,
+  "borders": [
+   "HRV",
+   "MNE",
+   "SRB"
+  ]
+ },
+ {
+  "id": "BLR",
+  "iso2": "by",
+  "num": "112",
+  "continent": "europa",
+  "sub": "Eastern Europe",
+  "name": "Belarus",
+  "capitalEn": "Minsk",
+  "lat": 53,
+  "lon": 28,
+  "landlocked": true,
+  "borders": [
+   "LVA",
+   "LTU",
+   "POL",
+   "RUS",
+   "UKR"
+  ]
+ },
+ {
+  "id": "BLZ",
+  "iso2": "bz",
+  "num": "084",
+  "continent": "nordamerika",
+  "sub": "Central America",
+  "name": "Belize",
+  "capitalEn": "Belmopan",
+  "lat": 17.25,
+  "lon": -88.75,
+  "landlocked": false,
+  "borders": [
+   "GTM",
+   "MEX"
+  ]
+ },
+ {
+  "id": "BOL",
+  "iso2": "bo",
+  "num": "068",
+  "continent": "suedamerika",
+  "sub": "South America",
+  "name": "Bolivien",
+  "capitalEn": "Sucre",
+  "lat": -17,
+  "lon": -65,
+  "landlocked": true,
+  "borders": [
+   "ARG",
+   "BRA",
+   "CHL",
+   "PRY",
+   "PER"
+  ]
+ },
+ {
+  "id": "BRA",
+  "iso2": "br",
+  "num": "076",
+  "continent": "suedamerika",
+  "sub": "South America",
+  "name": "Brasilien",
+  "capitalEn": "Brasília",
+  "lat": -10,
+  "lon": -55,
+  "landlocked": false,
+  "borders": [
+   "ARG",
+   "BOL",
+   "COL",
+   "GUY",
+   "PRY",
+   "PER",
+   "SUR",
+   "URY",
+   "VEN"
+  ]
+ },
+ {
+  "id": "BRB",
+  "iso2": "bb",
+  "num": "052",
+  "continent": "nordamerika",
+  "sub": "Caribbean",
+  "name": "Barbados",
+  "capitalEn": "Bridgetown",
+  "lat": 13.16666666,
+  "lon": -59.53333333,
+  "landlocked": false,
+  "borders": []
+ },
+ {
+  "id": "BRN",
+  "iso2": "bn",
+  "num": "096",
+  "continent": "asien",
+  "sub": "South-Eastern Asia",
+  "name": "Brunei",
+  "capitalEn": "Bandar Seri Begawan",
+  "lat": 4.5,
+  "lon": 114.66666666,
+  "landlocked": false,
+  "borders": [
+   "MYS"
+  ]
+ },
+ {
+  "id": "BTN",
+  "iso2": "bt",
+  "num": "064",
+  "continent": "asien",
+  "sub": "Southern Asia",
+  "name": "Bhutan",
+  "capitalEn": "Thimphu",
+  "lat": 27.5,
+  "lon": 90.5,
+  "landlocked": true,
+  "borders": [
+   "CHN",
+   "IND"
+  ]
+ },
+ {
+  "id": "BWA",
+  "iso2": "bw",
+  "num": "072",
+  "continent": "afrika",
+  "sub": "Southern Africa",
+  "name": "Botswana",
+  "capitalEn": "Gaborone",
+  "lat": -22,
+  "lon": 24,
+  "landlocked": true,
+  "borders": [
+   "NAM",
+   "ZAF",
+   "ZMB",
+   "ZWE"
+  ]
+ },
+ {
+  "id": "CAF",
+  "iso2": "cf",
+  "num": "140",
+  "continent": "afrika",
+  "sub": "Middle Africa",
+  "name": "Zentralafrikanische Republik",
+  "capitalEn": "Bangui",
+  "lat": 7,
+  "lon": 21,
+  "landlocked": true,
+  "borders": [
+   "CMR",
+   "TCD",
+   "COD",
+   "COG",
+   "SSD",
+   "SDN"
+  ]
+ },
+ {
+  "id": "CAN",
+  "iso2": "ca",
+  "num": "124",
+  "continent": "nordamerika",
+  "sub": "North America",
+  "name": "Kanada",
+  "capitalEn": "Ottawa",
+  "lat": 60,
+  "lon": -95,
+  "landlocked": false,
+  "borders": [
+   "USA"
+  ]
+ },
+ {
+  "id": "CHE",
+  "iso2": "ch",
+  "num": "756",
+  "continent": "europa",
+  "sub": "Western Europe",
+  "name": "Schweiz",
+  "capitalEn": "Bern",
+  "lat": 47,
+  "lon": 8,
+  "landlocked": true,
+  "borders": [
+   "AUT",
+   "FRA",
+   "ITA",
+   "LIE",
+   "DEU"
+  ]
+ },
+ {
+  "id": "CHL",
+  "iso2": "cl",
+  "num": "152",
+  "continent": "suedamerika",
+  "sub": "South America",
+  "name": "Chile",
+  "capitalEn": "Santiago",
+  "lat": -30,
+  "lon": -71,
+  "landlocked": false,
+  "borders": [
+   "ARG",
+   "BOL",
+   "PER"
+  ]
+ },
+ {
+  "id": "CHN",
+  "iso2": "cn",
+  "num": "156",
+  "continent": "asien",
+  "sub": "Eastern Asia",
+  "name": "China",
+  "capitalEn": "Beijing",
+  "lat": 35,
+  "lon": 105,
+  "landlocked": false,
+  "borders": [
+   "AFG",
+   "BTN",
+   "MMR",
+   "IND",
+   "KAZ",
+   "NPL",
+   "PRK",
+   "KGZ",
+   "LAO",
+   "MNG",
+   "PAK",
+   "RUS",
+   "TJK",
+   "VNM"
+  ]
+ },
+ {
+  "id": "CIV",
+  "iso2": "ci",
+  "num": "384",
+  "continent": "afrika",
+  "sub": "Western Africa",
+  "name": "Côte d'Ivoire",
+  "capitalEn": "Yamoussoukro",
+  "lat": 8,
+  "lon": -5,
+  "landlocked": false,
+  "borders": [
+   "BFA",
+   "GHA",
+   "GIN",
+   "LBR",
+   "MLI"
+  ]
+ },
+ {
+  "id": "CMR",
+  "iso2": "cm",
+  "num": "120",
+  "continent": "afrika",
+  "sub": "Middle Africa",
+  "name": "Kamerun",
+  "capitalEn": "Yaoundé",
+  "lat": 6,
+  "lon": 12,
+  "landlocked": false,
+  "borders": [
+   "CAF",
+   "TCD",
+   "COG",
+   "GNQ",
+   "GAB",
+   "NGA"
+  ]
+ },
+ {
+  "id": "COD",
+  "iso2": "cd",
+  "num": "180",
+  "continent": "afrika",
+  "sub": "Middle Africa",
+  "name": "Kongo (Dem. Rep.)",
+  "capitalEn": "Kinshasa",
+  "lat": 0,
+  "lon": 25,
+  "landlocked": false,
+  "borders": [
+   "AGO",
+   "BDI",
+   "CAF",
+   "COG",
+   "RWA",
+   "SSD",
+   "TZA",
+   "UGA",
+   "ZMB"
+  ]
+ },
+ {
+  "id": "COG",
+  "iso2": "cg",
+  "num": "178",
+  "continent": "afrika",
+  "sub": "Middle Africa",
+  "name": "Kongo",
+  "capitalEn": "Brazzaville",
+  "lat": -1,
+  "lon": 15,
+  "landlocked": false,
+  "borders": [
+   "AGO",
+   "CMR",
+   "CAF",
+   "COD",
+   "GAB"
+  ]
+ },
+ {
+  "id": "COL",
+  "iso2": "co",
+  "num": "170",
+  "continent": "suedamerika",
+  "sub": "South America",
+  "name": "Kolumbien",
+  "capitalEn": "Bogotá",
+  "lat": 4,
+  "lon": -72,
+  "landlocked": false,
+  "borders": [
+   "BRA",
+   "ECU",
+   "PAN",
+   "PER",
+   "VEN"
+  ]
+ },
+ {
+  "id": "COM",
+  "iso2": "km",
+  "num": "174",
+  "continent": "afrika",
+  "sub": "Eastern Africa",
+  "name": "Komoren",
+  "capitalEn": "Moroni",
+  "lat": -12.16666666,
+  "lon": 44.25,
+  "landlocked": false,
+  "borders": []
+ },
+ {
+  "id": "CPV",
+  "iso2": "cv",
+  "num": "132",
+  "continent": "afrika",
+  "sub": "Western Africa",
+  "name": "Kap Verde",
+  "capitalEn": "Praia",
+  "lat": 16,
+  "lon": -24,
+  "landlocked": false,
+  "borders": []
+ },
+ {
+  "id": "CRI",
+  "iso2": "cr",
+  "num": "188",
+  "continent": "nordamerika",
+  "sub": "Central America",
+  "name": "Costa Rica",
+  "capitalEn": "San José",
+  "lat": 10,
+  "lon": -84,
+  "landlocked": false,
+  "borders": [
+   "NIC",
+   "PAN"
+  ]
+ },
+ {
+  "id": "CUB",
+  "iso2": "cu",
+  "num": "192",
+  "continent": "nordamerika",
+  "sub": "Caribbean",
+  "name": "Kuba",
+  "capitalEn": "Havana",
+  "lat": 21.5,
+  "lon": -80,
+  "landlocked": false,
+  "borders": []
+ },
+ {
+  "id": "CYP",
+  "iso2": "cy",
+  "num": "196",
+  "continent": "europa",
+  "sub": "Southern Europe",
+  "name": "Zypern",
+  "capitalEn": "Nicosia",
+  "lat": 35,
+  "lon": 33,
+  "landlocked": false,
+  "borders": []
+ },
+ {
+  "id": "CZE",
+  "iso2": "cz",
+  "num": "203",
+  "continent": "europa",
+  "sub": "Central Europe",
+  "name": "Tschechien",
+  "capitalEn": "Prague",
+  "lat": 49.75,
+  "lon": 15.5,
+  "landlocked": true,
+  "borders": [
+   "AUT",
+   "DEU",
+   "POL",
+   "SVK"
+  ]
+ },
+ {
+  "id": "DEU",
+  "iso2": "de",
+  "num": "276",
+  "continent": "europa",
+  "sub": "Western Europe",
+  "name": "Deutschland",
+  "capitalEn": "Berlin",
+  "lat": 51,
+  "lon": 9,
+  "landlocked": false,
+  "borders": [
+   "AUT",
+   "BEL",
+   "CZE",
+   "DNK",
+   "FRA",
+   "LUX",
+   "NLD",
+   "POL",
+   "CHE"
+  ]
+ },
+ {
+  "id": "DJI",
+  "iso2": "dj",
+  "num": "262",
+  "continent": "afrika",
+  "sub": "Eastern Africa",
+  "name": "Dschibuti",
+  "capitalEn": "Djibouti",
+  "lat": 11.5,
+  "lon": 43,
+  "landlocked": false,
+  "borders": [
+   "ERI",
+   "ETH",
+   "SOM"
+  ]
+ },
+ {
+  "id": "DMA",
+  "iso2": "dm",
+  "num": "212",
+  "continent": "nordamerika",
+  "sub": "Caribbean",
+  "name": "Dominica",
+  "capitalEn": "Roseau",
+  "lat": 15.41666666,
+  "lon": -61.33333333,
+  "landlocked": false,
+  "borders": []
+ },
+ {
+  "id": "DNK",
+  "iso2": "dk",
+  "num": "208",
+  "continent": "europa",
+  "sub": "Northern Europe",
+  "name": "Dänemark",
+  "capitalEn": "Copenhagen",
+  "lat": 56,
+  "lon": 10,
+  "landlocked": false,
+  "borders": [
+   "DEU"
+  ]
+ },
+ {
+  "id": "DOM",
+  "iso2": "do",
+  "num": "214",
+  "continent": "nordamerika",
+  "sub": "Caribbean",
+  "name": "Dominikanische Republik",
+  "capitalEn": "Santo Domingo",
+  "lat": 19,
+  "lon": -70.66666666,
+  "landlocked": false,
+  "borders": [
+   "HTI"
+  ]
+ },
+ {
+  "id": "DZA",
+  "iso2": "dz",
+  "num": "012",
+  "continent": "afrika",
+  "sub": "Northern Africa",
+  "name": "Algerien",
+  "capitalEn": "Algiers",
+  "lat": 28,
+  "lon": 3,
+  "landlocked": false,
+  "borders": [
+   "TUN",
+   "LBY",
+   "NER",
+   "MRT",
+   "MLI",
+   "MAR"
+  ]
+ },
+ {
+  "id": "ECU",
+  "iso2": "ec",
+  "num": "218",
+  "continent": "suedamerika",
+  "sub": "South America",
+  "name": "Ecuador",
+  "capitalEn": "Quito",
+  "lat": -2,
+  "lon": -77.5,
+  "landlocked": false,
+  "borders": [
+   "COL",
+   "PER"
+  ]
+ },
+ {
+  "id": "EGY",
+  "iso2": "eg",
+  "num": "818",
+  "continent": "afrika",
+  "sub": "Northern Africa",
+  "name": "Ägypten",
+  "capitalEn": "Cairo",
+  "lat": 27,
+  "lon": 30,
+  "landlocked": false,
+  "borders": [
+   "ISR",
+   "LBY",
+   "PSE",
+   "SDN"
+  ]
+ },
+ {
+  "id": "ERI",
+  "iso2": "er",
+  "num": "232",
+  "continent": "afrika",
+  "sub": "Eastern Africa",
+  "name": "Eritrea",
+  "capitalEn": "Asmara",
+  "lat": 15,
+  "lon": 39,
+  "landlocked": false,
+  "borders": [
+   "DJI",
+   "ETH",
+   "SDN"
+  ]
+ },
+ {
+  "id": "ESP",
+  "iso2": "es",
+  "num": "724",
+  "continent": "europa",
+  "sub": "Southern Europe",
+  "name": "Spanien",
+  "capitalEn": "Madrid",
+  "lat": 40,
+  "lon": -4,
+  "landlocked": false,
+  "borders": [
+   "AND",
+   "FRA",
+   "PRT",
+   "MAR"
+  ]
+ },
+ {
+  "id": "EST",
+  "iso2": "ee",
+  "num": "233",
+  "continent": "europa",
+  "sub": "Northern Europe",
+  "name": "Estland",
+  "capitalEn": "Tallinn",
+  "lat": 59,
+  "lon": 26,
+  "landlocked": false,
+  "borders": [
+   "LVA",
+   "RUS"
+  ]
+ },
+ {
+  "id": "ETH",
+  "iso2": "et",
+  "num": "231",
+  "continent": "afrika",
+  "sub": "Eastern Africa",
+  "name": "Äthiopien",
+  "capitalEn": "Addis Ababa",
+  "lat": 8,
+  "lon": 38,
+  "landlocked": true,
+  "borders": [
+   "DJI",
+   "ERI",
+   "KEN",
+   "SOM",
+   "SSD",
+   "SDN"
+  ]
+ },
+ {
+  "id": "FIN",
+  "iso2": "fi",
+  "num": "246",
+  "continent": "europa",
+  "sub": "Northern Europe",
+  "name": "Finnland",
+  "capitalEn": "Helsinki",
+  "lat": 64,
+  "lon": 26,
+  "landlocked": false,
+  "borders": [
+   "NOR",
+   "SWE",
+   "RUS"
+  ]
+ },
+ {
+  "id": "FJI",
+  "iso2": "fj",
+  "num": "242",
+  "continent": "ozeanien",
+  "sub": "Melanesia",
+  "name": "Fidschi",
+  "capitalEn": "Suva",
+  "lat": -18,
+  "lon": 175,
+  "landlocked": false,
+  "borders": []
+ },
+ {
+  "id": "FRA",
+  "iso2": "fr",
+  "num": "250",
+  "continent": "europa",
+  "sub": "Western Europe",
+  "name": "Frankreich",
+  "capitalEn": "Paris",
+  "lat": 46,
+  "lon": 2,
+  "landlocked": false,
+  "borders": [
+   "AND",
+   "BEL",
+   "DEU",
+   "ITA",
+   "LUX",
+   "MCO",
+   "ESP",
+   "CHE"
+  ]
+ },
+ {
+  "id": "FSM",
+  "iso2": "fm",
+  "num": "583",
+  "continent": "ozeanien",
+  "sub": "Micronesia",
+  "name": "Mikronesien",
+  "capitalEn": "Palikir",
+  "lat": 6.91666666,
+  "lon": 158.25,
+  "landlocked": false,
+  "borders": []
+ },
+ {
+  "id": "GAB",
+  "iso2": "ga",
+  "num": "266",
+  "continent": "afrika",
+  "sub": "Middle Africa",
+  "name": "Gabun",
+  "capitalEn": "Libreville",
+  "lat": -1,
+  "lon": 11.75,
+  "landlocked": false,
+  "borders": [
+   "CMR",
+   "COG",
+   "GNQ"
+  ]
+ },
+ {
+  "id": "GBR",
+  "iso2": "gb",
+  "num": "826",
+  "continent": "europa",
+  "sub": "Northern Europe",
+  "name": "Vereinigtes Königreich",
+  "capitalEn": "London",
+  "lat": 54,
+  "lon": -2,
+  "landlocked": false,
+  "borders": [
+   "IRL"
+  ]
+ },
+ {
+  "id": "GEO",
+  "iso2": "ge",
+  "num": "268",
+  "continent": "asien",
+  "sub": "Western Asia",
+  "name": "Georgien",
+  "capitalEn": "Tbilisi",
+  "lat": 42,
+  "lon": 43.5,
+  "landlocked": false,
+  "borders": [
+   "ARM",
+   "AZE",
+   "RUS",
+   "TUR"
+  ]
+ },
+ {
+  "id": "GHA",
+  "iso2": "gh",
+  "num": "288",
+  "continent": "afrika",
+  "sub": "Western Africa",
+  "name": "Ghana",
+  "capitalEn": "Accra",
+  "lat": 8,
+  "lon": -2,
+  "landlocked": false,
+  "borders": [
+   "BFA",
+   "CIV",
+   "TGO"
+  ]
+ },
+ {
+  "id": "GIN",
+  "iso2": "gn",
+  "num": "324",
+  "continent": "afrika",
+  "sub": "Western Africa",
+  "name": "Guinea",
+  "capitalEn": "Conakry",
+  "lat": 11,
+  "lon": -10,
+  "landlocked": false,
+  "borders": [
+   "CIV",
+   "GNB",
+   "LBR",
+   "MLI",
+   "SEN",
+   "SLE"
+  ]
+ },
+ {
+  "id": "GMB",
+  "iso2": "gm",
+  "num": "270",
+  "continent": "afrika",
+  "sub": "Western Africa",
+  "name": "Gambia",
+  "capitalEn": "Banjul",
+  "lat": 13.46666666,
+  "lon": -16.56666666,
+  "landlocked": false,
+  "borders": [
+   "SEN"
+  ]
+ },
+ {
+  "id": "GNB",
+  "iso2": "gw",
+  "num": "624",
+  "continent": "afrika",
+  "sub": "Western Africa",
+  "name": "Guinea-Bissau",
+  "capitalEn": "Bissau",
+  "lat": 12,
+  "lon": -15,
+  "landlocked": false,
+  "borders": [
+   "GIN",
+   "SEN"
+  ]
+ },
+ {
+  "id": "GNQ",
+  "iso2": "gq",
+  "num": "226",
+  "continent": "afrika",
+  "sub": "Middle Africa",
+  "name": "Äquatorialguinea",
+  "capitalEn": "Malabo",
+  "lat": 2,
+  "lon": 10,
+  "landlocked": false,
+  "borders": [
+   "CMR",
+   "GAB"
+  ]
+ },
+ {
+  "id": "GRC",
+  "iso2": "gr",
+  "num": "300",
+  "continent": "europa",
+  "sub": "Southern Europe",
+  "name": "Griechenland",
+  "capitalEn": "Athens",
+  "lat": 39,
+  "lon": 22,
+  "landlocked": false,
+  "borders": [
+   "ALB",
+   "BGR",
+   "TUR",
+   "MKD"
+  ]
+ },
+ {
+  "id": "GRD",
+  "iso2": "gd",
+  "num": "308",
+  "continent": "nordamerika",
+  "sub": "Caribbean",
+  "name": "Grenada",
+  "capitalEn": "St. George's",
+  "lat": 12.11666666,
+  "lon": -61.66666666,
+  "landlocked": false,
+  "borders": []
+ },
+ {
+  "id": "GTM",
+  "iso2": "gt",
+  "num": "320",
+  "continent": "nordamerika",
+  "sub": "Central America",
+  "name": "Guatemala",
+  "capitalEn": "Guatemala City",
+  "lat": 15.5,
+  "lon": -90.25,
+  "landlocked": false,
+  "borders": [
+   "BLZ",
+   "SLV",
+   "HND",
+   "MEX"
+  ]
+ },
+ {
+  "id": "GUY",
+  "iso2": "gy",
+  "num": "328",
+  "continent": "suedamerika",
+  "sub": "South America",
+  "name": "Guyana",
+  "capitalEn": "Georgetown",
+  "lat": 5,
+  "lon": -59,
+  "landlocked": false,
+  "borders": [
+   "BRA",
+   "SUR",
+   "VEN"
+  ]
+ },
+ {
+  "id": "HND",
+  "iso2": "hn",
+  "num": "340",
+  "continent": "nordamerika",
+  "sub": "Central America",
+  "name": "Honduras",
+  "capitalEn": "Tegucigalpa",
+  "lat": 15,
+  "lon": -86.5,
+  "landlocked": false,
+  "borders": [
+   "GTM",
+   "SLV",
+   "NIC"
+  ]
+ },
+ {
+  "id": "HRV",
+  "iso2": "hr",
+  "num": "191",
+  "continent": "europa",
+  "sub": "Southeast Europe",
+  "name": "Kroatien",
+  "capitalEn": "Zagreb",
+  "lat": 45.16666666,
+  "lon": 15.5,
+  "landlocked": false,
+  "borders": [
+   "BIH",
+   "HUN",
+   "MNE",
+   "SRB",
+   "SVN"
+  ]
+ },
+ {
+  "id": "HTI",
+  "iso2": "ht",
+  "num": "332",
+  "continent": "nordamerika",
+  "sub": "Caribbean",
+  "name": "Haiti",
+  "capitalEn": "Port-au-Prince",
+  "lat": 19,
+  "lon": -72.41666666,
+  "landlocked": false,
+  "borders": [
+   "DOM"
+  ]
+ },
+ {
+  "id": "HUN",
+  "iso2": "hu",
+  "num": "348",
+  "continent": "europa",
+  "sub": "Central Europe",
+  "name": "Ungarn",
+  "capitalEn": "Budapest",
+  "lat": 47,
+  "lon": 20,
+  "landlocked": true,
+  "borders": [
+   "AUT",
+   "HRV",
+   "ROU",
+   "SRB",
+   "SVK",
+   "SVN",
+   "UKR"
+  ]
+ },
+ {
+  "id": "IDN",
+  "iso2": "id",
+  "num": "360",
+  "continent": "asien",
+  "sub": "South-Eastern Asia",
+  "name": "Indonesien",
+  "capitalEn": "Jakarta",
+  "lat": -5,
+  "lon": 120,
+  "landlocked": false,
+  "borders": [
+   "TLS",
+   "MYS",
+   "PNG"
+  ]
+ },
+ {
+  "id": "IND",
+  "iso2": "in",
+  "num": "356",
+  "continent": "asien",
+  "sub": "Southern Asia",
+  "name": "Indien",
+  "capitalEn": "New Delhi",
+  "lat": 20,
+  "lon": 77,
+  "landlocked": false,
+  "borders": [
+   "BGD",
+   "BTN",
+   "MMR",
+   "CHN",
+   "NPL",
+   "PAK"
+  ]
+ },
+ {
+  "id": "IRL",
+  "iso2": "ie",
+  "num": "372",
+  "continent": "europa",
+  "sub": "Northern Europe",
+  "name": "Irland",
+  "capitalEn": "Dublin",
+  "lat": 53,
+  "lon": -8,
+  "landlocked": false,
+  "borders": [
+   "GBR"
+  ]
+ },
+ {
+  "id": "IRN",
+  "iso2": "ir",
+  "num": "364",
+  "continent": "asien",
+  "sub": "Southern Asia",
+  "name": "Iran",
+  "capitalEn": "Tehran",
+  "lat": 32,
+  "lon": 53,
+  "landlocked": false,
+  "borders": [
+   "AFG",
+   "ARM",
+   "AZE",
+   "IRQ",
+   "PAK",
+   "TUR",
+   "TKM"
+  ]
+ },
+ {
+  "id": "IRQ",
+  "iso2": "iq",
+  "num": "368",
+  "continent": "asien",
+  "sub": "Western Asia",
+  "name": "Irak",
+  "capitalEn": "Baghdad",
+  "lat": 33,
+  "lon": 44,
+  "landlocked": false,
+  "borders": [
+   "IRN",
+   "JOR",
+   "KWT",
+   "SAU",
+   "SYR",
+   "TUR"
+  ]
+ },
+ {
+  "id": "ISL",
+  "iso2": "is",
+  "num": "352",
+  "continent": "europa",
+  "sub": "Northern Europe",
+  "name": "Island",
+  "capitalEn": "Reykjavik",
+  "lat": 65,
+  "lon": -18,
+  "landlocked": false,
+  "borders": []
+ },
+ {
+  "id": "ISR",
+  "iso2": "il",
+  "num": "376",
+  "continent": "asien",
+  "sub": "Western Asia",
+  "name": "Israel",
+  "capitalEn": "Jerusalem",
+  "lat": 31.47,
+  "lon": 35.13,
+  "landlocked": false,
+  "borders": [
+   "EGY",
+   "JOR",
+   "LBN",
+   "PSE",
+   "SYR"
+  ]
+ },
+ {
+  "id": "ITA",
+  "iso2": "it",
+  "num": "380",
+  "continent": "europa",
+  "sub": "Southern Europe",
+  "name": "Italien",
+  "capitalEn": "Rome",
+  "lat": 42.83333333,
+  "lon": 12.83333333,
+  "landlocked": false,
+  "borders": [
+   "AUT",
+   "FRA",
+   "SMR",
+   "SVN",
+   "CHE",
+   "VAT"
+  ]
+ },
+ {
+  "id": "JAM",
+  "iso2": "jm",
+  "num": "388",
+  "continent": "nordamerika",
+  "sub": "Caribbean",
+  "name": "Jamaika",
+  "capitalEn": "Kingston",
+  "lat": 18.25,
+  "lon": -77.5,
+  "landlocked": false,
+  "borders": []
+ },
+ {
+  "id": "JOR",
+  "iso2": "jo",
+  "num": "400",
+  "continent": "asien",
+  "sub": "Western Asia",
+  "name": "Jordanien",
+  "capitalEn": "Amman",
+  "lat": 31,
+  "lon": 36,
+  "landlocked": false,
+  "borders": [
+   "IRQ",
+   "ISR",
+   "PSE",
+   "SAU",
+   "SYR"
+  ]
+ },
+ {
+  "id": "JPN",
+  "iso2": "jp",
+  "num": "392",
+  "continent": "asien",
+  "sub": "Eastern Asia",
+  "name": "Japan",
+  "capitalEn": "Tokyo",
+  "lat": 36,
+  "lon": 138,
+  "landlocked": false,
+  "borders": []
+ },
+ {
+  "id": "KAZ",
+  "iso2": "kz",
+  "num": "398",
+  "continent": "asien",
+  "sub": "Central Asia",
+  "name": "Kasachstan",
+  "capitalEn": "Astana",
+  "lat": 48,
+  "lon": 68,
+  "landlocked": true,
+  "borders": [
+   "CHN",
+   "KGZ",
+   "RUS",
+   "TKM",
+   "UZB"
+  ]
+ },
+ {
+  "id": "KEN",
+  "iso2": "ke",
+  "num": "404",
+  "continent": "afrika",
+  "sub": "Eastern Africa",
+  "name": "Kenia",
+  "capitalEn": "Nairobi",
+  "lat": 1,
+  "lon": 38,
+  "landlocked": false,
+  "borders": [
+   "ETH",
+   "SOM",
+   "SSD",
+   "TZA",
+   "UGA"
+  ]
+ },
+ {
+  "id": "KGZ",
+  "iso2": "kg",
+  "num": "417",
+  "continent": "asien",
+  "sub": "Central Asia",
+  "name": "Kirgisistan",
+  "capitalEn": "Bishkek",
+  "lat": 41,
+  "lon": 75,
+  "landlocked": true,
+  "borders": [
+   "CHN",
+   "KAZ",
+   "TJK",
+   "UZB"
+  ]
+ },
+ {
+  "id": "KHM",
+  "iso2": "kh",
+  "num": "116",
+  "continent": "asien",
+  "sub": "South-Eastern Asia",
+  "name": "Kambodscha",
+  "capitalEn": "Phnom Penh",
+  "lat": 13,
+  "lon": 105,
+  "landlocked": false,
+  "borders": [
+   "LAO",
+   "THA",
+   "VNM"
+  ]
+ },
+ {
+  "id": "KIR",
+  "iso2": "ki",
+  "num": "296",
+  "continent": "ozeanien",
+  "sub": "Micronesia",
+  "name": "Kiribati",
+  "capitalEn": "South Tarawa",
+  "lat": 1.41666666,
+  "lon": 173,
+  "landlocked": false,
+  "borders": []
+ },
+ {
+  "id": "KNA",
+  "iso2": "kn",
+  "num": "659",
+  "continent": "nordamerika",
+  "sub": "Caribbean",
+  "name": "St. Kitts und Nevis",
+  "capitalEn": "Basseterre",
+  "lat": 17.33333333,
+  "lon": -62.75,
+  "landlocked": false,
+  "borders": []
+ },
+ {
+  "id": "KOR",
+  "iso2": "kr",
+  "num": "410",
+  "continent": "asien",
+  "sub": "Eastern Asia",
+  "name": "Südkorea",
+  "capitalEn": "Seoul",
+  "lat": 37,
+  "lon": 127.5,
+  "landlocked": false,
+  "borders": [
+   "PRK"
+  ]
+ },
+ {
+  "id": "XKX",
+  "iso2": "xk",
+  "num": "XKX",
+  "continent": "europa",
+  "sub": "Southeast Europe",
+  "name": "Kosovo",
+  "capitalEn": "Pristina",
+  "lat": 42.666667,
+  "lon": 21.166667,
+  "landlocked": true,
+  "borders": [
+   "ALB",
+   "MKD",
+   "MNE",
+   "SRB"
+  ]
+ },
+ {
+  "id": "KWT",
+  "iso2": "kw",
+  "num": "414",
+  "continent": "asien",
+  "sub": "Western Asia",
+  "name": "Kuwait",
+  "capitalEn": "Kuwait City",
+  "lat": 29.5,
+  "lon": 45.75,
+  "landlocked": false,
+  "borders": [
+   "IRQ",
+   "SAU"
+  ]
+ },
+ {
+  "id": "LAO",
+  "iso2": "la",
+  "num": "418",
+  "continent": "asien",
+  "sub": "South-Eastern Asia",
+  "name": "Laos",
+  "capitalEn": "Vientiane",
+  "lat": 18,
+  "lon": 105,
+  "landlocked": true,
+  "borders": [
+   "MMR",
+   "KHM",
+   "CHN",
+   "THA",
+   "VNM"
+  ]
+ },
+ {
+  "id": "LBN",
+  "iso2": "lb",
+  "num": "422",
+  "continent": "asien",
+  "sub": "Western Asia",
+  "name": "Libanon",
+  "capitalEn": "Beirut",
+  "lat": 33.83333333,
+  "lon": 35.83333333,
+  "landlocked": false,
+  "borders": [
+   "ISR",
+   "SYR"
+  ]
+ },
+ {
+  "id": "LBR",
+  "iso2": "lr",
+  "num": "430",
+  "continent": "afrika",
+  "sub": "Western Africa",
+  "name": "Liberia",
+  "capitalEn": "Monrovia",
+  "lat": 6.5,
+  "lon": -9.5,
+  "landlocked": false,
+  "borders": [
+   "GIN",
+   "CIV",
+   "SLE"
+  ]
+ },
+ {
+  "id": "LBY",
+  "iso2": "ly",
+  "num": "434",
+  "continent": "afrika",
+  "sub": "Northern Africa",
+  "name": "Libyen",
+  "capitalEn": "Tripoli",
+  "lat": 25,
+  "lon": 17,
+  "landlocked": false,
+  "borders": [
+   "DZA",
+   "TCD",
+   "EGY",
+   "NER",
+   "SDN",
+   "TUN"
+  ]
+ },
+ {
+  "id": "LCA",
+  "iso2": "lc",
+  "num": "662",
+  "continent": "nordamerika",
+  "sub": "Caribbean",
+  "name": "St. Lucia",
+  "capitalEn": "Castries",
+  "lat": 13.88333333,
+  "lon": -60.96666666,
+  "landlocked": false,
+  "borders": []
+ },
+ {
+  "id": "LIE",
+  "iso2": "li",
+  "num": "438",
+  "continent": "europa",
+  "sub": "Western Europe",
+  "name": "Liechtenstein",
+  "capitalEn": "Vaduz",
+  "lat": 47.26666666,
+  "lon": 9.53333333,
+  "landlocked": true,
+  "borders": [
+   "AUT",
+   "CHE"
+  ]
+ },
+ {
+  "id": "LKA",
+  "iso2": "lk",
+  "num": "144",
+  "continent": "asien",
+  "sub": "Southern Asia",
+  "name": "Sri Lanka",
+  "capitalEn": "Colombo",
+  "lat": 7,
+  "lon": 81,
+  "landlocked": false,
+  "borders": []
+ },
+ {
+  "id": "LSO",
+  "iso2": "ls",
+  "num": "426",
+  "continent": "afrika",
+  "sub": "Southern Africa",
+  "name": "Lesotho",
+  "capitalEn": "Maseru",
+  "lat": -29.5,
+  "lon": 28.5,
+  "landlocked": true,
+  "borders": [
+   "ZAF"
+  ]
+ },
+ {
+  "id": "LTU",
+  "iso2": "lt",
+  "num": "440",
+  "continent": "europa",
+  "sub": "Northern Europe",
+  "name": "Litauen",
+  "capitalEn": "Vilnius",
+  "lat": 56,
+  "lon": 24,
+  "landlocked": false,
+  "borders": [
+   "BLR",
+   "LVA",
+   "POL",
+   "RUS"
+  ]
+ },
+ {
+  "id": "LUX",
+  "iso2": "lu",
+  "num": "442",
+  "continent": "europa",
+  "sub": "Western Europe",
+  "name": "Luxemburg",
+  "capitalEn": "Luxembourg",
+  "lat": 49.75,
+  "lon": 6.16666666,
+  "landlocked": true,
+  "borders": [
+   "BEL",
+   "FRA",
+   "DEU"
+  ]
+ },
+ {
+  "id": "LVA",
+  "iso2": "lv",
+  "num": "428",
+  "continent": "europa",
+  "sub": "Northern Europe",
+  "name": "Lettland",
+  "capitalEn": "Riga",
+  "lat": 57,
+  "lon": 25,
+  "landlocked": false,
+  "borders": [
+   "BLR",
+   "EST",
+   "LTU",
+   "RUS"
+  ]
+ },
+ {
+  "id": "MAR",
+  "iso2": "ma",
+  "num": "504",
+  "continent": "afrika",
+  "sub": "Northern Africa",
+  "name": "Marokko",
+  "capitalEn": "Rabat",
+  "lat": 32,
+  "lon": -5,
+  "landlocked": false,
+  "borders": [
+   "DZA",
+   "ESP"
+  ]
+ },
+ {
+  "id": "MCO",
+  "iso2": "mc",
+  "num": "492",
+  "continent": "europa",
+  "sub": "Western Europe",
+  "name": "Monaco",
+  "capitalEn": "Monaco",
+  "lat": 43.73333333,
+  "lon": 7.4,
+  "landlocked": false,
+  "borders": [
+   "FRA"
+  ]
+ },
+ {
+  "id": "MDA",
+  "iso2": "md",
+  "num": "498",
+  "continent": "europa",
+  "sub": "Eastern Europe",
+  "name": "Moldawien",
+  "capitalEn": "Chișinău",
+  "lat": 47,
+  "lon": 29,
+  "landlocked": true,
+  "borders": [
+   "ROU",
+   "UKR"
+  ]
+ },
+ {
+  "id": "MDG",
+  "iso2": "mg",
+  "num": "450",
+  "continent": "afrika",
+  "sub": "Eastern Africa",
+  "name": "Madagaskar",
+  "capitalEn": "Antananarivo",
+  "lat": -20,
+  "lon": 47,
+  "landlocked": false,
+  "borders": []
+ },
+ {
+  "id": "MDV",
+  "iso2": "mv",
+  "num": "462",
+  "continent": "asien",
+  "sub": "Southern Asia",
+  "name": "Malediven",
+  "capitalEn": "Malé",
+  "lat": 3.25,
+  "lon": 73,
+  "landlocked": false,
+  "borders": []
+ },
+ {
+  "id": "MEX",
+  "iso2": "mx",
+  "num": "484",
+  "continent": "nordamerika",
+  "sub": "North America",
+  "name": "Mexiko",
+  "capitalEn": "Mexico City",
+  "lat": 23,
+  "lon": -102,
+  "landlocked": false,
+  "borders": [
+   "BLZ",
+   "GTM",
+   "USA"
+  ]
+ },
+ {
+  "id": "MHL",
+  "iso2": "mh",
+  "num": "584",
+  "continent": "ozeanien",
+  "sub": "Micronesia",
+  "name": "Marshallinseln",
+  "capitalEn": "Majuro",
+  "lat": 9,
+  "lon": 168,
+  "landlocked": false,
+  "borders": []
+ },
+ {
+  "id": "MKD",
+  "iso2": "mk",
+  "num": "807",
+  "continent": "europa",
+  "sub": "Southeast Europe",
+  "name": "Nordmazedonien",
+  "capitalEn": "Skopje",
+  "lat": 41.83333333,
+  "lon": 22,
+  "landlocked": true,
+  "borders": [
+   "ALB",
+   "BGR",
+   "GRC",
+   "XKX",
+   "SRB"
+  ]
+ },
+ {
+  "id": "MLI",
+  "iso2": "ml",
+  "num": "466",
+  "continent": "afrika",
+  "sub": "Western Africa",
+  "name": "Mali",
+  "capitalEn": "Bamako",
+  "lat": 17,
+  "lon": -4,
+  "landlocked": true,
+  "borders": [
+   "DZA",
+   "BFA",
+   "GIN",
+   "CIV",
+   "MRT",
+   "NER",
+   "SEN"
+  ]
+ },
+ {
+  "id": "MLT",
+  "iso2": "mt",
+  "num": "470",
+  "continent": "europa",
+  "sub": "Southern Europe",
+  "name": "Malta",
+  "capitalEn": "Valletta",
+  "lat": 35.83333333,
+  "lon": 14.58333333,
+  "landlocked": false,
+  "borders": []
+ },
+ {
+  "id": "MMR",
+  "iso2": "mm",
+  "num": "104",
+  "continent": "asien",
+  "sub": "South-Eastern Asia",
+  "name": "Myanmar",
+  "capitalEn": "Naypyidaw",
+  "lat": 22,
+  "lon": 98,
+  "landlocked": false,
+  "borders": [
+   "BGD",
+   "CHN",
+   "IND",
+   "LAO",
+   "THA"
+  ]
+ },
+ {
+  "id": "MNE",
+  "iso2": "me",
+  "num": "499",
+  "continent": "europa",
+  "sub": "Southeast Europe",
+  "name": "Montenegro",
+  "capitalEn": "Podgorica",
+  "lat": 42.5,
+  "lon": 19.3,
+  "landlocked": false,
+  "borders": [
+   "ALB",
+   "BIH",
+   "HRV",
+   "XKX",
+   "SRB"
+  ]
+ },
+ {
+  "id": "MNG",
+  "iso2": "mn",
+  "num": "496",
+  "continent": "asien",
+  "sub": "Eastern Asia",
+  "name": "Mongolei",
+  "capitalEn": "Ulan Bator",
+  "lat": 46,
+  "lon": 105,
+  "landlocked": true,
+  "borders": [
+   "CHN",
+   "RUS"
+  ]
+ },
+ {
+  "id": "MOZ",
+  "iso2": "mz",
+  "num": "508",
+  "continent": "afrika",
+  "sub": "Eastern Africa",
+  "name": "Mosambik",
+  "capitalEn": "Maputo",
+  "lat": -18.25,
+  "lon": 35,
+  "landlocked": false,
+  "borders": [
+   "MWI",
+   "ZAF",
+   "SWZ",
+   "TZA",
+   "ZMB",
+   "ZWE"
+  ]
+ },
+ {
+  "id": "MRT",
+  "iso2": "mr",
+  "num": "478",
+  "continent": "afrika",
+  "sub": "Western Africa",
+  "name": "Mauretanien",
+  "capitalEn": "Nouakchott",
+  "lat": 20,
+  "lon": -12,
+  "landlocked": false,
+  "borders": [
+   "DZA",
+   "MLI",
+   "SEN"
+  ]
+ },
+ {
+  "id": "MUS",
+  "iso2": "mu",
+  "num": "480",
+  "continent": "afrika",
+  "sub": "Eastern Africa",
+  "name": "Mauritius",
+  "capitalEn": "Port Louis",
+  "lat": -20.28333333,
+  "lon": 57.55,
+  "landlocked": false,
+  "borders": []
+ },
+ {
+  "id": "MWI",
+  "iso2": "mw",
+  "num": "454",
+  "continent": "afrika",
+  "sub": "Eastern Africa",
+  "name": "Malawi",
+  "capitalEn": "Lilongwe",
+  "lat": -13.5,
+  "lon": 34,
+  "landlocked": true,
+  "borders": [
+   "MOZ",
+   "TZA",
+   "ZMB"
+  ]
+ },
+ {
+  "id": "MYS",
+  "iso2": "my",
+  "num": "458",
+  "continent": "asien",
+  "sub": "South-Eastern Asia",
+  "name": "Malaysia",
+  "capitalEn": "Kuala Lumpur",
+  "lat": 2.5,
+  "lon": 112.5,
+  "landlocked": false,
+  "borders": [
+   "BRN",
+   "IDN",
+   "THA"
+  ]
+ },
+ {
+  "id": "NAM",
+  "iso2": "na",
+  "num": "516",
+  "continent": "afrika",
+  "sub": "Southern Africa",
+  "name": "Namibia",
+  "capitalEn": "Windhoek",
+  "lat": -22,
+  "lon": 17,
+  "landlocked": false,
+  "borders": [
+   "AGO",
+   "BWA",
+   "ZAF",
+   "ZMB"
+  ]
+ },
+ {
+  "id": "NER",
+  "iso2": "ne",
+  "num": "562",
+  "continent": "afrika",
+  "sub": "Western Africa",
+  "name": "Niger",
+  "capitalEn": "Niamey",
+  "lat": 16,
+  "lon": 8,
+  "landlocked": true,
+  "borders": [
+   "DZA",
+   "BEN",
+   "BFA",
+   "TCD",
+   "LBY",
+   "MLI",
+   "NGA"
+  ]
+ },
+ {
+  "id": "NGA",
+  "iso2": "ng",
+  "num": "566",
+  "continent": "afrika",
+  "sub": "Western Africa",
+  "name": "Nigeria",
+  "capitalEn": "Abuja",
+  "lat": 10,
+  "lon": 8,
+  "landlocked": false,
+  "borders": [
+   "BEN",
+   "CMR",
+   "TCD",
+   "NER"
+  ]
+ },
+ {
+  "id": "NIC",
+  "iso2": "ni",
+  "num": "558",
+  "continent": "nordamerika",
+  "sub": "Central America",
+  "name": "Nicaragua",
+  "capitalEn": "Managua",
+  "lat": 13,
+  "lon": -85,
+  "landlocked": false,
+  "borders": [
+   "CRI",
+   "HND"
+  ]
+ },
+ {
+  "id": "NLD",
+  "iso2": "nl",
+  "num": "528",
+  "continent": "europa",
+  "sub": "Western Europe",
+  "name": "Niederlande",
+  "capitalEn": "Amsterdam",
+  "lat": 52.5,
+  "lon": 5.75,
+  "landlocked": false,
+  "borders": [
+   "BEL",
+   "DEU"
+  ]
+ },
+ {
+  "id": "NOR",
+  "iso2": "no",
+  "num": "578",
+  "continent": "europa",
+  "sub": "Northern Europe",
+  "name": "Norwegen",
+  "capitalEn": "Oslo",
+  "lat": 62,
+  "lon": 10,
+  "landlocked": false,
+  "borders": [
+   "FIN",
+   "SWE",
+   "RUS"
+  ]
+ },
+ {
+  "id": "NPL",
+  "iso2": "np",
+  "num": "524",
+  "continent": "asien",
+  "sub": "Southern Asia",
+  "name": "Nepal",
+  "capitalEn": "Kathmandu",
+  "lat": 28,
+  "lon": 84,
+  "landlocked": true,
+  "borders": [
+   "CHN",
+   "IND"
+  ]
+ },
+ {
+  "id": "NRU",
+  "iso2": "nr",
+  "num": "520",
+  "continent": "ozeanien",
+  "sub": "Micronesia",
+  "name": "Nauru",
+  "capitalEn": "Yaren",
+  "lat": -0.53333333,
+  "lon": 166.91666666,
+  "landlocked": false,
+  "borders": []
+ },
+ {
+  "id": "NZL",
+  "iso2": "nz",
+  "num": "554",
+  "continent": "ozeanien",
+  "sub": "Australia and New Zealand",
+  "name": "Neuseeland",
+  "capitalEn": "Wellington",
+  "lat": -41,
+  "lon": 174,
+  "landlocked": false,
+  "borders": []
+ },
+ {
+  "id": "OMN",
+  "iso2": "om",
+  "num": "512",
+  "continent": "asien",
+  "sub": "Western Asia",
+  "name": "Oman",
+  "capitalEn": "Muscat",
+  "lat": 21,
+  "lon": 57,
+  "landlocked": false,
+  "borders": [
+   "SAU",
+   "ARE",
+   "YEM"
+  ]
+ },
+ {
+  "id": "PAK",
+  "iso2": "pk",
+  "num": "586",
+  "continent": "asien",
+  "sub": "Southern Asia",
+  "name": "Pakistan",
+  "capitalEn": "Islamabad",
+  "lat": 30,
+  "lon": 70,
+  "landlocked": false,
+  "borders": [
+   "AFG",
+   "CHN",
+   "IND",
+   "IRN"
+  ]
+ },
+ {
+  "id": "PAN",
+  "iso2": "pa",
+  "num": "591",
+  "continent": "nordamerika",
+  "sub": "Central America",
+  "name": "Panama",
+  "capitalEn": "Panama City",
+  "lat": 9,
+  "lon": -80,
+  "landlocked": false,
+  "borders": [
+   "COL",
+   "CRI"
+  ]
+ },
+ {
+  "id": "PER",
+  "iso2": "pe",
+  "num": "604",
+  "continent": "suedamerika",
+  "sub": "South America",
+  "name": "Peru",
+  "capitalEn": "Lima",
+  "lat": -10,
+  "lon": -76,
+  "landlocked": false,
+  "borders": [
+   "BOL",
+   "BRA",
+   "CHL",
+   "COL",
+   "ECU"
+  ]
+ },
+ {
+  "id": "PHL",
+  "iso2": "ph",
+  "num": "608",
+  "continent": "asien",
+  "sub": "South-Eastern Asia",
+  "name": "Philippinen",
+  "capitalEn": "Manila",
+  "lat": 13,
+  "lon": 122,
+  "landlocked": false,
+  "borders": []
+ },
+ {
+  "id": "PLW",
+  "iso2": "pw",
+  "num": "585",
+  "continent": "ozeanien",
+  "sub": "Micronesia",
+  "name": "Palau",
+  "capitalEn": "Ngerulmud",
+  "lat": 7.5,
+  "lon": 134.5,
+  "landlocked": false,
+  "borders": []
+ },
+ {
+  "id": "PNG",
+  "iso2": "pg",
+  "num": "598",
+  "continent": "ozeanien",
+  "sub": "Melanesia",
+  "name": "Papua-Neuguinea",
+  "capitalEn": "Port Moresby",
+  "lat": -6,
+  "lon": 147,
+  "landlocked": false,
+  "borders": [
+   "IDN"
+  ]
+ },
+ {
+  "id": "POL",
+  "iso2": "pl",
+  "num": "616",
+  "continent": "europa",
+  "sub": "Central Europe",
+  "name": "Polen",
+  "capitalEn": "Warsaw",
+  "lat": 52,
+  "lon": 20,
+  "landlocked": false,
+  "borders": [
+   "BLR",
+   "CZE",
+   "DEU",
+   "LTU",
+   "RUS",
+   "SVK",
+   "UKR"
+  ]
+ },
+ {
+  "id": "PRK",
+  "iso2": "kp",
+  "num": "408",
+  "continent": "asien",
+  "sub": "Eastern Asia",
+  "name": "Nordkorea",
+  "capitalEn": "Pyongyang",
+  "lat": 40,
+  "lon": 127,
+  "landlocked": false,
+  "borders": [
+   "CHN",
+   "KOR",
+   "RUS"
+  ]
+ },
+ {
+  "id": "PRT",
+  "iso2": "pt",
+  "num": "620",
+  "continent": "europa",
+  "sub": "Southern Europe",
+  "name": "Portugal",
+  "capitalEn": "Lisbon",
+  "lat": 39.5,
+  "lon": -8,
+  "landlocked": false,
+  "borders": [
+   "ESP"
+  ]
+ },
+ {
+  "id": "PRY",
+  "iso2": "py",
+  "num": "600",
+  "continent": "suedamerika",
+  "sub": "South America",
+  "name": "Paraguay",
+  "capitalEn": "Asunción",
+  "lat": -23,
+  "lon": -58,
+  "landlocked": true,
+  "borders": [
+   "ARG",
+   "BOL",
+   "BRA"
+  ]
+ },
+ {
+  "id": "PSE",
+  "iso2": "ps",
+  "num": "275",
+  "continent": "asien",
+  "sub": "Western Asia",
+  "name": "Palästina",
+  "capitalEn": "Ramallah",
+  "lat": 31.9,
+  "lon": 35.2,
+  "landlocked": false,
+  "borders": [
+   "ISR",
+   "EGY",
+   "JOR"
+  ]
+ },
+ {
+  "id": "QAT",
+  "iso2": "qa",
+  "num": "634",
+  "continent": "asien",
+  "sub": "Western Asia",
+  "name": "Katar",
+  "capitalEn": "Doha",
+  "lat": 25.5,
+  "lon": 51.25,
+  "landlocked": false,
+  "borders": [
+   "SAU"
+  ]
+ },
+ {
+  "id": "ROU",
+  "iso2": "ro",
+  "num": "642",
+  "continent": "europa",
+  "sub": "Southeast Europe",
+  "name": "Rumänien",
+  "capitalEn": "Bucharest",
+  "lat": 46,
+  "lon": 25,
+  "landlocked": false,
+  "borders": [
+   "BGR",
+   "HUN",
+   "MDA",
+   "SRB",
+   "UKR"
+  ]
+ },
+ {
+  "id": "RUS",
+  "iso2": "ru",
+  "num": "643",
+  "continent": "europa",
+  "sub": "Eastern Europe",
+  "name": "Russland",
+  "capitalEn": "Moscow",
+  "lat": 60,
+  "lon": 100,
+  "landlocked": false,
+  "borders": [
+   "AZE",
+   "BLR",
+   "CHN",
+   "EST",
+   "FIN",
+   "GEO",
+   "KAZ",
+   "PRK",
+   "LVA",
+   "LTU",
+   "MNG",
+   "NOR",
+   "POL",
+   "UKR"
+  ]
+ },
+ {
+  "id": "RWA",
+  "iso2": "rw",
+  "num": "646",
+  "continent": "afrika",
+  "sub": "Eastern Africa",
+  "name": "Ruanda",
+  "capitalEn": "Kigali",
+  "lat": -2,
+  "lon": 30,
+  "landlocked": true,
+  "borders": [
+   "BDI",
+   "COD",
+   "TZA",
+   "UGA"
+  ]
+ },
+ {
+  "id": "SAU",
+  "iso2": "sa",
+  "num": "682",
+  "continent": "asien",
+  "sub": "Western Asia",
+  "name": "Saudi-Arabien",
+  "capitalEn": "Riyadh",
+  "lat": 25,
+  "lon": 45,
+  "landlocked": false,
+  "borders": [
+   "IRQ",
+   "JOR",
+   "KWT",
+   "OMN",
+   "QAT",
+   "ARE",
+   "YEM"
+  ]
+ },
+ {
+  "id": "SDN",
+  "iso2": "sd",
+  "num": "729",
+  "continent": "afrika",
+  "sub": "Northern Africa",
+  "name": "Sudan",
+  "capitalEn": "Khartoum",
+  "lat": 15,
+  "lon": 30,
+  "landlocked": false,
+  "borders": [
+   "CAF",
+   "TCD",
+   "EGY",
+   "ERI",
+   "ETH",
+   "LBY",
+   "SSD"
+  ]
+ },
+ {
+  "id": "SEN",
+  "iso2": "sn",
+  "num": "686",
+  "continent": "afrika",
+  "sub": "Western Africa",
+  "name": "Senegal",
+  "capitalEn": "Dakar",
+  "lat": 14,
+  "lon": -14,
+  "landlocked": false,
+  "borders": [
+   "GMB",
+   "GIN",
+   "GNB",
+   "MLI",
+   "MRT"
+  ]
+ },
+ {
+  "id": "SGP",
+  "iso2": "sg",
+  "num": "702",
+  "continent": "asien",
+  "sub": "South-Eastern Asia",
+  "name": "Singapur",
+  "capitalEn": "Singapore",
+  "lat": 1.36666666,
+  "lon": 103.8,
+  "landlocked": false,
+  "borders": []
+ },
+ {
+  "id": "SLB",
+  "iso2": "sb",
+  "num": "090",
+  "continent": "ozeanien",
+  "sub": "Melanesia",
+  "name": "Salomonen",
+  "capitalEn": "Honiara",
+  "lat": -8,
+  "lon": 159,
+  "landlocked": false,
+  "borders": []
+ },
+ {
+  "id": "SLE",
+  "iso2": "sl",
+  "num": "694",
+  "continent": "afrika",
+  "sub": "Western Africa",
+  "name": "Sierra Leone",
+  "capitalEn": "Freetown",
+  "lat": 8.5,
+  "lon": -11.5,
+  "landlocked": false,
+  "borders": [
+   "GIN",
+   "LBR"
+  ]
+ },
+ {
+  "id": "SLV",
+  "iso2": "sv",
+  "num": "222",
+  "continent": "nordamerika",
+  "sub": "Central America",
+  "name": "El Salvador",
+  "capitalEn": "San Salvador",
+  "lat": 13.83333333,
+  "lon": -88.91666666,
+  "landlocked": false,
+  "borders": [
+   "GTM",
+   "HND"
+  ]
+ },
+ {
+  "id": "SMR",
+  "iso2": "sm",
+  "num": "674",
+  "continent": "europa",
+  "sub": "Southern Europe",
+  "name": "San Marino",
+  "capitalEn": "City of San Marino",
+  "lat": 43.76666666,
+  "lon": 12.41666666,
+  "landlocked": true,
+  "borders": [
+   "ITA"
+  ]
+ },
+ {
+  "id": "SOM",
+  "iso2": "so",
+  "num": "706",
+  "continent": "afrika",
+  "sub": "Eastern Africa",
+  "name": "Somalia",
+  "capitalEn": "Mogadishu",
+  "lat": 10,
+  "lon": 49,
+  "landlocked": false,
+  "borders": [
+   "DJI",
+   "ETH",
+   "KEN"
+  ]
+ },
+ {
+  "id": "SRB",
+  "iso2": "rs",
+  "num": "688",
+  "continent": "europa",
+  "sub": "Southeast Europe",
+  "name": "Serbien",
+  "capitalEn": "Belgrade",
+  "lat": 44,
+  "lon": 21,
+  "landlocked": true,
+  "borders": [
+   "BIH",
+   "BGR",
+   "HRV",
+   "HUN",
+   "XKX",
+   "MKD",
+   "MNE",
+   "ROU"
+  ]
+ },
+ {
+  "id": "SSD",
+  "iso2": "ss",
+  "num": "728",
+  "continent": "afrika",
+  "sub": "Middle Africa",
+  "name": "Südsudan",
+  "capitalEn": "Juba",
+  "lat": 7,
+  "lon": 30,
+  "landlocked": true,
+  "borders": [
+   "CAF",
+   "COD",
+   "ETH",
+   "KEN",
+   "SDN",
+   "UGA"
+  ]
+ },
+ {
+  "id": "STP",
+  "iso2": "st",
+  "num": "678",
+  "continent": "afrika",
+  "sub": "Middle Africa",
+  "name": "São Tomé und Príncipe",
+  "capitalEn": "São Tomé",
+  "lat": 1,
+  "lon": 7,
+  "landlocked": false,
+  "borders": []
+ },
+ {
+  "id": "SUR",
+  "iso2": "sr",
+  "num": "740",
+  "continent": "suedamerika",
+  "sub": "South America",
+  "name": "Suriname",
+  "capitalEn": "Paramaribo",
+  "lat": 4,
+  "lon": -56,
+  "landlocked": false,
+  "borders": [
+   "BRA",
+   "GUY"
+  ]
+ },
+ {
+  "id": "SVK",
+  "iso2": "sk",
+  "num": "703",
+  "continent": "europa",
+  "sub": "Central Europe",
+  "name": "Slowakei",
+  "capitalEn": "Bratislava",
+  "lat": 48.66666666,
+  "lon": 19.5,
+  "landlocked": true,
+  "borders": [
+   "AUT",
+   "CZE",
+   "HUN",
+   "POL",
+   "UKR"
+  ]
+ },
+ {
+  "id": "SVN",
+  "iso2": "si",
+  "num": "705",
+  "continent": "europa",
+  "sub": "Central Europe",
+  "name": "Slowenien",
+  "capitalEn": "Ljubljana",
+  "lat": 46.11666666,
+  "lon": 14.81666666,
+  "landlocked": false,
+  "borders": [
+   "AUT",
+   "HRV",
+   "ITA",
+   "HUN"
+  ]
+ },
+ {
+  "id": "SWE",
+  "iso2": "se",
+  "num": "752",
+  "continent": "europa",
+  "sub": "Northern Europe",
+  "name": "Schweden",
+  "capitalEn": "Stockholm",
+  "lat": 62,
+  "lon": 15,
+  "landlocked": false,
+  "borders": [
+   "FIN",
+   "NOR"
+  ]
+ },
+ {
+  "id": "SWZ",
+  "iso2": "sz",
+  "num": "748",
+  "continent": "afrika",
+  "sub": "Southern Africa",
+  "name": "Swasiland",
+  "capitalEn": "Lobamba",
+  "lat": -26.5,
+  "lon": 31.5,
+  "landlocked": true,
+  "borders": [
+   "MOZ",
+   "ZAF"
+  ]
+ },
+ {
+  "id": "SYC",
+  "iso2": "sc",
+  "num": "690",
+  "continent": "afrika",
+  "sub": "Eastern Africa",
+  "name": "Seychellen",
+  "capitalEn": "Victoria",
+  "lat": -4.58333333,
+  "lon": 55.66666666,
+  "landlocked": false,
+  "borders": []
+ },
+ {
+  "id": "SYR",
+  "iso2": "sy",
+  "num": "760",
+  "continent": "asien",
+  "sub": "Western Asia",
+  "name": "Syrien",
+  "capitalEn": "Damascus",
+  "lat": 35,
+  "lon": 38,
+  "landlocked": false,
+  "borders": [
+   "IRQ",
+   "ISR",
+   "JOR",
+   "LBN",
+   "TUR"
+  ]
+ },
+ {
+  "id": "TCD",
+  "iso2": "td",
+  "num": "148",
+  "continent": "afrika",
+  "sub": "Middle Africa",
+  "name": "Tschad",
+  "capitalEn": "N'Djamena",
+  "lat": 15,
+  "lon": 19,
+  "landlocked": true,
+  "borders": [
+   "CMR",
+   "CAF",
+   "LBY",
+   "NER",
+   "NGA",
+   "SDN"
+  ]
+ },
+ {
+  "id": "TGO",
+  "iso2": "tg",
+  "num": "768",
+  "continent": "afrika",
+  "sub": "Western Africa",
+  "name": "Togo",
+  "capitalEn": "Lomé",
+  "lat": 8,
+  "lon": 1.16666666,
+  "landlocked": false,
+  "borders": [
+   "BEN",
+   "BFA",
+   "GHA"
+  ]
+ },
+ {
+  "id": "THA",
+  "iso2": "th",
+  "num": "764",
+  "continent": "asien",
+  "sub": "South-Eastern Asia",
+  "name": "Thailand",
+  "capitalEn": "Bangkok",
+  "lat": 15,
+  "lon": 100,
+  "landlocked": false,
+  "borders": [
+   "MMR",
+   "KHM",
+   "LAO",
+   "MYS"
+  ]
+ },
+ {
+  "id": "TJK",
+  "iso2": "tj",
+  "num": "762",
+  "continent": "asien",
+  "sub": "Central Asia",
+  "name": "Tadschikistan",
+  "capitalEn": "Dushanbe",
+  "lat": 39,
+  "lon": 71,
+  "landlocked": true,
+  "borders": [
+   "AFG",
+   "CHN",
+   "KGZ",
+   "UZB"
+  ]
+ },
+ {
+  "id": "TKM",
+  "iso2": "tm",
+  "num": "795",
+  "continent": "asien",
+  "sub": "Central Asia",
+  "name": "Turkmenistan",
+  "capitalEn": "Ashgabat",
+  "lat": 40,
+  "lon": 60,
+  "landlocked": true,
+  "borders": [
+   "AFG",
+   "IRN",
+   "KAZ",
+   "UZB"
+  ]
+ },
+ {
+  "id": "TLS",
+  "iso2": "tl",
+  "num": "626",
+  "continent": "asien",
+  "sub": "South-Eastern Asia",
+  "name": "Osttimor",
+  "capitalEn": "Dili",
+  "lat": -8.83333333,
+  "lon": 125.91666666,
+  "landlocked": false,
+  "borders": [
+   "IDN"
+  ]
+ },
+ {
+  "id": "TON",
+  "iso2": "to",
+  "num": "776",
+  "continent": "ozeanien",
+  "sub": "Polynesia",
+  "name": "Tonga",
+  "capitalEn": "Nuku'alofa",
+  "lat": -20,
+  "lon": -175,
+  "landlocked": false,
+  "borders": []
+ },
+ {
+  "id": "TTO",
+  "iso2": "tt",
+  "num": "780",
+  "continent": "nordamerika",
+  "sub": "Caribbean",
+  "name": "Trinidad und Tobago",
+  "capitalEn": "Port of Spain",
+  "lat": 11,
+  "lon": -61,
+  "landlocked": false,
+  "borders": []
+ },
+ {
+  "id": "TUN",
+  "iso2": "tn",
+  "num": "788",
+  "continent": "afrika",
+  "sub": "Northern Africa",
+  "name": "Tunesien",
+  "capitalEn": "Tunis",
+  "lat": 34,
+  "lon": 9,
+  "landlocked": false,
+  "borders": [
+   "DZA",
+   "LBY"
+  ]
+ },
+ {
+  "id": "TUR",
+  "iso2": "tr",
+  "num": "792",
+  "continent": "asien",
+  "sub": "Western Asia",
+  "name": "Türkei",
+  "capitalEn": "Ankara",
+  "lat": 39,
+  "lon": 35,
+  "landlocked": false,
+  "borders": [
+   "ARM",
+   "AZE",
+   "BGR",
+   "GEO",
+   "GRC",
+   "IRN",
+   "IRQ",
+   "SYR"
+  ]
+ },
+ {
+  "id": "TUV",
+  "iso2": "tv",
+  "num": "798",
+  "continent": "ozeanien",
+  "sub": "Polynesia",
+  "name": "Tuvalu",
+  "capitalEn": "Funafuti",
+  "lat": -8,
+  "lon": 178,
+  "landlocked": false,
+  "borders": []
+ },
+ {
+  "id": "TWN",
+  "iso2": "tw",
+  "num": "158",
+  "continent": "asien",
+  "sub": "Eastern Asia",
+  "name": "Taiwan",
+  "capitalEn": "Taipei",
+  "lat": 23.5,
+  "lon": 121,
+  "landlocked": false,
+  "borders": []
+ },
+ {
+  "id": "TZA",
+  "iso2": "tz",
+  "num": "834",
+  "continent": "afrika",
+  "sub": "Eastern Africa",
+  "name": "Tansania",
+  "capitalEn": "Dodoma",
+  "lat": -6,
+  "lon": 35,
+  "landlocked": false,
+  "borders": [
+   "BDI",
+   "COD",
+   "KEN",
+   "MWI",
+   "MOZ",
+   "RWA",
+   "UGA",
+   "ZMB"
+  ]
+ },
+ {
+  "id": "UGA",
+  "iso2": "ug",
+  "num": "800",
+  "continent": "afrika",
+  "sub": "Eastern Africa",
+  "name": "Uganda",
+  "capitalEn": "Kampala",
+  "lat": 1,
+  "lon": 32,
+  "landlocked": true,
+  "borders": [
+   "COD",
+   "KEN",
+   "RWA",
+   "SSD",
+   "TZA"
+  ]
+ },
+ {
+  "id": "UKR",
+  "iso2": "ua",
+  "num": "804",
+  "continent": "europa",
+  "sub": "Eastern Europe",
+  "name": "Ukraine",
+  "capitalEn": "Kyiv",
+  "lat": 49,
+  "lon": 32,
+  "landlocked": false,
+  "borders": [
+   "BLR",
+   "HUN",
+   "MDA",
+   "POL",
+   "ROU",
+   "RUS",
+   "SVK"
+  ]
+ },
+ {
+  "id": "URY",
+  "iso2": "uy",
+  "num": "858",
+  "continent": "suedamerika",
+  "sub": "South America",
+  "name": "Uruguay",
+  "capitalEn": "Montevideo",
+  "lat": -33,
+  "lon": -56,
+  "landlocked": false,
+  "borders": [
+   "ARG",
+   "BRA"
+  ]
+ },
+ {
+  "id": "USA",
+  "iso2": "us",
+  "num": "840",
+  "continent": "nordamerika",
+  "sub": "North America",
+  "name": "Vereinigte Staaten",
+  "capitalEn": "Washington D.C.",
+  "lat": 38,
+  "lon": -97,
+  "landlocked": false,
+  "borders": [
+   "CAN",
+   "MEX"
+  ]
+ },
+ {
+  "id": "UZB",
+  "iso2": "uz",
+  "num": "860",
+  "continent": "asien",
+  "sub": "Central Asia",
+  "name": "Usbekistan",
+  "capitalEn": "Tashkent",
+  "lat": 41,
+  "lon": 64,
+  "landlocked": true,
+  "borders": [
+   "AFG",
+   "KAZ",
+   "KGZ",
+   "TJK",
+   "TKM"
+  ]
+ },
+ {
+  "id": "VAT",
+  "iso2": "va",
+  "num": "336",
+  "continent": "europa",
+  "sub": "Southern Europe",
+  "name": "Vatikanstadt",
+  "capitalEn": "Vatican City",
+  "lat": 41.9,
+  "lon": 12.45,
+  "landlocked": true,
+  "borders": [
+   "ITA"
+  ]
+ },
+ {
+  "id": "VCT",
+  "iso2": "vc",
+  "num": "670",
+  "continent": "nordamerika",
+  "sub": "Caribbean",
+  "name": "St. Vincent und die Grenadinen",
+  "capitalEn": "Kingstown",
+  "lat": 13.25,
+  "lon": -61.2,
+  "landlocked": false,
+  "borders": []
+ },
+ {
+  "id": "VEN",
+  "iso2": "ve",
+  "num": "862",
+  "continent": "suedamerika",
+  "sub": "South America",
+  "name": "Venezuela",
+  "capitalEn": "Caracas",
+  "lat": 8,
+  "lon": -66,
+  "landlocked": false,
+  "borders": [
+   "BRA",
+   "COL",
+   "GUY"
+  ]
+ },
+ {
+  "id": "VNM",
+  "iso2": "vn",
+  "num": "704",
+  "continent": "asien",
+  "sub": "South-Eastern Asia",
+  "name": "Vietnam",
+  "capitalEn": "Hanoi",
+  "lat": 16.16666666,
+  "lon": 107.83333333,
+  "landlocked": false,
+  "borders": [
+   "KHM",
+   "CHN",
+   "LAO"
+  ]
+ },
+ {
+  "id": "VUT",
+  "iso2": "vu",
+  "num": "548",
+  "continent": "ozeanien",
+  "sub": "Melanesia",
+  "name": "Vanuatu",
+  "capitalEn": "Port Vila",
+  "lat": -16,
+  "lon": 167,
+  "landlocked": false,
+  "borders": []
+ },
+ {
+  "id": "WSM",
+  "iso2": "ws",
+  "num": "882",
+  "continent": "ozeanien",
+  "sub": "Polynesia",
+  "name": "Samoa",
+  "capitalEn": "Apia",
+  "lat": -13.58333333,
+  "lon": -172.33333333,
+  "landlocked": false,
+  "borders": []
+ },
+ {
+  "id": "YEM",
+  "iso2": "ye",
+  "num": "887",
+  "continent": "asien",
+  "sub": "Western Asia",
+  "name": "Jemen",
+  "capitalEn": "Sana'a",
+  "lat": 15,
+  "lon": 48,
+  "landlocked": false,
+  "borders": [
+   "OMN",
+   "SAU"
+  ]
+ },
+ {
+  "id": "ZAF",
+  "iso2": "za",
+  "num": "710",
+  "continent": "afrika",
+  "sub": "Southern Africa",
+  "name": "Südafrika",
+  "capitalEn": "Pretoria",
+  "lat": -29,
+  "lon": 24,
+  "landlocked": false,
+  "borders": [
+   "BWA",
+   "LSO",
+   "MOZ",
+   "NAM",
+   "SWZ",
+   "ZWE"
+  ]
+ },
+ {
+  "id": "ZMB",
+  "iso2": "zm",
+  "num": "894",
+  "continent": "afrika",
+  "sub": "Eastern Africa",
+  "name": "Sambia",
+  "capitalEn": "Lusaka",
+  "lat": -15,
+  "lon": 30,
+  "landlocked": true,
+  "borders": [
+   "AGO",
+   "BWA",
+   "COD",
+   "MWI",
+   "MOZ",
+   "NAM",
+   "TZA",
+   "ZWE"
+  ]
+ },
+ {
+  "id": "ZWE",
+  "iso2": "zw",
+  "num": "716",
+  "continent": "afrika",
+  "sub": "Eastern Africa",
+  "name": "Simbabwe",
+  "capitalEn": "Harare",
+  "lat": -20,
+  "lon": 30,
+  "landlocked": true,
+  "borders": [
+   "BWA",
+   "MOZ",
+   "ZAF",
+   "ZMB"
+  ]
+ }
+]

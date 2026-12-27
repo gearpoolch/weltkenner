@@ -1,0 +1,8 @@
+node_modules
+dist
+.DS_Store
+data/raw
+# Proxima Nova ist lizenzpflichtig und gehört nicht ins öffentliche Repo
+public/fonts
+src/proxima.css
+.claude

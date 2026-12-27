@@ -1,0 +1,186 @@
+[
+ {
+  "id": "ATG",
+  "name": "Antigua und Barbuda",
+  "capital": "Saint John’s",
+  "capitalNote": "",
+  "fact": "In den Mangroven von Barbuda blasen Fregattvogel-Männchen ihren roten Kehlsack auf wie einen Luftballon. So werben sie um die Weibchen, und der grüne Wald ist voller leuchtend roter Kugeln.",
+  "source": "https://caribjournal.com/2016/02/03/barbudas-remarkable-birds"
+ },
+ {
+  "id": "BHS",
+  "name": "Bahamas",
+  "capital": "Nassau",
+  "capitalNote": "",
+  "fact": "Auf einer kleinen Insel der Exumas leben Schweine am Strand. Kommt ein Boot, springen sie ins türkisblaue Meer und paddeln ihm entgegen, denn meist gibt es dort etwas zu fressen.",
+  "source": "https://www.odditycentral.com/travel/the-swimming-pigs-of-big-major-cay-in-the-bahamas.html"
+ },
+ {
+  "id": "BLZ",
+  "name": "Belize",
+  "capital": "Belmopan",
+  "capitalNote": "",
+  "fact": "Vor der Küste liegt ein kreisrundes, tiefblaues Loch im hellen Riff. Taucher finden darin Tropfsteine: Das Great Blue Hole war einst eine trockene Höhle, bis das Meer stieg und die Decke einstürzte.",
+  "source": "https://www.smithsonianmag.com/travel/visit-vertical-underwater-cave-belize-180958203/"
+ },
+ {
+  "id": "BRB",
+  "name": "Barbados",
+  "capital": "Bridgetown",
+  "capitalNote": "",
+  "fact": "Der Name bedeutet «die Bärtigen». Gemeint sind wohl die Feigenbäume der Insel: Von ihren Ästen hängen lange Luftwurzeln herab wie zottelige Bärte.",
+  "source": "https://www.barbadospocketguide.com/our-island-barbados/about-barbados/how-barbados-got-its-name.html"
+ },
+ {
+  "id": "CAN",
+  "name": "Kanada",
+  "capital": "Ottawa",
+  "capitalNote": "",
+  "fact": "Wenn in der Hauptstadt Ottawa der Rideau-Kanal zufriert, wird er zur Eisbahn mitten durch die Stadt. Manche gleiten auf Schlittschuhen zur Arbeit, und am Rand gibt es warmes Gebäck namens «Biberschwanz».",
+  "source": "https://blog.google/intl/en-ca/products/explore-get-answers/street-view-skates-through-nations/"
+ },
+ {
+  "id": "CRI",
+  "name": "Costa Rica",
+  "capital": "San José",
+  "capitalNote": "",
+  "fact": "Bunt bemalte Ochsenkarren holperten früher über die Wege. Im Rad schlägt ein Metallring an die Nabe, und jeder Karren bekommt so seinen eigenen Klang.",
+  "source": "https://en.wikipedia.org/wiki/Costa_Rican_oxcarts"
+ },
+ {
+  "id": "CUB",
+  "name": "Kuba",
+  "capital": "Havanna",
+  "capitalNote": "",
+  "fact": "Schau dir Kuba auf der Karte an: Die lange, schmale Insel liegt da wie ein schlafendes Krokodil, der Schwanz im Westen, der Kopf im Osten. Viele Kubaner nennen sie auch so.",
+  "source": "https://en.cibercuba.com/noticias/2024-05-31-u199370-e199370-s27315-nid282857-dice-cuba-parece-caiman-dormido"
+ },
+ {
+  "id": "DMA",
+  "name": "Dominica",
+  "capital": "Roseau",
+  "capitalNote": "",
+  "fact": "Im Bergwald versteckt sich ein See, der brodelt wie ein riesiger Kochtopf. Graublaues Wasser blubbert, meist in eine Dampfwolke gehüllt, denn heisse Gase steigen aus dem Vulkan darunter auf.",
+  "source": "https://en.wikipedia.org/wiki/Boiling_Lake"
+ },
+ {
+  "id": "DOM",
+  "name": "Dominikanische Republik",
+  "capital": "Santo Domingo",
+  "capitalNote": "",
+  "fact": "In den Bergen bei Barahona graben Menschen nach Larimar, einem Schmuckstein so blau wie das Karibische Meer mit weissen Wellen. Man findet ihn nur in diesem Land.",
+  "source": "https://en.wikipedia.org/wiki/Larimar"
+ },
+ {
+  "id": "GRD",
+  "name": "Grenada",
+  "capital": "St. George’s",
+  "capitalNote": "",
+  "fact": "Wer die Flagge genau anschaut, entdeckt am linken Rand eine Muskatnuss. Sie wächst hier an Bäumen, und darum heisst Grenada auch «Gewürzinsel».",
+  "source": "https://en.wikipedia.org/wiki/Flag_of_Grenada"
+ },
+ {
+  "id": "GTM",
+  "name": "Guatemala",
+  "capital": "Guatemala-Stadt",
+  "capitalNote": "",
+  "fact": "An Allerheiligen lassen Menschen in Sumpango und Santiago Sacatepéquez bei den Gräbern bunte Drachen steigen. Manche sind riesig, und sie sollen eine Verbindung zu den Ahnen schaffen.",
+  "source": "https://ich.unesco.org/en/RL/technique-of-making-the-giant-kites-of-santiago-sacatepequez-and-sumpango-guatemala-01991"
+ },
+ {
+  "id": "HND",
+  "name": "Honduras",
+  "capital": "Tegucigalpa",
+  "capitalNote": "",
+  "fact": "In der Gegend von Yoro liegen nach heftigen Gewittern plötzlich kleine Fische auf Strassen und Höfen. Die Leute ziehen mit Eimern los und sammeln sie ein. Sie nennen das «Fischregen».",
+  "source": "https://www.elheraldo.hn/honduras/cae-lluvia-de-peces-yoro-fenomenos-mas-curiosos-honduras-AB31031144"
+ },
+ {
+  "id": "HTI",
+  "name": "Haiti",
+  "capital": "Port-au-Prince",
+  "capitalNote": "",
+  "fact": "Hier fahren die Sammelbusse als rollende Gemälde herum. Die «Tap-Taps» sind von Hand knallbunt bemalt, mit Musikstars oder Heiligen, damit möglichst viele Fahrgäste einsteigen.",
+  "source": "https://www.aljazeera.com/economy/2010/4/19/colourful-bus-rides-in-haiti"
+ },
+ {
+  "id": "JAM",
+  "name": "Jamaika",
+  "capital": "Kingston",
+  "capitalNote": "",
+  "fact": "In einer Lagune bei Falmouth leuchtet nachts das Wasser, sobald man es bewegt. Wer hineinspringt und planscht, schimmert selbst, denn winzige Lebewesen blitzen bei jeder Berührung auf.",
+  "source": "https://www.afar.com/places/glistening-waters-restaurant-and-marina-trelawny-parish"
+ },
+ {
+  "id": "KNA",
+  "name": "St. Kitts und Nevis",
+  "capital": "Basseterre",
+  "capitalNote": "",
+  "fact": "Der Name Nevis kommt wohl vom spanischen Wort für Schnee, obwohl hier Palmen wachsen. Um den Gipfel der Vulkaninsel hängen meist weisse Wolken, wie eine Schneehaube.",
+  "source": "https://en.wikipedia.org/wiki/Nevis"
+ },
+ {
+  "id": "LCA",
+  "name": "St. Lucia",
+  "capital": "Castries",
+  "capitalNote": "",
+  "fact": "Auf der Flagge ragen Dreiecke aus blauem Grund. Sie zeigen die Pitons: zwei spitze Vulkankegel, die nebeneinander steil aus dem Meer steigen.",
+  "source": "https://www.crwflags.com/fotw/Flags/lc.html"
+ },
+ {
+  "id": "MEX",
+  "name": "Mexiko",
+  "capital": "Mexiko-Stadt",
+  "capitalNote": "",
+  "fact": "Ein Adler auf einem Kaktus, eine Schlange im Schnabel: Der Legende nach war das für die Azteken das Zeichen, hier ihre Stadt zu bauen, auf einer Insel im See. Heute steht dort Mexiko-Stadt, und der Adler ziert die Flagge.",
+  "source": "https://en.wikipedia.org/wiki/Coat_of_arms_of_Mexico"
+ },
+ {
+  "id": "NIC",
+  "name": "Nicaragua",
+  "capital": "Managua",
+  "capitalNote": "",
+  "fact": "Mitten im grossen Nicaraguasee ragen zwei Vulkane aus dem Wasser. Ein schmaler Landstreifen verbindet sie zu einer einzigen Insel, die von oben aussieht wie eine Sanduhr: Ometepe, «zwei Berge».",
+  "source": "https://www.startribune.com/island-is-nicaragua-s-budding-hot-spot/188282201"
+ },
+ {
+  "id": "PAN",
+  "name": "Panama",
+  "capital": "Panama-Stadt",
+  "capitalNote": "",
+  "fact": "Panama zieht sich wie ein liegendes S zwischen zwei Ozeanen hin. Deshalb steht hier die Welt kopf: In Panama-Stadt geht die Sonne über dem Pazifik auf, den man doch im Westen erwartet.",
+  "source": "https://www.newworldencyclopedia.org/entry/Panama"
+ },
+ {
+  "id": "SLV",
+  "name": "El Salvador",
+  "capital": "San Salvador",
+  "capitalNote": "",
+  "fact": "Der Vulkan Izalco spuckte früher so oft glühende Lava, dass Seeleute sich nachts an seinem Schein orientierten. Sie nannten ihn «Leuchtturm des Pazifiks».",
+  "source": "https://elsalvadorinfo.net/izalco-volcano-el-salvador/"
+ },
+ {
+  "id": "TTO",
+  "name": "Trinidad und Tobago",
+  "capital": "Port of Spain",
+  "capitalNote": "",
+  "fact": "Aus weggeworfenen Ölfässern machten junge Leute in Trinidad Musikinstrumente. Sie hämmerten Dellen in den Deckel, jede Delle ein Ton: So entstand die Steelpan, der Klang des Karnevals.",
+  "source": "https://www.wunc.org/2015-05-23/trinidads-steelpan-players-turn-trash-into-something-beautiful"
+ },
+ {
+  "id": "USA",
+  "name": "Vereinigte Staaten",
+  "capital": "Washington, D.C.",
+  "capitalNote": "",
+  "fact": "Die Freiheitsstatue in New York war anfangs braun wie eine Kupfermünze. Wind, Regen und salzige Meerluft haben sie nach und nach grün gefärbt, und diese Schicht schützt sie heute wie eine Haut.",
+  "source": "https://www.amny.com/news/statue-of-liberty-cleaning-1.19581423"
+ },
+ {
+  "id": "VCT",
+  "name": "St. Vincent und die Grenadinen",
+  "capital": "Kingstown",
+  "capitalNote": "",
+  "fact": "Auf der Flagge funkeln grüne Rauten, angeordnet zu einem V wie Vincent. Sie stehen für die Inseln, die man auch «Edelsteine der Antillen» nennt.",
+  "source": "https://en.wikipedia.org/wiki/Flag_of_Saint_Vincent_and_the_Grenadines"
+ }
+]

@@ -1,0 +1,434 @@
+[
+ {
+  "id": "AGO",
+  "name": "Angola",
+  "capital": "Luanda",
+  "capitalNote": "",
+  "fact": "Auf dem Flugzeug, auf dem Geldschein und sogar im Namen des Fussballteams: Überall in Angola begegnet dir dieselbe Antilope mit riesigen, nach hinten geschwungenen Hörnern. Die schwarze Riesen-Rappenantilope lebt nur hier.",
+  "source": "https://en.wikipedia.org/wiki/Giant_sable_antelope"
+ },
+ {
+  "id": "BDI",
+  "name": "Burundi",
+  "capital": "Gitega",
+  "capitalNote": "Gitega ist die politische Hauptstadt, Bujumbura am Tanganjikasee das wirtschaftliche Zentrum.",
+  "fact": "In Burundi kommen die königlichen Trommler mit ihren schweren Holztrommeln auf dem Kopf herein – und spielen dabei schon. Dann stellen sie sie im Halbkreis auf und tanzen und springen abwechselnd in der Mitte.",
+  "source": "https://en.wikipedia.org/wiki/Royal_Drummers_of_Burundi"
+ },
+ {
+  "id": "BEN",
+  "name": "Benin",
+  "capital": "Porto-Novo",
+  "capitalNote": "Porto-Novo ist die offizielle Hauptstadt, die Regierung sitzt in Cotonou.",
+  "fact": "In Ganvié stehen die Häuser auf Stelzen mitten im See. Einst flohen die Menschen vor Sklavenjägern aufs Wasser, heute paddeln sie mit dem Einbaum zum Nachbarn und kaufen auf dem schwimmenden Markt ein.",
+  "source": "https://www.euronews.com/travel/2022/04/30/venice-of-africa-this-village-in-the-middle-of-a-lake-has-a-unique-story-to-tell"
+ },
+ {
+  "id": "BFA",
+  "name": "Burkina Faso",
+  "capital": "Ouagadougou",
+  "capitalNote": "",
+  "fact": "Im Dorf Tiébélé sehen Lehmhäuser aus wie Kunstwerke: Die Frauen bemalen die Wände gemeinsam von Hand mit Mustern aus Erde und zerriebenem Gestein. Jedes Zeichen hat eine Bedeutung, Sterne und Mond etwa stehen für Hoffnung.",
+  "source": "https://www.brightvibes.com/welcome-to-africas-unique-painted-village"
+ },
+ {
+  "id": "BWA",
+  "name": "Botswana",
+  "capital": "Gaborone",
+  "capitalNote": "",
+  "fact": "In Botswana mündet ein grosser Fluss nicht ins Meer, sondern in die Wüste. Der Okavango fächert sich im Sand der Kalahari zu einem grünen Labyrinth auf, in dem Elefanten durchs Wasser waten. Dann verdunstet er in der heissen Luft.",
+  "source": "https://www.worldatlas.com/rivers/okavango-river.html"
+ },
+ {
+  "id": "CAF",
+  "name": "Zentralafrikanische Republik",
+  "capital": "Bangui",
+  "capitalNote": "",
+  "fact": "Mitten im dichten Regenwald öffnet sich eine Lichtung namens Dzanga Bai. Jeden Tag treten Waldelefanten zwischen den Bäumen hervor und holen sich hier salziges Wasser aus dem Boden, wie an einer Bar.",
+  "source": "https://science.nasa.gov/earth/earth-observatory/dzanga-bai-elephant-enclave-149945/"
+ },
+ {
+  "id": "CIV",
+  "name": "Elfenbeinküste",
+  "capital": "Yamoussoukro",
+  "capitalNote": "Yamoussoukro ist die offizielle Hauptstadt, Regierungssitz und grösste Stadt ist in der Praxis Abidjan.",
+  "fact": "In Yamoussoukro ragt plötzlich eine riesige Kuppel in den Himmel, als hätte jemand den Petersdom von Rom nach Westafrika gestellt. Die Basilika wurde ihm nachempfunden und leuchtet innen durch bunte Glasfenster.",
+  "source": "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_Peace"
+ },
+ {
+  "id": "CMR",
+  "name": "Kamerun",
+  "capital": "Yaoundé",
+  "capitalNote": "",
+  "fact": "Kamerun ist nach Garnelen benannt: Portugiesische Seefahrer sahen in einer Flussmündung so viele Krebstiere wimmeln, dass sie den Fluss «Rio dos Camarões» nannten, Fluss der Garnelen. Daraus wurde der Name des Landes.",
+  "source": "https://en.wikipedia.org/wiki/Wouri_River"
+ },
+ {
+  "id": "COD",
+  "name": "Demokratische Republik Kongo",
+  "capital": "Kinshasa",
+  "capitalNote": "",
+  "fact": "Im Regenwald versteckt sich ein Tier wie aus einem Puzzle: Beine gestreift wie ein Zebra, aber verwandt mit der Giraffe. Das scheue Okapi lebt wild nur in diesem Land.",
+  "source": "https://www.nationalgeographic.com/animals/mammals/facts/okapi"
+ },
+ {
+  "id": "COG",
+  "name": "Republik Kongo",
+  "capital": "Brazzaville",
+  "capitalNote": "",
+  "fact": "Wer in Brazzaville am Ufer des Kongo steht, sieht auf der anderen Seite die Hauptstadt des Nachbarlandes: Kinshasa. Zwei Hauptstädte schauen sich über den Fluss hinweg an, und Boote fahren hin und her.",
+  "source": "https://ebsco.com/research-starters/geography-and-cartography/brazzaville-republic-congo"
+ },
+ {
+  "id": "COM",
+  "name": "Komoren",
+  "capital": "Moroni",
+  "capitalNote": "",
+  "fact": "Die Komoren tragen den Mond im Namen und auf der Flagge: Ihr Name kommt vom arabischen Wort «qamar» für Mond. Auf der Flagge leuchtet eine weisse Mondsichel, daneben vier Sterne.",
+  "source": "https://www.newworldencyclopedia.org/entry/Comoros"
+ },
+ {
+  "id": "CPV",
+  "name": "Kap Verde",
+  "capital": "Praia",
+  "capitalNote": "",
+  "fact": "Auf der Insel Fogo wohnen Menschen im Krater eines Vulkans und bauen dort Trauben für Wein an. Als Lava ihr Dorf begrub, kamen sie zurück und bauten ihre Häuser mitten in der erstarrten Lava wieder auf.",
+  "source": "https://www.aljazeera.com/gallery/2021/10/13/photos-living-in-lava-in-cape-verde"
+ },
+ {
+  "id": "DJI",
+  "name": "Dschibuti",
+  "capital": "Dschibuti",
+  "capitalNote": "",
+  "fact": "Am Assalsee sieht das Ufer aus wie Schnee, doch es ist Salz. Seit jeher beladen Afar-Nomaden hier ihre Dromedare damit und ziehen nach Äthiopien, um es gegen Getreide zu tauschen.",
+  "source": "https://www.dawn.com/news/amp/74250"
+ },
+ {
+  "id": "DZA",
+  "name": "Algerien",
+  "capital": "Algier",
+  "capitalNote": "",
+  "fact": "Bei Aïn Sefra, dem «Tor zur Wüste», passiert manchmal etwas Verrücktes: Es schneit auf die Sahara. Dann liegt für kurze Zeit weisser Schnee auf orangen Sanddünen.",
+  "source": "https://www.npr.org/sections/thetwo-way/2018/01/09/576747323/photos-the-sahara-desert-painted-white-with-snow"
+ },
+ {
+  "id": "EGY",
+  "name": "Ägypten",
+  "capital": "Kairo",
+  "capitalNote": "",
+  "fact": "Nachts sieht Ägypten aus dem All aus wie eine leuchtende Blume: Der Nil ist der lange Stängel, das Delta am Mittelmeer die Blüte. Rundherum ist die Wüste stockdunkel.",
+  "source": "https://science.nasa.gov/earth/earth-observatory/nile-river-delta-at-night-46820/"
+ },
+ {
+  "id": "ERI",
+  "name": "Eritrea",
+  "capital": "Asmara",
+  "capitalNote": "",
+  "fact": "In Asmara steht eine alte Tankstelle, die aussieht wie ein Flugzeug kurz vor dem Start. Ihre langen Betonflügel schweben frei in der Luft, ohne eine einzige Stütze.",
+  "source": "https://en.wikipedia.org/wiki/Fiat_Tagliero_Building"
+ },
+ {
+  "id": "ETH",
+  "name": "Äthiopien",
+  "capital": "Addis Abeba",
+  "capitalNote": "",
+  "fact": "In Lalibela wurden Kirchen nicht gebaut, sondern ausgegraben: Handwerker meisselten sie von oben nach unten aus dem Fels. Man steht oben am Rand und blickt auf das Kirchendach hinunter.",
+  "source": "https://www.metmuseum.org/essays/the-rock-hewn-churches-of-lalibela"
+ },
+ {
+  "id": "GAB",
+  "name": "Gabun",
+  "capital": "Libreville",
+  "capitalNote": "",
+  "fact": "In Gabun treffen sich Urwald und Meer: Im Loango-Nationalpark spazieren Elefanten über den Sandstrand. Ein Fotograf hat hier sogar Flusspferde in der Brandung erwischt, seither heisst der Ort «Land der surfenden Flusspferde».",
+  "source": "https://en.wikipedia.org/wiki/Loango_National_Park"
+ },
+ {
+  "id": "GHA",
+  "name": "Ghana",
+  "capital": "Accra",
+  "capitalNote": "",
+  "fact": "In Ghana kann ein Fischer in einem riesigen bunten Fisch begraben werden. Schreiner in und um Accra bauen Särge, die vom Leben oder den Träumen der Verstorbenen erzählen: ein Flugzeug etwa für eine Frau, die immer reisen wollte.",
+  "source": "https://www.nationalgeographic.com/travel/article/meet-the-fantasy-coffin-designers-accra-ghana"
+ },
+ {
+  "id": "GIN",
+  "name": "Guinea",
+  "capital": "Conakry",
+  "capitalNote": "",
+  "fact": "In den Bergen von Guinea entspringt der Niger, gar nicht weit vom Atlantik. Doch er dreht dem Meer den Rücken zu, fliesst zur Sahara und kehrt erst dort um, in einem Bogen wie ein Bumerang.",
+  "source": "https://en.wikipedia.org/wiki/Niger_River"
+ },
+ {
+  "id": "GMB",
+  "name": "Gambia",
+  "capital": "Banjul",
+  "capitalNote": "",
+  "fact": "Gambia liegt wie eine Schlange im Bauch von Senegal: Das Land ist fast nur ein Fluss mit seinen beiden Ufern. Abgesehen von der Küste ist rundherum überall Senegal.",
+  "source": "https://www.atlasobscura.com/articles/the-true-history-of-the-gambias-bizarre-origin-story"
+ },
+ {
+  "id": "GNB",
+  "name": "Guinea-Bissau",
+  "capital": "Bissau",
+  "capitalNote": "",
+  "fact": "Vor der Küste von Guinea-Bissau liegt ein Schwarm von Inseln, der Bijagós-Archipel. Hier leben Flusspferde im Meerwasser, zwischen Mangroven und Lagunen. Nur zum Trinken suchen sie Süsswasser.",
+  "source": "https://africa.com/top-10-news/bijagos-archipelago-offers-rare-wildlife-experience"
+ },
+ {
+  "id": "GNQ",
+  "name": "Äquatorialguinea",
+  "capital": "Ciudad de la Paz",
+  "capitalNote": "Seit Januar 2026 ist laut Präsidialdekret Ciudad de la Paz auf dem Festland die Hauptstadt, vorher war es Malabo auf der Insel Bioko.",
+  "fact": "Äquatorialguinea trägt den Äquator im Namen, doch der läuft an ihm vorbei: Er zieht durchs offene Meer, zwischen der kleinen Insel Annobón im Süden und dem ganzen Rest des Landes im Norden.",
+  "source": "https://en.wikipedia.org/wiki/Equatorial_Guinea"
+ },
+ {
+  "id": "KEN",
+  "name": "Kenia",
+  "capital": "Nairobi",
+  "capitalNote": "",
+  "fact": "In Nairobi knabbern Giraffen vor Hochhäusern an den Bäumen: Gleich neben der Hauptstadt beginnt ein Nationalpark. Auf dem Safarifoto steht hinter dem Löwen die Skyline.",
+  "source": "https://en.wikipedia.org/wiki/Nairobi_National_Park"
+ },
+ {
+  "id": "LBR",
+  "name": "Liberia",
+  "capital": "Monrovia",
+  "capitalNote": "",
+  "fact": "Liberias Flagge sieht aus wie die der USA, nur mit einem einzigen Stern. Kein Zufall: Freie Schwarze und ehemalige Sklaven aus Amerika gründeten das Land. Sieben Frauen nähten die Flagge von Hand.",
+  "source": "https://en.wikipedia.org/wiki/Flag_of_Liberia"
+ },
+ {
+  "id": "LBY",
+  "name": "Libyen",
+  "capital": "Tripolis",
+  "capitalNote": "",
+  "fact": "In der Oasenstadt Ghadames gab es zwei Stockwerke Stadtleben: Unten gingen die Männer durch überdachte, schattige Gassen, oben spazierten die Frauen von Dach zu Dach.",
+  "source": "https://whc.unesco.org/en/list/362"
+ },
+ {
+  "id": "LSO",
+  "name": "Lesotho",
+  "capital": "Maseru",
+  "capitalNote": "",
+  "fact": "Lesotho liegt wie eine Insel mitten in Südafrika, nur dass rundherum Land ist. Auf seiner Flagge prangt ein spitzer Strohhut, dessen Form an den Berg Qiloane erinnern soll.",
+  "source": "https://en.wikipedia.org/wiki/Mokorotlo"
+ },
+ {
+  "id": "MAR",
+  "name": "Marokko",
+  "capital": "Rabat",
+  "capitalNote": "",
+  "fact": "In Fès sieht das Gerberviertel von oben aus wie ein riesiger Farbkasten: Leder badet in runden Steinbecken voller Farbe. Gegen den Gestank bekommen Besucher ein Zweiglein Minze unter die Nase.",
+  "source": "https://www.barcelo.com/guia-turismo/en/morocco/fez/things-to-do/chouwara-tannery/"
+ },
+ {
+  "id": "MDG",
+  "name": "Madagaskar",
+  "capital": "Antananarivo",
+  "capitalNote": "",
+  "fact": "Auf Madagaskar tanzt ein Lemur über den Boden: Der Sifaka ist fürs Klettern gebaut und kann kaum laufen. Also hüpft er seitwärts auf den Hinterbeinen und hält die Arme in die Luft.",
+  "source": "https://news.mongabay.com/2009/11/dancing-lemurs/"
+ },
+ {
+  "id": "MLI",
+  "name": "Mali",
+  "capital": "Bamako",
+  "capitalNote": "",
+  "fact": "Die grosse Moschee von Djenné ist ganz aus Lehm. Damit der Regen sie nicht wegwäscht, kommt jedes Jahr die ganze Stadt zusammen und streicht sie bei einem Fest mit frischem Schlamm ein.",
+  "source": "https://www.africanews.com/2024/05/13/mali-residents-re-plaster-great-mosque-of-djenneto-save-heritage-site/"
+ },
+ {
+  "id": "MOZ",
+  "name": "Mosambik",
+  "capital": "Maputo",
+  "capitalNote": "",
+  "fact": "Im Norden Mosambiks rufen Honigsucher «brrr-hm», und ein wilder Vogel antwortet. Der Honiganzeiger führt sie zum Bienennest: Die Menschen nehmen den Honig, der Vogel bekommt das Wachs.",
+  "source": "https://www.cam.ac.uk/research/news/how-humans-and-wild-birds-collaborate-to-get-precious-resources-of-honey-and-wax"
+ },
+ {
+  "id": "MRT",
+  "name": "Mauretanien",
+  "capital": "Nouakchott",
+  "capitalNote": "",
+  "fact": "In der Wüste Mauretaniens blickt ein riesiges Auge in den Himmel: Ringe aus Fels, einer im anderen. Weil ringsum fast nichts zu sehen ist, dient das «Auge der Sahara» Astronauten als Wegmarke.",
+  "source": "https://science.nasa.gov/earth/earth-observatory/richat-structure-mauritania-2561"
+ },
+ {
+  "id": "MUS",
+  "name": "Mauritius",
+  "capital": "Port Louis",
+  "capitalNote": "",
+  "fact": "Mauritius war die Heimat des Dodos, eines rundlichen Vogels, der nicht fliegen konnte. Es gibt ihn längst nicht mehr, doch auf dem Landeswappen steht er noch immer und hält ein Zuckerrohr.",
+  "source": "https://en.wikipedia.org/wiki/Coat_of_arms_of_Mauritius"
+ },
+ {
+  "id": "MWI",
+  "name": "Malawi",
+  "capital": "Lilongwe",
+  "capitalNote": "",
+  "fact": "Über dem Malawisee steigen manchmal dunkle Rauchsäulen auf, doch es brennt nicht: Es sind Schwärme winziger Mücken. Am Ufer fängt man sie mit eingeölten Pfannen und macht daraus Kungu-Kuchen.",
+  "source": "https://en.wikipedia.org/wiki/Kunga_cake"
+ },
+ {
+  "id": "NAM",
+  "name": "Namibia",
+  "capital": "Windhoek",
+  "capitalNote": "",
+  "fact": "In der Namib-Wüste macht ein Käfer Kopfstand, um zu trinken. Wenn morgens Nebel vom Meer kommt, streckt er auf der Düne den Po in den Wind, bis ihm Tropfen über den Rücken in den Mund laufen.",
+  "source": "https://en.wikipedia.org/wiki/Onymacris_unguicularis"
+ },
+ {
+  "id": "NER",
+  "name": "Niger",
+  "capital": "Niamey",
+  "capitalNote": "",
+  "fact": "Beim Gerewol-Fest im Niger schminken sich die Männer: Sie malen Gesicht und Lippen an, tanzen, rollen die Augen und zeigen strahlend weisse Zähne. Die Jury sind Frauen.",
+  "source": "https://en.wikipedia.org/wiki/Gu%C3%A9rewol"
+ },
+ {
+  "id": "NGA",
+  "name": "Nigeria",
+  "capital": "Abuja",
+  "capitalNote": "",
+  "fact": "Beim Fest von Argungu stehen Tausende Männer am Ufer. Ein Schuss knallt, und alle springen in den Fluss, um den grössten Fisch zu fangen, mit Handnetz und Kürbisschale oder mit blossen Händen.",
+  "source": "https://en.wikipedia.org/wiki/Argungu_Fishing_Festival"
+ },
+ {
+  "id": "RWA",
+  "name": "Ruanda",
+  "capital": "Kigali",
+  "capitalNote": "",
+  "fact": "In Ruanda bekommen Gorillababys ein eigenes Tauffest. So wie Familien ihr Neugeborenes feierlich benennen, verkünden Gäste am Fuss der Vulkane die Namen der kleinen Berggorillas.",
+  "source": "https://artsandculture.google.com/story/hgVRaoqO5u86cA"
+ },
+ {
+  "id": "SDN",
+  "name": "Sudan",
+  "capital": "Khartum",
+  "capitalNote": "",
+  "fact": "Pyramiden gibt es nicht nur in Ägypten: Bei Meroë im Sudan stehen ganze Gruppen davon im Wüstensand, kleiner, schlanker und viel steiler. Darunter liegen die Könige und Königinnen von Kusch.",
+  "source": "https://www.nationalgeographic.com/history/history-magazine/article/ancient-egypt-nubian-kingdom-pyramids-sudan"
+ },
+ {
+  "id": "SEN",
+  "name": "Senegal",
+  "capital": "Dakar",
+  "capitalNote": "",
+  "fact": "Auf der Insel Fadiouth knirscht jeder Schritt: Der Boden besteht aus Muschelschalen, die Generationen von Bewohnern nach dem Essen weggeworfen haben. Hinüber kommt man zu Fuss über eine Holzbrücke.",
+  "source": "https://www.odditycentral.com/travel/fadiouth-a-unique-island-made-almost-entirely-of-clam-shells.html"
+ },
+ {
+  "id": "SLE",
+  "name": "Sierra Leone",
+  "capital": "Freetown",
+  "capitalNote": "",
+  "fact": "Sierra Leone heisst «Löwengebirge». Man erzählt sich, ein portugiesischer Seefahrer habe die Berge bei Freetown so getauft, weil der Donner dort wie Löwengebrüll klang.",
+  "source": "https://www.worldatlas.com/articles/8-interesting-facts-about-sierra-leone.html"
+ },
+ {
+  "id": "SOM",
+  "name": "Somalia",
+  "capital": "Mogadischu",
+  "capitalNote": "",
+  "fact": "Am Horn von Afrika klammern sich Weihrauchbäume an steile Felsen. Sammler klettern hinauf und ritzen die Rinde an, dann quillt Harz heraus und trocknet zu duftenden «Tränen».",
+  "source": "https://globalnews.ca/news/3146852/last-wild-frankincense-forests-are-under-threat-from-overharvesting/"
+ },
+ {
+  "id": "SSD",
+  "name": "Südsudan",
+  "capital": "Juba",
+  "capitalNote": "",
+  "fact": "Im Südsudan verläuft sich der Weisse Nil in einem riesigen Sumpf, dem Sudd. Der Name heisst «Barriere»: Schwimmende Inseln aus Papyrus versperrten den Schiffen immer wieder den Weg.",
+  "source": "https://en.wikipedia.org/wiki/Sudd"
+ },
+ {
+  "id": "STP",
+  "name": "São Tomé und Príncipe",
+  "capital": "São Tomé",
+  "capitalNote": "",
+  "fact": "Mitten aus dem Regenwald von São Tomé schiesst eine Felsnadel in den Himmel. Der Pico Cão Grande ist der erstarrte Pfropfen eines Vulkans, dessen Mantel längst verwittert ist.",
+  "source": "https://en.wikipedia.org/wiki/Pico_C%C3%A3o_Grande"
+ },
+ {
+  "id": "SWZ",
+  "name": "Eswatini",
+  "capital": "Mbabane",
+  "capitalNote": "Mbabane ist Verwaltungssitz, Lobamba Sitz von Parlament und Königshaus.",
+  "fact": "Beim Umhlanga-Fest in Eswatini tragen junge Frauen hohes Schilfrohr wie einen wandernden Wald zur Königinmutter. Damit wird der Windschutz um ihr Dorf geflickt, dann wird getanzt.",
+  "source": "https://en.wikipedia.org/wiki/Umhlanga_(ceremony)"
+ },
+ {
+  "id": "SYC",
+  "name": "Seychellen",
+  "capital": "Victoria",
+  "capitalNote": "",
+  "fact": "Riesige Nüsse trieben im Meer, und viele glaubten, sie wüchsen an einem Baum auf dem Meeresgrund. In Wahrheit stammt die Coco de Mer von einer Palme, die wild nur auf den Seychellen wächst.",
+  "source": "https://en.wikipedia.org/wiki/Lodoicea"
+ },
+ {
+  "id": "TCD",
+  "name": "Tschad",
+  "capital": "N’Djamena",
+  "capitalNote": "",
+  "fact": "In einer Felsschlucht mitten in der Sahara trinken Kamelkarawanen aus einem Wasserloch, und im selben Wasser leben Krokodile. Sie sind Überlebende aus einer Zeit, als die Wüste grün war.",
+  "source": "https://www.iflscience.com/guelta-darchei-a-surreal-oasis-in-the-heart-of-the-sahara-desert-75317"
+ },
+ {
+  "id": "TGO",
+  "name": "Togo",
+  "capital": "Lomé",
+  "capitalNote": "",
+  "fact": "Im Norden Togos bauen die Batammariba Lehmhäuser wie kleine Burgen mit Türmchen. Unten sind nachts die Tiere, darüber wird gekocht, und auf dem Dach trocknet das Getreide.",
+  "source": "https://fieldstudyoftheworld.com/defensive-and-spiritual-tata-sombas-of-the-batammariba/"
+ },
+ {
+  "id": "TUN",
+  "name": "Tunesien",
+  "capital": "Tunis",
+  "capitalNote": "",
+  "fact": "In Matmata gräbt man sein Haus in die Erde: ein tiefes Loch als Innenhof, rundherum Höhlen als Zimmer, kühl im Sommer. In einem solchen Haus wohnte im Film «Star Wars» Luke Skywalker.",
+  "source": "https://en.wikipedia.org/wiki/Matmata,_Tunisia"
+ },
+ {
+  "id": "TZA",
+  "name": "Tansania",
+  "capital": "Dodoma",
+  "capitalNote": "Dodoma ist die offizielle Hauptstadt, Daressalam die grösste Stadt und das wirtschaftliche Zentrum.",
+  "fact": "In Tansania ist ein Vulkan in sich zusammengestürzt, und in der riesigen Schüssel leben heute Löwen, Zebras und Gnus. Vom Rand des Ngorongoro-Kraters schaut man ihnen von oben zu.",
+  "source": "https://en.wikipedia.org/wiki/Ngorongoro_Conservation_Area"
+ },
+ {
+  "id": "UGA",
+  "name": "Uganda",
+  "capital": "Kampala",
+  "capitalNote": "",
+  "fact": "Auf Ugandas Flagge steht ein Kranich mit goldener Federkrone auf einem Bein. Das andere hebt er zum nächsten Schritt: Das Land geht vorwärts.",
+  "source": "https://www.worldatlas.com/webimage/flags/countrys/africa/uganda.htm"
+ },
+ {
+  "id": "ZAF",
+  "name": "Südafrika",
+  "capital": "Pretoria",
+  "capitalNote": "Südafrika hat drei Hauptstädte: Pretoria (Regierung), Kapstadt (Parlament) und Bloemfontein (Justiz).",
+  "fact": "Am Boulders Beach bei Kapstadt watscheln Pinguine über den Sand, als kämen sie gerade vom Baden. Zwischen runden Granitfelsen teilen sie sich die Bucht mit den Badegästen.",
+  "source": "https://en.wikipedia.org/wiki/Boulders_Beach"
+ },
+ {
+  "id": "ZMB",
+  "name": "Sambia",
+  "capital": "Lusaka",
+  "capitalNote": "",
+  "fact": "Wenn der Sambesi die Ebene überflutet, zieht der König der Lozi mit dem Boot um. Seine schwarz-weisse Barke trägt einen riesigen Elefanten, der mit den Ohren wackeln kann, und Dutzende paddeln.",
+  "source": "https://en.wikipedia.org/wiki/Kuomboka"
+ },
+ {
+  "id": "ZWE",
+  "name": "Simbabwe",
+  "capital": "Harare",
+  "capitalNote": "",
+  "fact": "Simbabwe bedeutet wohl «Häuser aus Stein», nach einer alten Königsstadt, deren mächtige Mauern ganz ohne Mörtel halten. Dort fand man Vögel aus Speckstein, und einer davon sitzt heute auf der Flagge.",
+  "source": "https://en.wikipedia.org/wiki/Great_Zimbabwe"
+ }
+]

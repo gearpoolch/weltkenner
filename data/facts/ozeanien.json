@@ -1,0 +1,114 @@
+[
+ {
+  "id": "AUS",
+  "name": "Australien",
+  "capital": "Canberra",
+  "capitalNote": "",
+  "fact": "In der Opalstadt Coober Pedy wird es im Sommer so heiss, dass viele Menschen unter der Erde wohnen. In den Fels gegraben sind Schlafzimmer, Stuben und sogar Kirchen.",
+  "source": "https://en.wikipedia.org/wiki/Coober_Pedy"
+ },
+ {
+  "id": "FJI",
+  "name": "Fidschi",
+  "capital": "Suva",
+  "capitalNote": "",
+  "fact": "Auf der Insel Beqa gehen Männer barfuss über glühend heisse Steine. Die Legende sagt: Ein Vorfahre griff im Bach nach einem Aal, zog aber einen Geist heraus. Zum Dank fürs Freilassen schenkte der ihm Macht über das Feuer.",
+  "source": "https://www.fijitimes.com.fj/beqa-islands-unique-firewalking-gift/"
+ },
+ {
+  "id": "FSM",
+  "name": "Mikronesien",
+  "capital": "Palikir",
+  "capitalNote": "",
+  "fact": "Auf der Insel Yap gibt es Geld aus Stein: Scheiben mit einem Loch, manche grösser als ein Mensch. Eine versank einst im Meer, doch man bezahlte weiter mit ihr, denn alle wussten, wem sie gehört.",
+  "source": "https://en.wikipedia.org/wiki/Rai_stones"
+ },
+ {
+  "id": "KIR",
+  "name": "Kiribati",
+  "capital": "Süd-Tarawa",
+  "capitalNote": "",
+  "fact": "Kiribatis Inseln liegen verstreut beidseits des Äquators. Die Datumsgrenze macht extra einen grossen Bogen um das Land, damit auf allen Inseln derselbe Tag ist.",
+  "source": "https://en.wikipedia.org/wiki/Geography_of_Kiribati"
+ },
+ {
+  "id": "MHL",
+  "name": "Marshallinseln",
+  "capital": "Majuro",
+  "capitalNote": "",
+  "fact": "Seefahrer bastelten hier Karten aus Stäbchen und Muscheln: Die Stäbchen zeigten die Wellen, die Muscheln die Inseln. Sie lernten sie an Land auswendig und spürten unterwegs die Dünung.",
+  "source": "https://en.wikipedia.org/wiki/Stick_chart"
+ },
+ {
+  "id": "NRU",
+  "name": "Nauru",
+  "capital": "Yaren",
+  "capitalNote": "Nauru hat keine offizielle Hauptstadt; die Regierung sitzt im Distrikt Yaren.",
+  "fact": "Die Flagge ist eine kleine Landkarte: Der gelbe Strich ist der Äquator, das Blau der Ozean. Der weisse Stern knapp darunter ist Nauru selbst, ganz allein im Pazifik.",
+  "source": "https://en.wikipedia.org/wiki/Flag_of_Nauru"
+ },
+ {
+  "id": "NZL",
+  "name": "Neuseeland",
+  "capital": "Wellington",
+  "capitalNote": "",
+  "fact": "In den Höhlen von Waitomo gleitet man im Boot durchs Dunkel, und über einem funkelt ein Sternenhimmel. Es sind leuchtende Larven, die mit klebrigen Fäden Insekten angeln.",
+  "source": "https://en.wikipedia.org/wiki/Waitomo_Glowworm_Caves"
+ },
+ {
+  "id": "PLW",
+  "name": "Palau",
+  "capital": "Ngerulmud",
+  "capitalNote": "",
+  "fact": "In einem See auf Palau kann man zwischen goldenen Quallen schnorcheln, ohne dass sie einem wehtun. Tagsüber wandern sie durchs Wasser, immer der Sonne nach.",
+  "source": "https://kvia.com/entertainment/cnn-style/2026/05/13/i-spent-years-staring-at-the-jellyfish-lake-on-my-screensaver-the-reality-was-something-else/"
+ },
+ {
+  "id": "PNG",
+  "name": "Papua-Neuguinea",
+  "capital": "Port Moresby",
+  "capitalNote": "",
+  "fact": "Junge Huli-Männer gehen in eine Perückenschule. Dort lassen sie ihr Haar wachsen, formen es noch auf dem Kopf und machen daraus prächtige Perücken, geschmückt mit Blumen und langen Federn.",
+  "source": "https://www.odditycentral.com/travel/the-huli-warriors-of-papua-new-guinea-and-their-elaborate-wigs.html"
+ },
+ {
+  "id": "SLB",
+  "name": "Salomonen",
+  "capital": "Honiara",
+  "capitalNote": "",
+  "fact": "Auf der Insel Savo brütet der Vulkan: Grossfusshühner vergraben ihre Eier im warmen Sand und lassen sie dort allein. Die Küken buddeln sich später ohne Hilfe ans Licht.",
+  "source": "https://www.visitsolomons.com.sb/wp-content/uploads/2019/06/BBC-Wildlife-megapodes.pdf"
+ },
+ {
+  "id": "TON",
+  "name": "Tonga",
+  "capital": "Nuku’alofa",
+  "capitalNote": "",
+  "fact": "Wer sich hier schick macht, bindet sich eine geflochtene Matte um die Hüfte. Die Legende erzählt von Seeleuten mit zerrissenen Kleidern, die ihr Mattensegel zerschnitten, um anständig vor den König zu treten.",
+  "source": "https://en.wikipedia.org/wiki/Ta%CA%BBovala"
+ },
+ {
+  "id": "TUV",
+  "name": "Tuvalu",
+  "capital": "Funafuti",
+  "capitalNote": "",
+  "fact": "Die Landebahn ist hier der Spielplatz: Auf dem Asphalt wird Ball gespielt und Freunde treffen sich. Heult die Sirene, räumen alle die Piste, denn dann kommt ein Flugzeug.",
+  "source": "https://en.wikipedia.org/wiki/Funafuti_International_Airport"
+ },
+ {
+  "id": "VUT",
+  "name": "Vanuatu",
+  "capital": "Port Vila",
+  "capitalNote": "",
+  "fact": "Auf der Insel Pentecost springen Männer kopfüber von hohen Holztürmen, nur mit Lianen an den Knöcheln. Ein guter Sprung soll eine reiche Yamswurzel-Ernte bringen.",
+  "source": "https://en.wikipedia.org/wiki/Land_diving"
+ },
+ {
+  "id": "WSM",
+  "name": "Samoa",
+  "capital": "Apia",
+  "capitalNote": "",
+  "fact": "An der Küste von Savai’i schiesst das Meer durch Löcher im Lavagestein wie ein Geysir empor. Einheimische legen Kokosnüsse hinein, und die nächste Welle feuert sie in den Himmel wie eine Kanone.",
+  "source": "https://everything-everywhere.com/behind-the-lens-blowhole-with-coconut-in-samoa/"
+ }
+]

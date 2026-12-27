@@ -1,0 +1,98 @@
+[
+ {
+  "id": "ARG",
+  "name": "Argentinien",
+  "capital": "Buenos Aires",
+  "capitalNote": "",
+  "fact": "In Patagonien schiebt sich der Perito-Moreno-Gletscher quer durch einen See und staut ihn wie eine Mauer. Das Wasser frisst einen Tunnel ins Eis, bis der blaue Bogen donnernd zusammenbricht.",
+  "source": "https://en.wikipedia.org/wiki/Perito_Moreno_Glacier"
+ },
+ {
+  "id": "BOL",
+  "name": "Bolivien",
+  "capital": "Sucre",
+  "capitalNote": "Sucre ist die Hauptstadt laut Verfassung, Regierung und Parlament sitzen in La Paz.",
+  "fact": "Wenn Regen auf die riesige Salzwüste von Uyuni fällt, wird sie zum Spiegel. Wolken schweben dann über und unter dir, und es sieht aus, als würdest du durch den Himmel gehen.",
+  "source": "https://www.nationalgeographic.com/travel/article/how-to-see-salar-de-uyuni-salt-flats-bolivia"
+ },
+ {
+  "id": "BRA",
+  "name": "Brasilien",
+  "capital": "Brasília",
+  "capitalNote": "",
+  "fact": "Bei Manaus treffen sich zwei Flüsse, einer dunkel wie Tee, einer hell wie Milchkaffee. Lange fliessen sie im selben Bett nebeneinander her, ohne sich zu mischen, als wäre eine Linie ins Wasser gezogen.",
+  "source": "https://en.wikipedia.org/wiki/Meeting_of_Waters"
+ },
+ {
+  "id": "CHL",
+  "name": "Chile",
+  "capital": "Santiago",
+  "capitalNote": "",
+  "fact": "In der staubtrockenen Atacama-Wüste schlafen Blumensamen jahrelang im Boden. Fällt einmal genug Regen, wachen sie auf, und der Sand verschwindet unter einem Blütenteppich.",
+  "source": "https://www.nationalgeographic.com/science/article/chile-atacama-desert-wildflower-super-bloom-video-spd"
+ },
+ {
+  "id": "COL",
+  "name": "Kolumbien",
+  "capital": "Bogotá",
+  "capitalNote": "",
+  "fact": "Der Fluss Caño Cristales färbt sich für einige Zeit im Jahr leuchtend rot. Schuld ist eine Wasserpflanze am Grund. Dazwischen schimmert es gelb, grün und blau, wie ein flüssiger Regenbogen.",
+  "source": "https://en.wikipedia.org/wiki/Ca%C3%B1o_Cristales"
+ },
+ {
+  "id": "ECU",
+  "name": "Ecuador",
+  "capital": "Quito",
+  "capitalNote": "",
+  "fact": "Auf den Galápagos-Inseln tauchen Echsen im Meer nach Algen. Das verschluckte Salz niesen sie einfach wieder aus, und oft landet es auf ihrem Kopf wie eine weisse Perücke.",
+  "source": "https://en.wikipedia.org/wiki/Marine_iguana"
+ },
+ {
+  "id": "GUY",
+  "name": "Guyana",
+  "capital": "Georgetown",
+  "capitalNote": "",
+  "fact": "Neben dem tosenden Kaieteur-Wasserfall verbringen winzige goldene Frösche ihr ganzes Leben in den Wasserbechern riesiger Pflanzen. Die Väter tragen ihre Kaulquappen huckepack von Pfütze zu Pfütze.",
+  "source": "https://www.jyu.fi/en/news/home-is-where-the-high-quality-resources-are-nursery-characteristics-and-territory-distribution"
+ },
+ {
+  "id": "PER",
+  "name": "Peru",
+  "capital": "Lima",
+  "capitalNote": "",
+  "fact": "Über eine Schlucht in den Anden hängt eine Brücke aus Gras. Jedes Jahr flechten die Dörfer aus Halmen neue dicke Seile und bauen sie gemeinsam neu, wie einst die Inka.",
+  "source": "https://ich.unesco.org/en/RL/knowledge-skills-and-rituals-related-to-the-annual-renewal-of-the-qeswachaka-bridge-00594"
+ },
+ {
+  "id": "PRY",
+  "name": "Paraguay",
+  "capital": "Asunción",
+  "capitalNote": "",
+  "fact": "Diese Flagge muss man umdrehen: Vorne prangt ein Stern im Kranz, hinten sitzt ein Löwe unter einer roten Mütze. Vorder- und Rückseite zeigen also verschiedene Bilder.",
+  "source": "https://en.wikipedia.org/wiki/Flag_of_Paraguay"
+ },
+ {
+  "id": "SUR",
+  "name": "Suriname",
+  "capital": "Paramaribo",
+  "capitalNote": "",
+  "fact": "In der Hauptstadt Paramaribo stehen eine Synagoge und eine Moschee direkt nebeneinander an derselben Strasse, wie zwei gute Nachbarinnen.",
+  "source": "https://en.wikipedia.org/wiki/Mosque_Keizerstraat"
+ },
+ {
+  "id": "URY",
+  "name": "Uruguay",
+  "capital": "Montevideo",
+  "capitalNote": "",
+  "fact": "Die Thermosflasche unter den Arm geklemmt, den Matebecher in der Hand: So spazieren viele Leute durch Uruguay. Sie schlürfen ihren Tee auf der Strasse, im Bus und am Strand.",
+  "source": "https://soundsandcolours.com/articles/uruguay/mate-sharing-is-a-tradition-3749/"
+ },
+ {
+  "id": "VEN",
+  "name": "Venezuela",
+  "capital": "Caracas",
+  "capitalNote": "",
+  "fact": "Wo der Fluss Catatumbo in den Maracaibo-See mündet, zucken in sehr vielen Nächten Blitze, immer am selben Ort und oft stundenlang. Der Himmel flackert dort wie eine kaputte Neonröhre.",
+  "source": "https://en.wikipedia.org/wiki/Catatumbo_lightning"
+ }
+]

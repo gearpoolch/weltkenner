@@ -1,0 +1,370 @@
+[
+ {
+  "id": "ALB",
+  "name": "Albanien",
+  "capital": "Tirana",
+  "capitalNote": "",
+  "fact": "Auf der roten Flagge breitet ein schwarzer Adler mit zwei Köpfen die Flügel aus. Viele Albaner hören den Adler sogar im Namen ihres Landes: Es heisst dort Shqipëria, und «shqiponjë» bedeutet Adler.",
+  "source": "https://en.wikipedia.org/wiki/Names_of_the_Albanians_and_Albania"
+ },
+ {
+  "id": "AND",
+  "name": "Andorra",
+  "capital": "Andorra la Vella",
+  "capitalNote": "",
+  "fact": "Zwischen Spanien und Frankreich teilen sich zwei Fürsten dieses kleine Bergland. Einer ist ein Bischof aus Spanien, der andere der Präsident von Frankreich, der hier also nebenbei Fürst ist.",
+  "source": "https://en.wikipedia.org/wiki/Co-princes_of_Andorra"
+ },
+ {
+  "id": "AUT",
+  "name": "Österreich",
+  "capital": "Wien",
+  "capitalNote": "",
+  "fact": "Im Salzbergwerk bei Hallein setzt man sich rittlings auf zwei Holzschienen und saust in die Tiefe. Das Bergwerk reicht sogar unter der Grenze hindurch bis nach Bayern.",
+  "source": "https://en.wikipedia.org/wiki/Hallein_Salt_Mine"
+ },
+ {
+  "id": "BEL",
+  "name": "Belgien",
+  "capital": "Brüssel",
+  "capitalNote": "",
+  "fact": "Am Strand von Oostduinkerke reiten Fischer in die Nordsee hinaus, bis den kräftigen Pferden das Wasser zur Brust reicht. Hinter sich her ziehen sie ein Netz, in dem Garnelen zappeln.",
+  "source": "https://en.wikipedia.org/wiki/Shrimp_fishing_on_horse_back_in_Oostduinkerke"
+ },
+ {
+  "id": "BGR",
+  "name": "Bulgarien",
+  "capital": "Sofia",
+  "capitalNote": "",
+  "fact": "Bei Sonnenaufgang ziehen Pflückerinnen und Pflücker durch die Felder im Tal der Rosen. Sie müssen sich beeilen: Später am Tag verfliegt das kostbare Rosenöl aus den Blüten.",
+  "source": "https://www.nationalgeographic.com/travel/article/things-to-do-rose-harvest-festival"
+ },
+ {
+  "id": "BIH",
+  "name": "Bosnien und Herzegowina",
+  "capital": "Sarajevo",
+  "capitalNote": "",
+  "fact": "In Mostar wölbt sich die «Alte Brücke» aus Stein hoch über die Neretva. Mutige springen von ihrem Scheitel in den eiskalten Fluss, während unten am Ufer alle den Atem anhalten.",
+  "source": "https://www.euronews.com/travel/2021/09/08/bridge-diving-in-bosnia-brave-enough-to-make-the-leap"
+ },
+ {
+  "id": "BLR",
+  "name": "Belarus",
+  "capital": "Minsk",
+  "capitalNote": "",
+  "fact": "Am Rand der Flagge läuft ein rot-weisses Stickmuster entlang, wie auf einem bestickten Tuch. Es geht auf die Bäuerin Matrona Markewitsch zurück. Ihr Muster hiess «Die aufgehende Sonne».",
+  "source": "https://crwflags.com/fotw/flags/su-by.html"
+ },
+ {
+  "id": "CHE",
+  "name": "Schweiz",
+  "capital": "Bern",
+  "capitalNote": "Bern heisst offiziell nicht Hauptstadt, sondern Bundesstadt.",
+  "fact": "In Bern springen die Leute im Sommer nach Feierabend in die Aare und lassen sich von der Strömung mitten durch die Stadt tragen.",
+  "source": "https://www.travelbook.de/reiseziele/schwimmen-in-bern-aare"
+ },
+ {
+  "id": "CYP",
+  "name": "Zypern",
+  "capital": "Nikosia",
+  "capitalNote": "",
+  "fact": "Die Flagge ist eine kleine Landkarte: Sie zeigt die Form der Insel, gemalt in der Farbe von Kupfer. Für dieses Metall war Zypern schon in der Antike berühmt. Darunter liegen zwei Olivenzweige.",
+  "source": "https://en.wikipedia.org/wiki/Flag_of_Cyprus"
+ },
+ {
+  "id": "CZE",
+  "name": "Tschechien",
+  "capital": "Prag",
+  "capitalNote": "",
+  "fact": "In Karlsbad spazieren Kurgäste mit Porzellantassen von Quelle zu Quelle. Das warme Wasser trinken sie durch den Henkel: Er ist hohl und dient als Trinkhalm.",
+  "source": "https://www.inyourpocket.com/Karlovy-Vary/how-to-take-the-waters-in-karlovy-vary_82182f"
+ },
+ {
+  "id": "DEU",
+  "name": "Deutschland",
+  "capital": "Berlin",
+  "capitalNote": "",
+  "fact": "Zur Nordseeinsel Neuwerk kann man mit der Pferdekutsche fahren, und zwar über den Meeresboden. Bei Ebbe rollen die Wagen durch Schlick und Priele, wo bei Flut wieder die Wellen schlagen.",
+  "source": "https://de.wikivoyage.org/wiki/Neuwerk"
+ },
+ {
+  "id": "DNK",
+  "name": "Dänemark",
+  "capital": "Kopenhagen",
+  "capitalNote": "",
+  "fact": "Ganz im Norden läuft Dänemark in eine schmale Sandspitze aus. Dort prallen die Wellen zweier Meere aufeinander, und man kann mit je einem Fuss in einem davon stehen.",
+  "source": "https://toppenafdanmark.dk/en/skagen/what-do/grenen-skagen"
+ },
+ {
+  "id": "ESP",
+  "name": "Spanien",
+  "capital": "Madrid",
+  "capitalNote": "",
+  "fact": "An Silvester schaut ganz Spanien auf die Turmuhr an der Puerta del Sol in Madrid. Zu jedem Glockenschlag um Mitternacht steckt man sich eine Traube in den Mund. Wer trödelt, hat am Ende volle Backen.",
+  "source": "https://en.wikipedia.org/wiki/Twelve_Grapes"
+ },
+ {
+  "id": "EST",
+  "name": "Estland",
+  "capital": "Tallinn",
+  "capitalNote": "",
+  "fact": "In Estland ist Schaukeln ein Extremsport namens Kiiking. Man steht festgeschnallt auf einer riesigen Schaukel und holt Schwung, bis man kopfüber einmal ganz herumfliegt.",
+  "source": "https://en.wikipedia.org/wiki/Kiiking"
+ },
+ {
+  "id": "FIN",
+  "name": "Finnland",
+  "capital": "Helsinki",
+  "capitalNote": "",
+  "fact": "Die Flagge sieht aus wie das Land von oben: Das Blau steht für die vielen Seen, das Weiss für den Schnee im Winter. So beschrieb es ein finnischer Dichter.",
+  "source": "https://finland.fi/life-society/the-finnish-flag/"
+ },
+ {
+  "id": "FRA",
+  "name": "Frankreich",
+  "capital": "Paris",
+  "capitalNote": "",
+  "fact": "Die Franzosen nennen ihr Land oft «l'Hexagone», das Sechseck. Fährt man auf der Karte mit dem Finger den Umriss nach, erkennt man die sechs Ecken.",
+  "source": "https://www.france.fr/de/artikel/steckbrief-frankreich/"
+ },
+ {
+  "id": "GBR",
+  "name": "Vereinigtes Königreich",
+  "capital": "London",
+  "capitalNote": "",
+  "fact": "Im Tower von London leben Raben mit einem eigenen Rabenmeister. Die Legende sagt: Fliegen die Vögel eines Tages fort, stürzt das Königreich ein. Darum werden sie bestens umsorgt.",
+  "source": "https://www.hrp.org.uk/tower-of-london/whats-on/the-ravens/"
+ },
+ {
+  "id": "GRC",
+  "name": "Griechenland",
+  "capital": "Athen",
+  "capitalNote": "",
+  "fact": "In Meteora sitzen Klöster wie Vogelnester auf hohen Felstürmen. Früher gab es keine Treppen: Besucher und Vorräte wurden in einem Netz am Seil hinaufgezogen.",
+  "source": "https://en.wikipedia.org/wiki/Meteora"
+ },
+ {
+  "id": "HRV",
+  "name": "Kroatien",
+  "capital": "Zagreb",
+  "capitalNote": "",
+  "fact": "In «Krawatte» steckt das Wort «Kroate». Kroatische Reiter trugen in Frankreich geknotete Halstücher, und das gefiel den Franzosen so gut, dass sie die Mode übernahmen.",
+  "source": "https://croatianhistory.net/etf/cravate.html"
+ },
+ {
+  "id": "HUN",
+  "name": "Ungarn",
+  "capital": "Budapest",
+  "capitalNote": "",
+  "fact": "In Budapest sitzen Leute mitten im Winter draussen im warmen Thermalbad und spielen Schach. Das Brett schwimmt auf dem Wasser, und rundherum steigt dichter Dampf auf.",
+  "source": "https://www.budapest-trip.com/de/reisefuehrer/freibader-winter-budapest/"
+ },
+ {
+  "id": "IRL",
+  "name": "Irland",
+  "capital": "Dublin",
+  "capitalNote": "",
+  "fact": "Irlands Wappen ist eine Harfe. Auch eine berühmte Bierbrauerei hat eine im Logo, und zwar schon länger als der Staat. Damit man sie nicht verwechselt, schauen die zwei Harfen in entgegengesetzte Richtungen.",
+  "source": "https://en.wikipedia.org/wiki/Coat_of_arms_of_Ireland"
+ },
+ {
+  "id": "ISL",
+  "name": "Island",
+  "capital": "Reykjavik",
+  "capitalNote": "",
+  "fact": "In der Silfra-Spalte schwebt man schnorchelnd durch glasklares Gletscherwasser. Der Graben liegt dort, wo die Erdplatten von Nordamerika und Europa auseinanderdriften.",
+  "source": "https://guidetoiceland.is/travel-iceland/drive/silfra"
+ },
+ {
+  "id": "ITA",
+  "name": "Italien",
+  "capital": "Rom",
+  "capitalNote": "",
+  "fact": "Italien sieht auf der Karte aus wie ein Stiefel. Apulien ist der Absatz, Kalabrien die Spitze, und direkt davor liegt Sizilien wie ein Ball, der gleich weggekickt wird.",
+  "source": "https://de.wikivoyage.org/wiki/Italien"
+ },
+ {
+  "id": "XKX",
+  "name": "Kosovo",
+  "capital": "Pristina",
+  "capitalNote": "",
+  "fact": "Mitten in Pristina stehen riesige Buchstaben: «NEWBORN», neugeboren. Zum Geburtstag des jungen Landes bekommen sie immer wieder ein neues Kleid aus Farbe.",
+  "source": "https://en.wikipedia.org/wiki/Newborn_monument"
+ },
+ {
+  "id": "LIE",
+  "name": "Liechtenstein",
+  "capital": "Vaduz",
+  "capitalNote": "",
+  "fact": "Früher sah die blau-rote Flagge von Liechtenstein genauso aus wie die von Haiti. Damit man die beiden unterscheiden kann, bekam sie eine goldene Krone in die Ecke. Sie passt gut, denn Liechtenstein hat einen Fürsten.",
+  "source": "https://en.wikipedia.org/wiki/Flag_of_Liechtenstein"
+ },
+ {
+  "id": "LTU",
+  "name": "Litauen",
+  "capital": "Vilnius",
+  "capitalNote": "",
+  "fact": "Bei Šiauliai verschwindet ein Hügel unter einem Wald aus Kreuzen, die Menschen seit Generationen dort aufstellen. Weht der Wind, klingeln die daran aufgehängten Rosenkränze leise.",
+  "source": "https://www.nationalgeographic.com/travel/article/things-to-do-hill-of-crosses-religious-tourism"
+ },
+ {
+  "id": "LUX",
+  "name": "Luxemburg",
+  "capital": "Luxemburg",
+  "capitalNote": "",
+  "fact": "In Echternach wird eine Prozession nicht gegangen, sondern gehüpft. Zu immer derselben Melodie springen die Menschen in Reihen durch die Gassen, verbunden durch weisse Taschentücher.",
+  "source": "https://en.wikipedia.org/wiki/Dancing_procession_of_Echternach"
+ },
+ {
+  "id": "LVA",
+  "name": "Lettland",
+  "capital": "Riga",
+  "capitalNote": "",
+  "fact": "In Kuldīga können Fische scheinbar fliegen: Auf ihrer Wanderung springen sie den breiten, niedrigen Wasserfall der Venta hinauf. Früher fing man sie dort mit Körben direkt aus der Luft.",
+  "source": "https://en.wikipedia.org/wiki/Venta_Rapid"
+ },
+ {
+  "id": "MCO",
+  "name": "Monaco",
+  "capital": "Monaco",
+  "capitalNote": "Monaco ist ein Stadtstaat: Stadt und Land sind dasselbe.",
+  "fact": "In Monaco wird die Stadt zur Rennstrecke: Formel-1-Autos donnern durch die normalen Strassen, durch einen Tunnel und am Hafen mit den Jachten entlang.",
+  "source": "https://en.wikipedia.org/wiki/Circuit_de_Monaco"
+ },
+ {
+  "id": "MDA",
+  "name": "Moldawien",
+  "capital": "Chisinau",
+  "capitalNote": "",
+  "fact": "Unter dem Ort Cricova liegt eine ganze Stadt aus Wein. Die langen Kellergänge haben Strassennamen, und benannt sind sie nach bekannten Weinen.",
+  "source": "https://www.amusingplanet.com/2018/09/moldovas-underground-wine-city.html"
+ },
+ {
+  "id": "MKD",
+  "name": "Nordmazedonien",
+  "capital": "Skopje",
+  "capitalNote": "",
+  "fact": "Auf dem Dojransee helfen im Winter Vögel beim Fischen. Kormorane tauchen, die Fische fliehen vor ihnen und schwimmen geradewegs in die Netze der Fischer.",
+  "source": "https://www.euronews.com/2014/06/04/idyllic-scenes-on-the-macedonian-nature-trail"
+ },
+ {
+  "id": "MLT",
+  "name": "Malta",
+  "capital": "Valletta",
+  "capitalNote": "",
+  "fact": "Viele von Maltas bunten Fischerbooten schauen zurück: Vorne am Bug sind zwei Augen aufgemalt. Sie sollen die Fischer draussen auf dem Meer beschützen.",
+  "source": "https://thinkmagazine.mt/luzzu-truths"
+ },
+ {
+  "id": "MNE",
+  "name": "Montenegro",
+  "capital": "Podgorica",
+  "capitalNote": "",
+  "fact": "Der Name bedeutet «Schwarzer Berg». Gemeint ist der Lovćen: Seine Hänge waren so dicht bewaldet, dass der Berg von weitem schwarz aussah.",
+  "source": "https://en.wikipedia.org/wiki/Mount_Lov%C4%87en"
+ },
+ {
+  "id": "NLD",
+  "name": "Niederlande",
+  "capital": "Amsterdam",
+  "capitalNote": "Hauptstadt ist Amsterdam, die Regierung sitzt aber in Den Haag.",
+  "fact": "Am Flughafen Schiphol landen Flugzeuge tiefer als der Meeresspiegel. Wo heute Pisten liegen, schwappte früher teils ein grosser See, bis die Niederländer ihn trockenlegten.",
+  "source": "https://en.wikipedia.org/wiki/Amsterdam_Airport_Schiphol"
+ },
+ {
+  "id": "NOR",
+  "name": "Norwegen",
+  "capital": "Oslo",
+  "capitalNote": "",
+  "fact": "Hoch über dem Geirangerfjord klebt der Hof Skageflå an der Felswand. Die Legende erzählt: Kam der Steuereintreiber, zog der Bauer einfach die Leiter hoch.",
+  "source": "https://www.novo-monde.com/en/skagefla-hike-geiranger/"
+ },
+ {
+  "id": "POL",
+  "name": "Polen",
+  "capital": "Warschau",
+  "capitalNote": "",
+  "fact": "In Krakau spielt zu jeder vollen Stunde ein Trompeter vom Kirchturm. Mitten in der Melodie bricht er plötzlich ab. Der Legende nach traf einen Turmwächter beim Warnruf ein Pfeil.",
+  "source": "https://en.wikipedia.org/wiki/St._Mary%27s_Trumpet_Call"
+ },
+ {
+  "id": "PRT",
+  "name": "Portugal",
+  "capital": "Lissabon",
+  "capitalNote": "",
+  "fact": "In Portugals Korkeichenwäldern schälen Arbeiter die Rinde mit der Axt in grossen Stücken vom Stamm. Dann malen sie eine Zahl auf den nackten Baum. Sie verrät, wann er zuletzt geschält wurde.",
+  "source": "https://www.core77.com/posts/20839/men-in-trees-a-look-at-the-annual-portuguese-cork-harvest-20839"
+ },
+ {
+  "id": "ROU",
+  "name": "Rumänien",
+  "capital": "Bukarest",
+  "capitalNote": "",
+  "fact": "In Săpânța gibt es einen fröhlichen Friedhof. Auf leuchtend blauen Holzkreuzen erzählen bunte Bilder und freche Gedichte aus dem Leben der Verstorbenen.",
+  "source": "https://en.wikipedia.org/wiki/Merry_Cemetery"
+ },
+ {
+  "id": "RUS",
+  "name": "Russland",
+  "capital": "Moskau",
+  "capitalNote": "",
+  "fact": "Russland ist so breit, dass zwei Tageszeiten gleichzeitig herrschen: Wenn man in Kaliningrad an der Ostsee frühstückt, wird in Kamtschatka am Pazifik schon das Abendessen gekocht.",
+  "source": "https://en.wikipedia.org/wiki/Time_in_Russia"
+ },
+ {
+  "id": "SMR",
+  "name": "San Marino",
+  "capital": "San Marino",
+  "capitalNote": "",
+  "fact": "Drei Burgtürme stehen auf den drei Gipfeln des Monte Titano. Genau diese Türme sind auch auf der Flagge zu sehen, mitten im Wappen.",
+  "source": "https://en.wikipedia.org/wiki/Three_Towers_of_San_Marino"
+ },
+ {
+  "id": "SRB",
+  "name": "Serbien",
+  "capital": "Belgrad",
+  "capitalNote": "",
+  "fact": "Mitten im Fluss Drina steht ein winziges Holzhaus auf einem einzelnen Felsen. Jugendliche bauten dort eine Hütte aus Brettern, die der Fluss angeschwemmt hatte.",
+  "source": "https://en.wikipedia.org/wiki/Drina_river_house"
+ },
+ {
+  "id": "SVK",
+  "name": "Slowakei",
+  "capital": "Bratislava",
+  "capitalNote": "",
+  "fact": "In der Hohen Tatra tragen Männer mit hölzernen Rückengestellen Vorräte zu Fuss zu abgelegenen Berghütten hinauf, sogar Bierfässer. Man nennt sie die Sherpas der Tatra.",
+  "source": "https://stories.hanwag.com/en/sole-people/high-tatra-sherpa-stevo-backor-a-strong-character/"
+ },
+ {
+  "id": "SVN",
+  "name": "Slowenien",
+  "capital": "Ljubljana",
+  "capitalNote": "",
+  "fact": "Im Bleder See liegt eine kleine Insel mit einer Kirche. Wer dort heiratet, hat Arbeit vor sich: Der Bräutigam trägt die Braut die ganze lange Steintreppe hinauf.",
+  "source": "https://www.blejskiotok.si/en/experiences/weddings/"
+ },
+ {
+  "id": "SWE",
+  "name": "Schweden",
+  "capital": "Stockholm",
+  "capitalNote": "",
+  "fact": "In Lappland schläft man in einem Hotel aus Eis, sogar das Bett ist daraus gebaut. Im Frühling schmilzt es zurück in den Fluss, und im nächsten Winter entsteht es neu.",
+  "source": "https://en.wikipedia.org/wiki/Icehotel_(Jukkasj%C3%A4rvi)"
+ },
+ {
+  "id": "UKR",
+  "name": "Ukraine",
+  "capital": "Kiew",
+  "capitalNote": "",
+  "fact": "Stell dich in Gedanken vor ein reifes Weizenfeld im Sommer: unten alles gelb, oben alles blau. Genau so sieht die Flagge aus, und so wird sie auch oft gedeutet.",
+  "source": "https://en.wikipedia.org/wiki/National_colours_of_Ukraine"
+ },
+ {
+  "id": "VAT",
+  "name": "Vatikanstadt",
+  "capital": "Vatikanstadt",
+  "capitalNote": "Die Vatikanstadt ist ein Stadtstaat mitten in Rom.",
+  "fact": "Wird ein neuer Papst gewählt, starren alle auf einen kleinen Schornstein auf der Sixtinischen Kapelle. Schwarzer Rauch heisst: weiter warten. Weisser Rauch heisst: Wir haben einen Papst!",
+  "source": "https://planet-wissen.de/kultur/religion/paepste/pwiediepapstwahlimkonklave100.html"
+ }
+]

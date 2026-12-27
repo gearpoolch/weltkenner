@@ -1,0 +1,386 @@
+[
+  {
+    "id": "AFG",
+    "name": "Afghanistan",
+    "capital": "Kabul",
+    "capitalNote": "",
+    "fact": "Mitten in den kargen Bergen des Hindukusch leuchten die Seen von Band-e Amir tiefblau. Ihre Staumauern hat niemand gebaut: Das Wasser hat sie selbst aus Kalk aufgeschichtet, Schicht um Schicht.",
+    "source": "https://en.wikipedia.org/wiki/Band-e_Amir_National_Park"
+  },
+  {
+    "id": "ARE",
+    "name": "Vereinigte Arabische Emirate",
+    "capital": "Abu Dhabi",
+    "capitalNote": "",
+    "fact": "Hier haben sogar Jagdfalken einen eigenen Reisepass. Auf manchen Flügen reisen sie nicht im Frachtraum, sondern sitzen mit ihrem Falkner in der Kabine, mit einer kleinen Lederhaube über den Augen.",
+    "source": "https://www.khaleejtimes.com/uae/falcons-passports-flights-falconer-uaefalcons"
+  },
+  {
+    "id": "ARM",
+    "name": "Armenien",
+    "capital": "Jerewan",
+    "capitalNote": "",
+    "fact": "Von Jerewan aus sieht man den verschneiten Berg Ararat, auf dem Noahs Arche gestrandet sein soll. Er schmückt sogar Armeniens Wappen, samt Arche auf dem Gipfel. Dabei steht der Berg jenseits der Grenze, in der Türkei.",
+    "source": "https://en.wikipedia.org/wiki/Mount_Ararat"
+  },
+  {
+    "id": "AZE",
+    "name": "Aserbaidschan",
+    "capital": "Baku",
+    "capitalNote": "",
+    "fact": "Im «Land des Feuers» brennt nahe Baku ein Berghang: Gas dringt aus dem Boden und lodert Tag und Nacht. Fällt Schnee, lösen sich die Flocken über den Flammen auf, bevor sie den Boden berühren.",
+    "source": "https://edition.cnn.com/travel/article/yanar-dag-azerbaijan-land-of-fire"
+  },
+  {
+    "id": "BGD",
+    "name": "Bangladesch",
+    "capital": "Dhaka",
+    "capitalNote": "",
+    "fact": "Wenn das Wasser die Felder überflutet, lassen Bauern ihre Gemüsebeete einfach schwimmen. Sie schichten Wasserhyazinthen zu langen Flössen auf und ziehen darauf Gurken, Kürbisse und Okra.",
+    "source": "https://www.fao.org/giahs/giahs-around-the-world/bangladesh-floating-garden-agricultural-practices/en"
+  },
+  {
+    "id": "BHR",
+    "name": "Bahrain",
+    "capital": "Manama",
+    "capitalNote": "",
+    "fact": "Mitten in der kargen Wüste steht ganz allein ein grosser grüner Baum. Regen fällt hier kaum. Vermutlich holt sich der «Baum des Lebens» sein Wasser mit sehr tiefen Wurzeln, ganz geklärt ist das aber nicht.",
+    "source": "https://en.wikipedia.org/wiki/Tree_of_Life_(Bahrain)"
+  },
+  {
+    "id": "BRN",
+    "name": "Brunei",
+    "capital": "Bandar Seri Begawan",
+    "capitalNote": "",
+    "fact": "In der Hauptstadt steht ein ganzes Stadtviertel auf Stelzen im Fluss, mit Schulen, Moscheen und Polizeiposten. Statt ins Auto steigt man ins Wassertaxi, und die Feuerwehr kommt mit dem Boot.",
+    "source": "https://en.wikipedia.org/wiki/Kampong_Ayer"
+  },
+  {
+    "id": "BTN",
+    "name": "Bhutan",
+    "capital": "Thimphu",
+    "capitalNote": "",
+    "fact": "In der Hauptstadt Thimphu gibt es keine Ampeln. An der grossen Kreuzung steht ein Polizist mit weissen Handschuhen in einem verzierten Häuschen und lenkt die Autos mit schwungvollen Gesten, fast wie ein Tänzer.",
+    "source": "https://www.mybhutan.com/explorer/attractions/central-traffic-circle"
+  },
+  {
+    "id": "CHN",
+    "name": "China",
+    "capital": "Peking",
+    "capitalNote": "",
+    "fact": "In der Chinesischen Mauer steckt Klebreis! Baumeister mischten die klebrige Reissuppe unter den Kalkmörtel, und der hält viele Ziegel bis heute fest zusammen.",
+    "source": "https://en.wikipedia.org/wiki/Sticky_rice_mortar"
+  },
+  {
+    "id": "GEO",
+    "name": "Georgien",
+    "capital": "Tiflis",
+    "capitalNote": "",
+    "fact": "Hier reift der Wein unter der Erde. Winzer vergraben riesige Tonkrüge, geformt wie Eier, füllen Traubensaft samt Schalen und Kernen hinein und verschliessen sie, bis der Wein fertig ist.",
+    "source": "https://ich.unesco.org/en/RL/ancient-georgian-traditional-qvevri-wine-making-method-00870"
+  },
+  {
+    "id": "IDN",
+    "name": "Indonesien",
+    "capital": "Jakarta",
+    "capitalNote": "Auf Borneo entsteht mit Nusantara ein neuer Regierungssitz; Hauptstadt ist weiterhin Jakarta.",
+    "fact": "Auf der Insel Flores liegen im Vulkan Kelimutu drei Kraterseen nebeneinander, und jeder hat eine andere Farbe, die sich immer wieder ändert. Die Einheimischen glauben, dass die Seelen der Verstorbenen in diese Seen ziehen.",
+    "source": "https://en.wikipedia.org/wiki/Kelimutu"
+  },
+  {
+    "id": "IND",
+    "name": "Indien",
+    "capital": "Neu-Delhi",
+    "capitalNote": "",
+    "fact": "Im regenreichen Nordosten wachsen Brücken, statt gebaut zu werden. Die Khasi lenken die Luftwurzeln von Gummibäumen über den Fluss, bis sie so dicht verflochten sind, dass man darüber laufen kann.",
+    "source": "https://en.wikipedia.org/wiki/Living_root_bridge"
+  },
+  {
+    "id": "IRN",
+    "name": "Iran",
+    "capital": "Teheran",
+    "capitalNote": "",
+    "fact": "Über den Lehmhäusern der Wüstenstadt Yazd ragen Türme auf, die den Wind einfangen. Sie leiten ihn hinunter in die Zimmer und kühlen das Haus ganz ohne Strom.",
+    "source": "https://en.wikipedia.org/wiki/Windcatcher"
+  },
+  {
+    "id": "IRQ",
+    "name": "Irak",
+    "capital": "Bagdad",
+    "capitalNote": "",
+    "fact": "Im alten Mesopotamien schickte ein wütender Kunde namens Nanni eine Beschwerde auf einer Tontafel in die Stadt Ur: Händler Ea-nasir habe ihm schlechtes Kupfer angedreht! Der Brief in Keilschrift ist bis heute lesbar.",
+    "source": "https://en.wikipedia.org/wiki/Complaint_tablet_to_Ea-n%C4%81%E1%B9%A3ir"
+  },
+  {
+    "id": "ISR",
+    "name": "Israel",
+    "capital": "Jerusalem",
+    "capitalNote": "Israel bezeichnet Jerusalem als seine Hauptstadt; international ist dieser Status umstritten.",
+    "fact": "Am Toten Meer legt man sich auf den Rücken ins Wasser und liest gemütlich Zeitung. Es ist so salzig, dass man kaum untergehen kann und wie ein Korken obenauf treibt.",
+    "source": "https://en.wikivoyage.org/wiki/Dead_Sea_(Israel_and_the_West_Bank)"
+  },
+  {
+    "id": "JOR",
+    "name": "Jordanien",
+    "capital": "Amman",
+    "capitalNote": "",
+    "fact": "Man geht durch eine dunkle, enge Schlucht mit hohen Felswänden, und plötzlich steht man vor einer riesigen Fassade mit Säulen, direkt aus dem rötlichen Sandstein gemeisselt: die Felsenstadt Petra.",
+    "source": "https://en.wikipedia.org/wiki/Petra"
+  },
+  {
+    "id": "JPN",
+    "name": "Japan",
+    "capital": "Tokio",
+    "capitalNote": "",
+    "fact": "In der Stadt Nara spazieren Hirsche frei durch den Park. Wer ihnen einen Leckerbissen hinhält, erlebt eine Überraschung: Viele Hirsche verneigen sich, bevor sie zubeissen.",
+    "source": "https://mymodernmet.com/bowing-nara-deers/"
+  },
+  {
+    "id": "KAZ",
+    "name": "Kasachstan",
+    "capital": "Astana",
+    "capitalNote": "",
+    "fact": "Dein Pausenapfel hat kasachische Vorfahren: An den Hängen des Tian Shan wachsen noch heute wilde Apfelwälder. Auch im Namen der Stadt Almaty steckt wohl «alma», das kasachische Wort für Apfel.",
+    "source": "https://en.wikipedia.org/wiki/Malus_sieversii"
+  },
+  {
+    "id": "KGZ",
+    "name": "Kirgistan",
+    "capital": "Bischkek",
+    "capitalNote": "",
+    "fact": "Leg dich in eine Jurte und schau nach oben: Durch die runde Öffnung im Dach scheint der Himmel herein. Genau dieses Dachkreuz prangt mitten in der Sonne auf der kirgisischen Flagge.",
+    "source": "https://en.wikipedia.org/wiki/Flag_of_Kyrgyzstan"
+  },
+  {
+    "id": "KHM",
+    "name": "Kambodscha",
+    "capital": "Phnom Penh",
+    "capitalNote": "",
+    "fact": "Hier fliesst ein Fluss rückwärts! In der Regenzeit drückt der Mekong so viel Wasser in den Tonle Sap, dass dieser die Richtung wechselt. Dreht er wieder um, feiern die Menschen ein Wasserfest mit Bootsrennen.",
+    "source": "https://en.wikipedia.org/wiki/Tonl%C3%A9_Sap_River"
+  },
+  {
+    "id": "KOR",
+    "name": "Südkorea",
+    "capital": "Seoul",
+    "capitalNote": "",
+    "fact": "Vor der Insel Jeju tauchen Frauen, viele davon im Grossmutteralter, ohne Sauerstoffflasche nach Seeigeln und Muscheln. Kommen sie wieder hoch, atmen sie mit einem hellen Pfiff aus, der übers Meer klingt.",
+    "source": "https://www.fao.org/newsroom/story/heritage-of-the-deep/en"
+  },
+  {
+    "id": "KWT",
+    "name": "Kuwait",
+    "capital": "Kuwait-Stadt",
+    "capitalNote": "",
+    "fact": "Am Meer stehen die Kuwait Towers: spitze Türme, auf denen riesige Kugeln stecken, bedeckt mit schillernden Scheiben in Blau und Grün. In den Kugeln steckt nicht nur ein Restaurant, sondern auch Trinkwasser.",
+    "source": "https://en.wikipedia.org/wiki/Kuwait_Towers"
+  },
+  {
+    "id": "LAO",
+    "name": "Laos",
+    "capital": "Vientiane",
+    "capitalNote": "",
+    "fact": "Auf einer Hochebene liegen mächtige Steinkrüge im Gras verstreut, manche grösser als ein Mensch. Die Sage erzählt, ein König der Riesen habe darin Reiswein für ein Fest gebraut.",
+    "source": "https://en.wikipedia.org/wiki/Plain_of_Jars"
+  },
+  {
+    "id": "LBN",
+    "name": "Libanon",
+    "capital": "Beirut",
+    "capitalNote": "",
+    "fact": "Mitten auf der Flagge steht ein grüner Baum: die Libanonzeder. Sie wächst oben in den Bergen, wo im Winter Schnee liegt. Das weisse Band der Flagge wird oft als dieser Schnee gedeutet.",
+    "source": "https://en.wikipedia.org/wiki/Flag_of_Lebanon"
+  },
+  {
+    "id": "LKA",
+    "name": "Sri Lanka",
+    "capital": "Colombo",
+    "capitalNote": "Offizielle Hauptstadt und Sitz des Parlaments ist Sri Jayewardenepura Kotte, ein Vorort von Colombo.",
+    "fact": "Auf dem steilen Felsen Sigiriya stand einst ein Königspalast. Wer hinauf wollte, stieg zwischen den Pranken eines riesigen gemauerten Löwen hindurch, wohl mitten durch sein Maul. Die gewaltigen Tatzen sind noch da.",
+    "source": "https://www.lonelyplanet.com/points-of-interest/lions-paws/1395625"
+  },
+  {
+    "id": "MDV",
+    "name": "Malediven",
+    "capital": "Malé",
+    "capitalNote": "",
+    "fact": "Die Inseln ragen kaum aus dem Meer. Um auf den steigenden Meeresspiegel hinzuweisen, hielt die Regierung einmal eine Sitzung unter Wasser ab: Minister in Taucheranzügen am Tisch, verständigt wurde sich mit Handzeichen.",
+    "source": "https://www.nbcnews.com/id/wbna33354627"
+  },
+  {
+    "id": "MMR",
+    "name": "Myanmar",
+    "capital": "Naypyidaw",
+    "capitalNote": "",
+    "fact": "Auf dem Inle-See rudern die Fischer mit dem Bein. Sie balancieren auf einem Fuss am Bootsende und schlingen das andere Bein ums Ruder. So sehen sie im Stehen über das Schilf hinweg.",
+    "source": "https://en.wikipedia.org/wiki/Intha_people"
+  },
+  {
+    "id": "MNG",
+    "name": "Mongolei",
+    "capital": "Ulaanbaatar",
+    "capitalNote": "",
+    "fact": "Weist eine Kamelmutter ihr Junges ab, wird für sie gesungen. In der Dämmerung erklingen eine eintönige Melodie und oft die Pferdekopfgeige, bis die Mutter ihr Kalb annimmt.",
+    "source": "https://ich.unesco.org/en/USL/coaxing-ritual-for-camels-01061"
+  },
+  {
+    "id": "MYS",
+    "name": "Malaysia",
+    "capital": "Kuala Lumpur",
+    "capitalNote": "Kuala Lumpur ist die Hauptstadt; die Regierung arbeitet in Putrajaya.",
+    "fact": "Wenn auf Borneo die Sonne sinkt, strömen aus der riesigen Hirschhöhle von Mulu unzählige Fledermäuse. Wie schwarze Rauchbänder schlängeln sie sich über den Regenwald.",
+    "source": "https://www.thestar.com.my/news/nation/2025/09/04/mulus-nightfall-spectacle"
+  },
+  {
+    "id": "NPL",
+    "name": "Nepal",
+    "capital": "Kathmandu",
+    "capitalNote": "",
+    "fact": "Nepals Flagge ist als einzige Landesflagge der Welt nicht rechteckig. Sie besteht aus zwei übereinanderliegenden Wimpeln, die an die Zacken des Himalaya erinnern, mit Mond und Sonne darauf.",
+    "source": "https://crwflags.com/fotw/flags/np.html"
+  },
+  {
+    "id": "OMN",
+    "name": "Oman",
+    "capital": "Maskat",
+    "capitalNote": "",
+    "fact": "Jeden Sommer verwandelt sich im Süden die Wüste: Der Monsun bringt Niesel und Nebel nach Salalah, braune Hügel werden saftig grün, und manchmal rauschen sogar Wasserfälle.",
+    "source": "https://www.aljazeera.com/news/2018/8/6/this-summers-khareef-in-oman-is-the-best-for-years"
+  },
+  {
+    "id": "PAK",
+    "name": "Pakistan",
+    "capital": "Islamabad",
+    "capitalNote": "",
+    "fact": "Lastwagen sind hier rollende Kunstwerke, von oben bis unten bunt bemalt und verziert. An der Stossstange baumeln Ketten, die beim Fahren klimpern. Darum heissen sie auf Englisch «jingle trucks».",
+    "source": "https://www.rferl.org/a/truck-art-tradition-in-pakistan/28548217.html"
+  },
+  {
+    "id": "PHL",
+    "name": "Philippinen",
+    "capital": "Manila",
+    "capitalNote": "",
+    "fact": "Auf der Insel Bohol stehen unzählige runde Hügel wie Pralinen nebeneinander. In der Trockenzeit wird ihr Gras schokoladenbraun, daher heissen sie «Chocolate Hills». Laut Sage sind sie die Reste einer Schlacht zwischen Riesen.",
+    "source": "https://en.wikipedia.org/wiki/Chocolate_Hills"
+  },
+  {
+    "id": "PRK",
+    "name": "Nordkorea",
+    "capital": "Pjöngjang",
+    "capitalNote": "",
+    "fact": "Ganz im Norden, an der Grenze zu China, ragt der Vulkan Paektu auf. In seinem Krater liegt der «Himmelssee». Der Berg gilt in ganz Korea als heilig und ist auf dem Wappen Nordkoreas abgebildet.",
+    "source": "https://en.wikipedia.org/wiki/Paektu_Mountain"
+  },
+  {
+    "id": "PSE",
+    "name": "Palästina",
+    "capital": "Ramallah",
+    "capitalNote": "Ramallah ist Verwaltungssitz; als Hauptstadt beansprucht Palästina Ostjerusalem.",
+    "fact": "In Nablus wird Seife aus Olivenöl gekocht. Zum Trocknen stapeln Arbeiter die Stücke zu hohen, runden Türmen, innen hohl, damit die Luft hindurchziehen kann. Der Raum sieht aus wie eine Stadt aus Seife.",
+    "source": "https://en.wikipedia.org/wiki/Nabulsi_soap"
+  },
+  {
+    "id": "QAT",
+    "name": "Katar",
+    "capital": "Doha",
+    "capitalNote": "",
+    "fact": "Bei Kamelrennen sitzen kleine Roboter als Jockeys auf den Höckern. Neben der Rennbahn brausen Geländewagen mit, und aus ihnen steuern Menschen die Roboter per Fernbedienung.",
+    "source": "https://en.wikipedia.org/wiki/Robot_jockey"
+  },
+  {
+    "id": "SAU",
+    "name": "Saudi-Arabien",
+    "capital": "Riad",
+    "capitalNote": "",
+    "fact": "In den Bergen im Südwesten tragen Männer Blumenkränze auf dem Kopf, geflochten aus leuchtenden Blüten, wildem Basilikum und anderen duftenden Kräutern. Man nennt sie die «Blumenmänner».",
+    "source": "https://www.aljazeera.com/gallery/2019/3/12/the-flower-men-of-saudi-arabia/"
+  },
+  {
+    "id": "SGP",
+    "name": "Singapur",
+    "capital": "Singapur",
+    "capitalNote": "",
+    "fact": "Am Hafen speit der Merlion Wasser, halb Löwe, halb Fisch. Der Löwenkopf steht für den Namen Singapura, «Löwenstadt», der Fischschwanz erinnert daran, dass hier einst ein Fischerdorf lag.",
+    "source": "https://en.wikipedia.org/wiki/Merlion"
+  },
+  {
+    "id": "SYR",
+    "name": "Syrien",
+    "capital": "Damaskus",
+    "capitalNote": "",
+    "fact": "In der Stadt Hama stehen riesige Wasserräder aus Holz am Fluss Orontes. Wenn sie sich drehen, ächzen und brummen ihre Achsen so laut, als würden sie singen.",
+    "source": "https://en.wikipedia.org/wiki/Norias_of_Hama"
+  },
+  {
+    "id": "THA",
+    "name": "Thailand",
+    "capital": "Bangkok",
+    "capitalNote": "",
+    "fact": "In einer Vollmondnacht setzen die Menschen kleine Schiffchen aus Bananenblättern aufs Wasser, mit Blumen, Räucherstäbchen und einer Kerze. So danken sie beim Fest Loy Krathong der Göttin des Wassers.",
+    "source": "https://en.wikipedia.org/wiki/Loy_Krathong"
+  },
+  {
+    "id": "TJK",
+    "name": "Tadschikistan",
+    "capital": "Duschanbe",
+    "capitalNote": "",
+    "fact": "Die Hauptstadt heisst «Montag»! Das bedeutet Duschanbe auf Tadschikisch, denn am Montag kamen hier früher die Leute zum grossen Basar zusammen.",
+    "source": "https://en.wikipedia.org/wiki/Dushanbe"
+  },
+  {
+    "id": "TKM",
+    "name": "Turkmenistan",
+    "capital": "Aschgabat",
+    "capitalNote": "",
+    "fact": "Die Flagge trägt einen Teppich: In einem roten Streifen reihen sich fünf kunstvolle Muster aneinander, wie sie in die berühmten turkmenischen Teppiche geknüpft werden.",
+    "source": "https://en.wikipedia.org/wiki/Flag_of_Turkmenistan"
+  },
+  {
+    "id": "TLS",
+    "name": "Osttimor",
+    "capital": "Dili",
+    "capitalNote": "",
+    "fact": "Die Insel Timor ist der Sage nach ein Krokodil. Ein Junge rettete es, als es klein war, und sie reisten zusammen übers Meer. Zum Dank verwandelte es sich am Ende in eine Insel für ihn und seine Nachkommen.",
+    "source": "https://en.wikipedia.org/wiki/Lafaek_Diak"
+  },
+  {
+    "id": "TUR",
+    "name": "Türkei",
+    "capital": "Ankara",
+    "capitalNote": "",
+    "fact": "Beim Umbau seines Hauses schlug ein Mann in Kappadokien eine Kellerwand ein und stiess auf eine ganze Stadt unter der Erde, mit Ställen, Vorratsräumen und Weinpressen. Runde Rollsteine dienten als Türen.",
+    "source": "https://en.wikipedia.org/wiki/Derinkuyu_underground_city"
+  },
+  {
+    "id": "TWN",
+    "name": "Taiwan",
+    "capital": "Taipeh",
+    "capitalNote": "",
+    "fact": "Klingt Beethovens «Für Elise» durch die Strasse, kommt nicht der Glacewagen, sondern die Müllabfuhr. Dann eilen die Leute mit ihren Abfallsäcken hinaus zum gelben Lastwagen.",
+    "source": "https://classicfm.com/composers/beethoven/fur-elise-calls-taiwanese-trash"
+  },
+  {
+    "id": "UZB",
+    "name": "Usbekistan",
+    "capital": "Taschkent",
+    "capitalNote": "",
+    "fact": "Zieht ein Sohn für längere Zeit fort, etwa zum Studium, beisst er zum Abschied in ein rundes Fladenbrot. Die Familie trocknet das angebissene Brot und hängt es unter die Decke, bis er wieder zu Hause ist.",
+    "source": "https://www.aramcoworld.com/articles/2015/the-fabled-flatbreads-of-uzbekistan"
+  },
+  {
+    "id": "VNM",
+    "name": "Vietnam",
+    "capital": "Hanoi",
+    "capitalNote": "",
+    "fact": "Bei diesem Theater ist die Bühne ein Teich: Holzpuppen tanzen übers Wasser, während die Spieler hüfttief hinter einem Wandschirm stehen. Entstanden ist das Spiel in überfluteten Reisfeldern.",
+    "source": "https://en.wikipedia.org/wiki/Water_puppetry"
+  },
+  {
+    "id": "YEM",
+    "name": "Jemen",
+    "capital": "Sanaa",
+    "capitalNote": "Sanaa ist die offizielle Hauptstadt; die international anerkannte Regierung hat ihren Sitz in Aden.",
+    "fact": "Auf der Insel Sokotra wachsen Bäume, die aussehen wie riesige aufgespannte Regenschirme. Ritzt man die Rinde an, tritt dunkelrotes Harz aus. Darum heissen sie Drachenblutbäume.",
+    "source": "https://en.wikipedia.org/wiki/Dracaena_cinnabari"
+  }
+]
