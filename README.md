@@ -4,7 +4,8 @@ Web-App zum Lernen der Länder und Hauptstädte, optimiert für das iPhone. Kein
 
 - `npm install`, dann `npm run dev` zum Entwickeln, `npm run build` für die fertige Version in `dist/`
 - `npm test` prüft die Lernlogik
-- Funfacts und Hauptstädte: `data/facts/*.json`, danach `node scripts/build-countries.mjs --strict`
+- Hauptstädte und Hinweise: `data/facts/*.json`. Funfacts als Frage und Antwort: `data/facts2/*.txt`. Danach `node scripts/build-countries.mjs --strict`
+- Funfacts mit Wikipedia abgleichen: `node scripts/fetch-facts.mjs <Zwischenordner>`. Fotos von Wikimedia Commons holen: `node scripts/fetch-photos.mjs <Zwischenordner>` (Auswahl in `data/photo-choice.json`, Urheber und Lizenzen in `data/photos.json`)
 - Karte: `npm run data` erzeugt `public/geo.json` neu (braucht die Natural-Earth-Dateien in `data/raw/`)
 - Lernregeln und Quellen: `docs/LERNMETHODEN.md`
 

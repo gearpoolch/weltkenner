@@ -38,6 +38,11 @@ test('Runde: Fällige zuerst, Tageslimit für Neues, keine Dubletten', () => {
   for (let i = 0; i < 4; i++) assert.ok(r.includes('c' + i)); assert.ok(r.every(x => +x.slice(1) < 20));
   assert.equal(buildRound(pool, cards, 10, 15).length, 5); assert.equal(buildRound(pool, cards, 10, 15, { extraNew: true }).length, 10);
 });
+test('ausgeschöpftes Tageslimit sperrt keinen Bereich', () => {
+  const pool = [...Array(12)].map((_, i) => ({ id: 'n' + i, sub: 's' }));
+  assert.equal(buildRound(pool, {}, 10, 15).length, 10); assert.equal(buildRound(pool, {}, 10, 99).length, 10);
+  assert.equal(buildRound(pool.slice(0, 3), {}, 10, 15).length, 3);
+});
 test('Hauptstädte tippen', () => {
   assert.ok(matchCapital('bogota', ['Bogotá'])); assert.ok(matchCapital('St Georges', ["Saint George's"])); assert.ok(matchCapital('Kopenhaagn', ['Kopenhagen']));
   assert.ok(!matchCapital('Rim', ['Rom'])); assert.ok(!matchCapital('', ['Rom'])); assert.ok(!matchCapital('Budapest', ['Bukarest'], ['Budapest']));

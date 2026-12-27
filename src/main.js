@@ -21,7 +21,7 @@ const ico = {
   x: '<path d="M6 6l12 12M18 6L6 18"/>', bulb: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.8 10.6c.7.6 1 1.2 1 2.4h5.600c0-1.200.3-1.800 1-2.400A6 6 0 0 0 12 3z"/>',
   gear: '<circle cx="12" cy="12" r="3.200"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.100 2.100M16.300 16.300l2.100 2.100M18.400 5.600l-2.100 2.100M7.700 16.300l-2.100 2.100"/>',
   map: '<path d="M9 4L3.500 6.500v13L9 17l6 3 5.500-2.500v-13L15 7z"/><path d="M9 4v13M15 7v13"/>', sat: '<circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c5 5 5 12 0 17M12 3.500c-5 5-5 12 0 17"/>',
-  pen: '<path d="M4 20l1-4L16 5l3 3L8 19z"/>', next: '<path d="M9 5l7 7-7 7"/>', check: '<path d="M5 12.500l4.500 4.500L19 7.500"/>',
+  book: '<path d="M4 5.500c3-1.300 5.500-1 8 .8 2.500-1.800 5-2.100 8-.8v13c-3-1.300-5.500-1-8 .8-2.500-1.800-5-2.100-8-.8zM12 6.300v13"/>', pen: '<path d="M4 20l1-4L16 5l3 3L8 19z"/>', next: '<path d="M9 5l7 7-7 7"/>', check: '<path d="M5 12.500l4.500 4.500L19 7.500"/>',
 };
 const icon = n => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ico[n]}</svg>`;
 
@@ -36,7 +36,7 @@ const today = () => dayOf();
 // ---------- Rahmen ----------
 function show(name, html) {
   globe?.setStyle(mapStyle());
-  screen = name; ui.className = 's-' + name; ui.innerHTML = html;
+  ui.className = 's-' + name + (screen === name ? ' same' : ''); screen = name; globe && (globe.onSettle = null); ui.innerHTML = html;
 }
 function measure() {
   const top = ui.querySelector('.top')?.getBoundingClientRect().bottom ?? 60, s = ui.querySelector('.sheet');
@@ -68,14 +68,28 @@ function stats(r, me = store.me) {
   const p = pool(r), c = me[me.mode], t = today();
   return { total: p.length, known: p.filter(x => level(c[x.id]) >= 2).length, seen: p.filter(x => c[x.id]).length, due: p.filter(x => c[x.id]?.due <= t).length };
 }
-const newToday = c => Object.values(c).filter(x => x.born === today()).length;
+// Tageslimit für Neues gilt je Bereich, damit ein anderer Bereich immer spielbar bleibt
+const newToday = (c, r) => pool(r).filter(x => c[x.id]?.born === today()).length;
 function week(me) { const t = today(), mon = t - ((t + 3) % 7); return [0, 1, 2, 3, 4, 5, 6].map(i => ({ on: !!me.days[mon + i], now: mon + i === t, l: 'MDMDFSS'[i] })); }
+function startLine() {
+  const me = store.me, c = cardsOf(), s = stats(me.region), fresh = Math.min(s.total - s.seen, Math.max(0, NEW_PER_DAY - newToday(c, me.region)));
+  return s.due ? `${s.due} ${s.due === 1 ? 'Wiederholung' : 'Wiederholungen'} fällig` : fresh || !s.seen ? 'Neues entdecken' : 'Freie Übung';
+}
+function homeMap() {
+  const me = store.me, c = cardsOf(); globe.active = me.region === 'welt' ? null : new Set(pool(me.region).map(x => x.id));
+  globe.fill = id => [COL.base, COL.learn, COL.known, COL.firm][level(c[id])]; globe.invalidate();
+  globe.flyTo(REGIONS[me.region].c, REGIONS[me.region]).then(ok => { if (ok && screen === 'home' && me.region === 'welt') globe.spin = .004; });
+}
+// Bereich wechseln, ohne die Karte unten neu aufzubauen: So geht kein Tippen verloren
+function setRegion(r) {
+  store.me.region = r; store.save();
+  for (const b of ui.querySelectorAll('.tile')) b.setAttribute('aria-pressed', b.dataset.v === r);
+  ui.querySelector('[data-act=start] small').textContent = startLine(); homeMap();
+}
 function home() {
   const me = store.me; if (!me) return profiles();
   run++; sess = null; q = null; globe.clearLabels();
-  const c = cardsOf(), s = stats(me.region), w = week(me), n = w.filter(d => d.on).length;
-  const fresh = Math.min(s.total - s.seen, Math.max(0, NEW_PER_DAY - newToday(c)));
-  const line = s.due ? `${s.due} ${s.due === 1 ? 'Wiederholung' : 'Wiederholungen'} fällig` : fresh ? 'Neues entdecken' : 'Freie Übung';
+  const w = week(me), n = w.filter(d => d.on).length;
   show('home', `<header class="top bar">
     <button class="pill glass" data-act="profiles" aria-label="Profil wechseln">${avatar(me)}<b>${esc(me.name)}</b></button>
     <div class="pill glass week" role="img" aria-label="${n} von 4 Lerntagen diese Woche"><span>Woche</span>${[0, 1, 2, 3].map(i => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</div>
@@ -83,14 +97,9 @@ function home() {
   <section class="sheet glass">
     <div class="seg" role="group" aria-label="Was lernen?"><button data-act="mode" data-v="land" aria-pressed="${me.mode === 'land'}">Länder</button><button data-act="mode" data-v="stadt" aria-pressed="${me.mode === 'stadt'}">Hauptstädte</button></div>
     <div class="rail" role="group" aria-label="Region">${Object.entries(REGIONS).map(([k, r]) => { const t = stats(k); return `<button class="tile ${k}" data-act="region" data-v="${k}" aria-pressed="${me.region === k}"><span class="ring" style="--s:${(t.seen / t.total * 100).toFixed(1)}%;--k:${(t.known / t.total * 100).toFixed(1)}%"><em>${t.known}</em></span><b>${r.name}</b><small>von ${t.total}</small></button>`; }).join('')}</div>
-    <button class="btn primary big" data-act="start"><b>Runde starten</b><small>${line}</small></button>
+    <button class="btn primary big" data-act="start"><b>Runde starten</b><small>${startLine()}</small></button>
   </section>`);
-  measure(); const tile = ui.querySelector('.tile[aria-pressed=true]'); tile.parentElement.scrollLeft = tile.offsetLeft - (tile.parentElement.clientWidth - tile.offsetWidth) / 2;
-  const set = new Set(pool(me.region).map(x => x.id));
-  globe.active = me.region === 'welt' ? null : set;
-  globe.fill = id => [COL.base, COL.learn, COL.known, COL.firm][level(c[id])];
-  globe.interactive = true; globe.onTap = homeTap;
-  globe.flyTo(REGIONS[me.region].c, REGIONS[me.region]).then(ok => { if (ok && screen === 'home' && me.region === 'welt') globe.spin = .004; });
+  measure(); globe.interactive = true; globe.onTap = homeTap; homeMap();
 }
 function homeTap(x, y) {
   const h = globe.hit(x, y); if (!h.id) return;
@@ -108,37 +117,57 @@ function info(id, from) {
 // ---------- Länderkarte ----------
 function sheet(c, verdict, button) {
   const me = store.me, card = cardsOf()[c.id], note = me.notes[c.id] || '', ask = !note && card?.lapses >= 2;
-  return `<section class="sheet glass card">${verdict}
+  return `<section class="sheet glass card"><div class="scroll">${verdict}
     <div class="who">${flag(c, 'lg')}<div><h2>${esc(c.name)}</h2><p class="cap"><span>Hauptstadt</span> ${esc(c.capital)}</p></div></div>
     ${c.note ? `<p class="note">${esc(c.note)}</p>` : ''}
-    <div class="fact" id="fact" hidden><p>${esc(c.fact)}</p><a href="${esc(c.source)}" target="_blank" rel="noopener noreferrer">Quelle</a></div>
-    <label class="memo ${ask ? 'ask' : ''}">${icon('pen')}<textarea rows="1" maxlength="400" data-note="${c.id}" aria-label="Meine Eselsbrücke" placeholder="${ask ? 'Schon mehrmals verpasst. Welches Bild hilft dir?' : 'Meine Eselsbrücke …'}">${esc(note)}</textarea></label>
-    <div class="row acts"><button class="btn" data-act="fact" aria-expanded="false" aria-controls="fact">${icon('bulb')}Funfact</button>${button}</div></section>`;
+    <div class="fact"><button class="tease" data-act="fact" aria-expanded="false" aria-controls="fact">${c.photo ? `<img src="./fotos/${c.photo.file}" alt="" width="640" height="360">` : ''}<span><small>${icon('bulb')}Funfact</small><b>${esc(c.q)}</b></span></button>
+      <div id="fact" hidden><p>${esc(c.fact)}</p>${c.photo ? `<p class="credit">Bild: <a href="${esc(c.photo.page)}" target="_blank" rel="noopener noreferrer">${esc(c.photo.by)}, ${esc(c.photo.lic)}</a></p>` : ''}</div></div>
+    ${memoRow(c.id, note, ask)}</div>
+    <div class="row acts"><a class="btn" href="${esc(c.wiki)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(c.name)} auf Wikipedia">${icon('book')}Wikipedia</a>${button}</div></section>`;
+}
+const memoRow = (id, note, ask) => `<button class="memo ${note ? 'has' : ''} ${ask ? 'ask' : ''}" data-act="memo" data-id="${id}">${icon('pen')}<span>${note ? esc(note) : ask ? 'Schon mehrmals verpasst. Welches Bild hilft dir?' : 'Eselsbrücke notieren'}</span></button>`;
+// Eigenes Fenster ganz oben am Bildschirm: Die iPhone-Tastatur kann es dort nie verdecken
+function memo(id) {
+  const c = by.get(id), d = document.createElement('div'); d.className = 'veil';
+  d.innerHTML = `<form class="dlg glass" data-form="memo" role="dialog" aria-modal="true" aria-labelledby="memo-t"><h2 id="memo-t">Eselsbrücke für ${esc(c.name)}</h2>
+    <textarea rows="3" maxlength="400" data-note="${id}" enterkeyhint="enter" aria-label="Meine Eselsbrücke" placeholder="Welches Bild, Wort oder welche Form hilft dir?">${esc(store.me.notes[id] || '')}</textarea>
+    <div class="row"><button class="btn primary">Speichern</button></div></form>`;
+  ui.append(d); const t = d.querySelector('textarea'); t.focus({ preventScroll: true }); t.setSelectionRange(t.value.length, t.value.length);
+}
+function closeMemo() {
+  const d = ui.querySelector('.veil'); if (!d) return; const id = d.querySelector('textarea').dataset.note, note = store.me.notes[id] || '';
+  document.activeElement?.blur(); d.remove(); const m = ui.querySelector('.memo'); if (!m) return;
+  m.outerHTML = memoRow(id, note, false); ui.querySelector('.memo').focus({ preventScroll: true }); refit(); if (note) toast('Eselsbrücke gespeichert.');
 }
 async function reveal(id, colors) {
   const my = ++run, c = by.get(id), g = globe.byId.get(id), near = new Set(c.borders);
   globe.labels = []; globe.capital = null; globe.focus = id; globe.active = null; globe.spin = 0;
   globe.fill = k => colors[k] || (near.has(k) ? COL.near : COL.rest);
-  globe.pulse = { id, t0: performance.now() }; grow(); measure(); globe.invalidate();
+  globe.pulse = { id, t0: performance.now() }; measure(); globe.invalidate();
   const extra = Object.keys(colors).find(k => k !== id);
-  let deg = ctxDeg(g);
-  if (!await globe.flyTo(g.c, { deg }) || my !== run) { if (my !== run) return; }
+  const done = await globe.flyTo(g.c, { deg: viewDeg(g) }); if (my !== run) return;
+  label(id, extra, !done); globe.onSettle = () => { if (my === run) label(id, extra, true); };
+}
+const viewDeg = g => globe.fitDeg(g, by.get(g.id).borders, ctxDeg(g));
+// Alle Nachbarn werden angeschrieben, dazu jedes weitere Land, dessen Name Platz hat
+function label(id, extra, soft) {
+  const c = by.get(id), g = globe.byId.get(id), near = new Set(c.borders);
   const spots = globe.spots(), me = spots.get(id), small = globe.pxSize(g) < 34;
-  const lab = (k, kind) => { const s = spots.get(k); return s && s.k > 1 ? [{ text: by.get(k).name, ll: s.ll, kind }] : []; };
-  const tiny = globe.countries.filter(x => globe.needsMarker(x) && x.id !== id && (globe.R > 700 || near.has(x.id))).map(x => ({ text: by.get(x.id).name, ll: x.l, kind: near.has(x.id) ? 'neighbor' : 'other', small: true }));
+  const lab = (k, kind) => { const s = spots.get(k), o = globe.byId.get(k); return s?.k > 1 ? [{ id: k, text: by.get(k).name, ll: s.ll, kind }] : globe.inView(o.u) && (kind === 'neighbor' || globe.pxSize(o) > 9 || globe.R > 700) ? [{ id: k, text: by.get(k).name, ll: o.l, kind, small: true }] : []; };
   globe.setLabels([
-    { text: c.name, ll: small ? g.l : me?.ll || g.l, kind: 'target', small },
+    { id, text: c.name, ll: small ? g.l : me?.ll || g.l, kind: 'target', small },
     ...(extra ? lab(extra, 'neighbor') : []), ...c.borders.filter(k => k !== extra).flatMap(k => lab(k, 'neighbor')),
     ...g.water.map(([text, lake, ...ll]) => ({ text, ll, kind: lake ? 'lake' : 'water' })),
-    ...[...spots.keys()].filter(k => k !== id && k !== extra && !near.has(k)).flatMap(k => lab(k, 'other')), ...tiny,
-  ], { ll: g.cap, text: c.capital === c.name ? '' : c.capital }, id);
+    ...globe.countries.map(x => x.id).filter(k => k !== id && k !== extra && !near.has(k)).sort((a, b) => (spots.get(b)?.k || 0) - (spots.get(a)?.k || 0)).flatMap(k => lab(k, 'other')),
+  ], { ll: g.cap, text: c.capital === c.name ? '' : c.capital }, id, soft);
 }
 
 // ---------- Runde ----------
 function start(extraNew = false) {
   const me = store.me, c = cardsOf(), land = me.land;
-  const ids = buildRound(pool(me.region), c, today(), newToday(c), { extraNew, prefer: id => me.mode === 'stadt' && land[id]?.days ? 1 : 0 });
+  const ids = buildRound(pool(me.region), c, today(), newToday(c, me.region), { extraNew, prefer: id => me.mode === 'stadt' && land[id]?.days ? 1 : 0 });
   sess = new Session(ids, id => !c[id]); sess.extraNew = extraNew; next();
+  for (const id of ids) if (by.get(id).photo) new Image().src = './fotos/' + by.get(id).photo.file; // Bilder der Runde vorladen, auch für offline
 }
 function playTop(prompt, small) {
   return `<header class="top play ${prompt ? 'glass' : ''}"><div class="bar"><button class="round glass" data-act="quit" aria-label="Runde beenden">${icon('x')}</button><div class="prog glass" role="progressbar" aria-label="Fortschritt der Runde" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(sess.progress() * 100)}"><i style="width:${sess.progress() * 100}%"></i></div>${toggle()}</div>
@@ -190,7 +219,7 @@ function resolve(ok, tapped, typed) {
 function summary() {
   const r = sess.results(), me = store.me, c = cardsOf(); if (!r.length) return home();
   const good = r.filter(x => x.first).length, s = stats(me.region);
-  const quota = !s.due && newToday(c) >= NEW_PER_DAY && s.seen < s.total;
+  const quota = !s.due && newToday(c, me.region) >= NEW_PER_DAY && s.seen < s.total;
   const rows = [...r].sort((a, b) => a.first - b.first);
   globe.clearLabels(); globe.active = new Set(r.map(x => x.id)); globe.onTap = null;
   globe.fill = id => (r.find(x => x.id === id)?.first ? COL.known : COL.learn);
@@ -210,7 +239,7 @@ function settings() {
   <p class="soft">Lernstand und Eselsbrücken liegen nur auf diesem Gerät. Eine Sicherung schützt sie, falls Safari die Daten löscht.</p>
   <div class="stack"><button class="btn" data-act="export">Sicherung speichern</button><button class="btn" data-act="import">Sicherung einlesen</button><button class="btn danger" data-act="kill">Profil «${esc(store.me.name)}» löschen</button></div>
   <details><summary>So lernt die App</summary><p>Falsches kommt nach vier anderen Ländern wieder und am nächsten Tag nochmals. Was du weisst, kommt in wachsenden Abständen: 1, 3, 7, 16, 35, 80 und 180 Tage. Als gelernt gilt, was du an drei verschiedenen Tagen richtig hattest.</p></details>
-  <details><summary>Daten und Lizenzen</summary><p>Karte: Natural Earth (gemeinfrei). Satellitenbild: NASA Blue Marble (gemeinfrei), eingefärbt. Flaggen: flag-icons (MIT). Schrift: Figtree (OFL). Länderliste: world-countries (ODbL). Die Karte zeigt Grenzen vereinfacht; umstrittene Gebiete folgen der UNO-Sicht. Kosovo, Palästina, Taiwan und der Vatikan werden als eigene Länder abgefragt.</p></details></section>`);
+  <details><summary>Daten und Lizenzen</summary><p>Karte: Natural Earth (gemeinfrei). Satellitenbild: NASA Blue Marble (gemeinfrei), eingefärbt. Flaggen: flag-icons (MIT). Fotos: Wikimedia Commons, zugeschnitten; Urheber und Lizenz stehen beim Bild. Funfacts: geprüft mit Wikipedia. Schrift: Figtree (OFL). Länderliste: world-countries (ODbL). Die Karte zeigt Grenzen vereinfacht; umstrittene Gebiete folgen der UNO-Sicht. Kosovo, Palästina, Taiwan und der Vatikan werden als eigene Länder abgefragt.</p></details></section>`);
   measure();
 }
 async function doExport() {
@@ -227,29 +256,37 @@ function doImport() {
 // ---------- Ereignisse ----------
 const acts = {
   pick: b => { store.select(b.dataset.id); home(); }, profiles, home, settings, import: doImport, export: doExport,
-  mode: b => { store.me.mode = b.dataset.v; store.save(); home(); }, region: b => { store.me.region = b.dataset.v; store.save(); home(); },
+  mode: b => { store.me.mode = b.dataset.v; store.save(); home(); }, region: b => setRegion(b.dataset.v),
   style: b => { const me = store.me; me.map = mapStyle() === 'karte' ? 'satellit' : 'karte'; store.save(); globe.setStyle(me.map); b.outerHTML = toggle(); ui.querySelector('[data-act=style]').focus({ preventScroll: true }); },
   start: () => start(), more: () => start(true), next, skip: () => resolve(false), quit: () => (sess?.results().length ? summary() : home()),
   opt: b => resolve(b.dataset.id === q.id, b.dataset.id === q.id ? null : b.dataset.id),
   info: b => info(b.dataset.id, summary), back: () => (back || home)(),
-  fact: b => { const f = $('#fact'); f.hidden = !f.hidden; b.setAttribute('aria-expanded', !f.hidden); refit(); },
+  fact: b => { const f = $('#fact'); f.hidden = !f.hidden; b.setAttribute('aria-expanded', !f.hidden); f.parentElement.classList.toggle('open', !f.hidden); if (!f.hidden) f.parentElement.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); },
+  memo: b => memo(b.dataset.id),
   kill: b => { if (!killArmed) { killArmed = true; b.textContent = 'Wirklich löschen? Nochmals tippen'; return; } store.remove(store.me.id); store.me ? home() : profiles(); },
 };
-ui.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b) acts[b.dataset.act](b); });
+ui.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b) acts[b.dataset.act](b); else if (e.target.classList.contains('veil')) closeMemo(); });
+ui.addEventListener('keydown', e => { if (e.key === 'Escape') closeMemo(); });
+ui.addEventListener('error', e => { if (e.target.closest?.('.tease')) e.target.remove(); }, true); // ohne Netz: Funfact ohne Bild
 ui.addEventListener('submit', e => {
   e.preventDefault(); const f = e.target;
   if (f.dataset.form === 'new') { const n = f.name.value.trim(); if (n) { document.activeElement?.blur(); store.create(n, store.profiles.length); home(); } }
+  if (f.dataset.form === 'memo') closeMemo();
   if (f.dataset.form === 'city') {
     const v = f.city.value.trim(); if (!v) return; const c = by.get(q.id); document.activeElement?.blur();
     resolve(matchCapital(v, [c.capital, ...c.alias], list.filter(x => x.id !== c.id && !c.alias.includes(x.capital)).map(x => x.capital)), null, v);
   }
 });
-const grow = () => { const t = ui.querySelector('textarea'); if (t) { t.style.height = 'auto'; t.style.height = Math.min(96, t.scrollHeight) + 'px'; } };
-ui.addEventListener('input', e => { const t = e.target; if (!t.dataset.note) return; const n = store.me.notes; if (t.value.trim()) n[t.dataset.note] = t.value; else delete n[t.dataset.note]; store.save(); grow(); });
+ui.addEventListener('input', e => { const t = e.target; if (!t.dataset.note) return; const n = store.me.notes; if (t.value.trim()) n[t.dataset.note] = t.value; else delete n[t.dataset.note]; store.save(); });
 // Nach Grössenänderung der Karte unten: Land wieder in den sichtbaren Bereich rücken
-function refit() { if (!globe.focus) return; measure(); const g = globe.byId.get(globe.focus); globe.flyTo(g.c, { deg: ctxDeg(g), ms: 450 }); }
+function refit() { if (!globe.focus || ui.querySelector('.fact.open')) return; measure(); const g = globe.byId.get(globe.focus); const my = run; globe.flyTo(g.c, { deg: viewDeg(g), ms: 450 }).then(() => { if (my === run) globe.onSettle?.(); }); }
 const vv = window.visualViewport;
-vv?.addEventListener('resize', () => { const kb = Math.max(0, innerHeight - vv.height - vv.offsetTop); document.documentElement.style.setProperty('--kb', (kb > 80 ? kb : 0) + 'px'); scrollTo(0, 0); });
+// iOS verschiebt den sichtbaren Bereich erst nach dem Einblenden der Tastatur, darum auch auf «scroll» hören
+function keyboard() {
+  const kb = Math.max(0, innerHeight - vv.height - vv.offsetTop), st = document.documentElement.style;
+  st.setProperty('--kb', (kb > 80 ? kb : 0) + 'px'); st.setProperty('--vt', Math.max(0, vv.offsetTop) + 'px');
+}
+vv?.addEventListener('resize', () => { keyboard(); scrollTo(0, 0); }); vv?.addEventListener('scroll', keyboard);
 document.addEventListener('gesturestart', e => e.preventDefault());
 store.onError = () => toast('Speichern nicht möglich. Ist der private Modus aktiv?');
 
@@ -257,7 +294,7 @@ store.onError = () => toast('Speichern nicht möglich. Ist der private Modus akt
 try {
   const r = await fetch('./geo.json'); if (!r.ok) throw new Error(r.status);
   globe = new Globe($('#globe'), await r.json());
-  if (import.meta.env.DEV) window.__app = { globe, get sess() { return sess; }, get q() { return q; }, resolve, store, by };
+  if (import.meta.env.DEV) window.__app = { globe, get sess() { return sess; }, get q() { return q; }, resolve, store, by, info, home };
   store.me ? home() : profiles();
 } catch (e) { console.error(e); ui.innerHTML = '<section class="sheet glass"><h2>Die Karte konnte nicht geladen werden.</h2><p class="soft">Prüfe die Verbindung und öffne die App nochmals.</p></section>'; }
 if (import.meta.env.PROD && 'serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js');

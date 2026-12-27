@@ -18,22 +18,25 @@ const THEMES = {
     sea: ['#3cbcbb', '#0b6b70'], land: '#8c9a7c', lake: '#2a9c9e', coast: 'rgba(190,245,240,.16)', dim: 'rgba(8,44,48,.56)',
     off: 'rgba(255,255,255,.2)', seam: 'rgba(6,36,40,.2)', line: a => `rgba(255,255,255,${a ? .42 : .6})`, focus: '255,255,255', dot: '#fff', shade: 'rgba(255,255,255,.26)',
     tint: { learn: 'rgba(255,215,2,.62)', known: 'rgba(19,167,168,.66)', firm: 'rgba(19,167,168,.9)', right: 'rgba(255,215,2,.86)', wrong: 'rgba(254,101,57,.84)', near: 'rgba(255,222,204,.36)', rest: 'rgba(8,44,48,.46)', ask: 'rgba(255,215,2,.86)' },
-    ink: { target: '#0d3236', neighbor: '#fff', other: 'rgba(255,255,255,.7)', city: '#0d3236', water: '#c4f3ef', lake: '#d2f7f4' },
+    ink: { target: '#0d3236', neighbor: '#fff', neighborS: '#fff', other: 'rgba(255,255,255,.7)', city: '#0d3236', water: '#c4f3ef', lake: '#d2f7f4' },
     glow: [['rgba(3,28,32,.55)', 12, 0], ['rgba(3,28,32,.5)', 4, 1]],
   },
   karte: {
     sea: ['#5cc4c3', '#13a7a8'], land: '#e0e9e4', lake: '#4fbfbf', coast: 'rgba(255,255,255,.3)', dim: 'rgba(96,190,189,.6)',
     off: 'rgba(255,255,255,.55)', seam: 'rgba(255,255,255,.45)', line: a => `rgba(13,50,54,${a ? .42 : .55})`, focus: '13,50,54', dot: '#0d3236', shade: 'rgba(13,50,54,.18)',
     tint: { learn: 'rgba(255,215,2,.9)', known: 'rgba(11,112,117,.62)', firm: 'rgba(11,112,117,.92)', right: '#ffd702', wrong: '#fe6539', near: '#ffdecc', rest: 'rgba(150,208,205,.45)', ask: '#ffd702' },
-    ink: { target: '#0d3236', neighbor: '#0d3236', other: 'rgba(13,50,54,.68)', city: '#0d3236', water: '#07464b', lake: '#0b6a70' },
+    ink: { target: '#0d3236', neighbor: '#0d3236', neighborS: '#0d3236', other: 'rgba(13,50,54,.68)', city: '#0d3236', water: '#07464b', lake: '#0b6a70' },
     glow: [['rgba(255,255,255,.5)', 9, 0]],
   },
 };
 // Proxima Nova liegt nur lokal vor (nicht im Repo). Ohne sie: Figtree, Versalien kleiner, da kein schmaler Schnitt
 const PRO = Object.keys(import.meta.glob('./proxima.css', { eager: true })).length > 0, CAP = PRO ? 1 : .84;
 const FACE = PRO ? '"Proxima Nova", system-ui, sans-serif' : '"Figtree Variable", system-ui, sans-serif', COND = PRO ? '"Proxima Nova Condensed", system-ui, sans-serif' : FACE;
-const COND_KINDS = new Set(['target', 'neighbor', 'other']);
+const COND_KINDS = new Set(['target', 'neighbor', 'neighborS', 'other']);
 const MAX_R = 40000, LOUPE_R = 9000;
+
+// Ausweichplätze in Pixeln rund um ein Land, von nah nach fern
+const LEAD = [26, 40, 56, 74, 94, 118, 145].flatMap(r => Array.from({ length: 16 }, (_, i) => [Math.cos(i * TAU / 16) * r, Math.sin(i * TAU / 16) * r]));
 
 function makeRing(flat, stride) {
   const lods = [];
@@ -84,7 +87,7 @@ export class Globe {
     this.labels = []; this.labelAlpha = 0;
     this.capital = null; this.pulse = null;
     this.spin = 0; this.interactive = true;
-    this.onTap = null;
+    this.onTap = null; this.onSettle = null; this.placed = new Set();
     this.dirty = true; this.dpr = Math.min(window.devicePixelRatio || 1, 3);
     this.reduced = matchMedia('(prefers-reduced-motion: reduce)');
     this.#gestures();
@@ -155,15 +158,18 @@ export class Globe {
       const k = clamp((now - this.fade) / 380, 0, 1); this.labelAlpha = k; this.dirty = true;
       if (k === 1) this.fade = 0;
     }
+    if (this.moved && !this.anim && !this.vel && !this.held && now - this.moved > 90) { this.moved = 0; this.onSettle?.(); }
     if (this.pulse) this.dirty = true;
     if (this.dirty && this.W) { this.dirty = false; this.draw(now); }
   }
   #pan(dx, dy) {
+    this.moved = performance.now();
     this.lon -= dx / (this.R * Math.max(.25, Math.cos(this.lat * RAD))) / RAD;
     this.lat = clamp(this.lat + dy / this.R / RAD, -85, 85);
     this.dirty = true;
   }
   zoomBy(f, x = this.W / 2, y = this.cy) {
+    this.moved = performance.now();
     const R = clamp(this.R * f, this.worldR() * .8, MAX_R);
     const before = this.invert(x, y); this.R = R;
     if (before) { const p = this.invert(x, y); if (p) {
@@ -177,7 +183,7 @@ export class Globe {
     el.addEventListener('pointerdown', e => {
       if (!this.interactive) return;
       try { el.setPointerCapture(e.pointerId); } catch { /* synthetisches Ereignis */ }
-      ps.set(e.pointerId, pos(e)); this.vel = null; this.spin = 0;
+      ps.set(e.pointerId, pos(e)); this.vel = null; this.spin = 0; this.held = true;
       if (this.anim) { this.anim.res(false); this.anim = null; }
       if (ps.size === 1) { start = pos(e); moved = false; multi = false; } else multi = true;
       lastT = performance.now();
@@ -200,7 +206,7 @@ export class Globe {
       ps.set(e.pointerId, p);
     });
     const up = e => {
-      if (!ps.delete(e.pointerId) || ps.size) return;
+      if (!ps.delete(e.pointerId) || ps.size) return; this.held = false;
       if (e.type === 'pointerup' && !moved && !multi) this.onTap?.(...pos(e));
       else if (moved && !multi && performance.now() - lastT < 60 && this.vel_) this.vel = this.vel_.map(v => clamp(v, -2.5, 2.5));
       this.vel_ = null;
@@ -372,11 +378,22 @@ export class Globe {
     }
     return out;
   }
+  // Kleinster Ausschnitt (Grad), in dem auch alle Nachbarländer sichtbar sind
+  fitDeg(c, ids, deg, max = 48) {
+    const keep = [this.lon, this.lat, this.R, this.cy]; [this.lon, this.lat] = [c.c[0], clamp(c.c[1], -78, 78)]; this.cy = this.targetCy();
+    for (let i = 0; i < 5; i++) {
+      this.R = this.radiusFor(deg); const s = this.spots();
+      if (deg >= max || ids.every(id => (s.get(id)?.k ?? 0) > 1 || this.inView(this.byId.get(id).u))) break;
+      deg = Math.min(max, deg * 1.22);
+    }
+    [this.lon, this.lat, this.R, this.cy] = keep; this.#matrix(); return deg;
+  }
+  inView(u) { const [x, y, z] = this.project(u); return z > .1 && x > 12 && x < this.W - 12 && y > this.inset.top + 8 && y < this.H - this.inset.bottom - 8; }
   // items: [{text, ll, kind}] nach Priorität sortiert
-  setLabels(items, capital, focus) {
+  setLabels(items, capital, focus, soft = false) {
     this.labels = items.map(i => ({ ...i, u: unit(...i.ll) }));
     this.capital = capital && { ...capital, u: unit(...capital.ll) };
-    this.focus = focus; this.labelAlpha = 0; this.fade = performance.now(); this.dirty = true;
+    this.focus = focus; this.dirty = true; if (!soft) { this.labelAlpha = 0; this.fade = performance.now(); }
   }
   // Jede Beschriftung wird einmal mit weichem Schatten gezeichnet und danach als Bild wiederverwendet.
   #sprite(text, kind) {
@@ -385,7 +402,7 @@ export class Globe {
     if (this.sprites.size > 400) this.sprites.clear();
     const { ink, glow } = this.theme;
     // Eine Familie, drei klare Rollen. Staaten: schmal, fett, Versalien. Städte: fett in normaler Breite. Gewässer: Normalschnitt, weit gesperrt.
-    const [font, size, gap] = { target: [`700 ${16 * CAP}px ${COND}`, 16 * CAP, .9], neighbor: [`700 ${14 * CAP}px ${COND}`, 14 * CAP, .9], other: [`700 ${11.5 * CAP}px ${COND}`, 11.5 * CAP, .8], city: [`700 15.5px ${FACE}`, 15.5, 0], water: [`400 14.5px ${FACE}`, 14.5, 1.7], lake: [`400 12.5px ${FACE}`, 12.5, 1.1] }[kind], caps = COND_KINDS.has(kind);
+    const [font, size, gap] = { target: [`700 ${16 * CAP}px ${COND}`, 16 * CAP, .9], neighbor: [`700 ${14 * CAP}px ${COND}`, 14 * CAP, .9], neighborS: [`700 ${12 * CAP}px ${COND}`, 12 * CAP, .6], other: [`700 ${11.5 * CAP}px ${COND}`, 11.5 * CAP, .8], city: [`700 15.5px ${FACE}`, 15.5, 0], water: [`400 14.5px ${FACE}`, 14.5, 1.7], lake: [`400 12.5px ${FACE}`, 12.5, 1.1] }[kind], caps = COND_KINDS.has(kind);
     const chip = kind === 'city' && this.style === 'satellit', pill = kind === 'target' || chip, lines = (text.length > (caps ? 14 : 16) && / |-/.test(text) ? split(text) : [text]).map(t => (caps ? t.toLocaleUpperCase('de') : t));
     const cv = document.createElement('canvas'), c = cv.getContext('2d'), D = this.dpr; c.font = font; c.letterSpacing = `${gap}px`;
     const lh = size * 1.18, w = Math.max(...lines.map(t => c.measureText(t).width)) + (chip ? 18 : pill ? 26 : 4), h = lh * lines.length + (chip ? 7 : pill ? 13 : 2), pad = 22;
@@ -411,30 +428,40 @@ export class Globe {
       if (z > 0) capBox = [x, y];
     }
     if (capBox) boxes.push([capBox[0] - 7, capBox[1] - 7, capBox[0] + 7, capBox[1] + 7]);
-    const place = (text, x, y, kind, offs) => {
+    const cuts = (x, y, X, Y) => { for (let t = 0; t < 1; t += .1) { const a = x + (X - x) * t, b = y + (Y - y) * t; if (boxes.some(o => a > o[0] && a < o[2] && b > o[1] && b < o[3])) return true; } return false; };
+    const place = (text, x, y, kind, offs, lead = false) => {
       const { cv, w, h, pad } = this.#sprite(text, kind);
       for (const [ox, oy] of offs) {
-        let X = x + ox * (w / 2 + 11), Y = y + oy * (h / 2 + 11);
-        X = kind === 'target' || Math.abs(X - x) < 60 ? clamp(X, w / 2 + 6, this.W - w / 2 - 6) : X;
+        let X = x + (lead ? ox + Math.sign(Math.round(ox)) * w / 2 : ox * (w / 2 + 11)), Y = y + (lead ? oy : oy * (h / 2 + 11));
+        X = !lead && (kind === 'target' || Math.abs(X - x) < 60) ? clamp(X, w / 2 + 6, this.W - w / 2 - 6) : X;
         const b = [X - w / 2 - 3, Y - h / 2 - 1, X + w / 2 + 3, Y + h / 2 + 1];
         if (b[0] < 2 || b[2] > this.W - 2 || b[1] < top || b[3] > bottom || hit(b)) continue;
-        boxes.push(b); ctx.drawImage(cv, X - w / 2 - pad, Y - h / 2 - pad, w + pad * 2, h + pad * 2);
+        if (lead === 'frei' && cuts(x, y, X, Y)) continue; // Linie soll keinen anderen Namen durchstreichen
+        boxes.push(b);
+        if (lead) this.#leader(ctx, x, y, clamp(x, X - w / 2, X + w / 2), clamp(y, Y - h / 2, Y + h / 2));
+        ctx.drawImage(cv, X - w / 2 - pad, Y - h / 2 - pad, w + pad * 2, h + pad * 2);
         return true;
       }
       return false;
     };
-    const around = [[0, 0], [0, -.7], [0, .7], [0, -1.2], [0, 1.2], [.9, 0], [-.9, 0]];
+    const around = [[0, 0], [0, -.7], [0, .7], [0, -1.2], [0, 1.2], [.9, 0], [-.9, 0]], near = around.slice(0, 3);
     const sea = [[0, 0], [0, -.45], [0, .45]];
     const side = [[0, -1.25], [0, 1.25], [1, 0], [-1, 0], [1, -1], [-1, -1], [1, 1], [-1, 1], [0, -2.2], [0, 2.2]];
-    let extra = 0;
+    this.placed = new Set();
     for (const [idx, l] of this.labels.entries()) {
-      if (l.kind === 'other' && extra >= 7) continue; // ruhige Karte: nur wenige Nebennamen
       const [x, y, z] = this.project(l.u); if (z < .1) continue;
       if (x < -10 || x > this.W + 10 || y < top - 10 || y > bottom + 10) continue;
-      if (place(l.text, x, y, l.kind, l.kind === 'water' ? sea : l.small ? side : around) && l.kind === 'other') extra++;
+      let ok = place(l.text, x, y, l.kind, l.kind === 'water' ? sea : l.small ? side : l.kind === 'neighbor' ? near.slice(0, 1) : l.kind === 'other' ? near : around);
+      // Nachbarländer bekommen immer ihren Namen: erst kleiner, dann daneben mit Hinweislinie
+      if (!ok && l.kind === 'neighbor') ok = place(l.text, x, y, 'neighborS', l.small ? side : near.slice(0, 1)) || place(l.text, x, y, 'neighborS', LEAD, 'frei') || place(l.text, x, y, 'neighborS', near) || place(l.text, x, y, 'neighborS', LEAD, true);
+      if (ok && l.id) this.placed.add(l.id);
       if (idx === 0 && capBox) this.#capital(ctx, capBox, place);
     }
     ctx.restore();
+  }
+  #leader(ctx, x, y, X, Y) {
+    const c = this.theme.ink.neighbor; ctx.strokeStyle = c; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(X, Y); ctx.stroke();
+    ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y, 2.4, 0, TAU); ctx.fill();
   }
   #capital(ctx, [x, y], place) {
     ctx.beginPath(); ctx.arc(x, y, 8, 0, TAU); ctx.fillStyle = 'rgba(255,255,255,.34)'; ctx.fill();

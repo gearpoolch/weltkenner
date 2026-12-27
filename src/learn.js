@@ -37,6 +37,8 @@ export function buildRound(pool, cards, today, newToday, { rnd = Math.random, pr
     const weak = pool.filter(p => cards[p.id] && !list.includes(p)).sort((a, b) => cards[a.id].s - cards[b.id].s || cards[b.id].lapses - cards[a.id].lapses || cards[a.id].last - cards[b.id].last);
     list.push(...weak.slice(0, ROUND - list.length));
   }
+  // Das Tageslimit darf nie eine leere Runde ergeben: Ein noch unbespielter Bereich startet immer
+  if (!list.length) list.push(...neu.slice(0, ROUND));
   return shuffle(list.map(p => p.id), rnd);
 }
 
