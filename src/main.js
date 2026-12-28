@@ -68,6 +68,11 @@ function stats(r, me = store.me) {
   const p = pool(r), c = me[me.mode], t = today();
   return { total: p.length, known: p.filter(x => level(c[x.id]) >= 2).length, seen: p.filter(x => c[x.id]).length, due: p.filter(x => c[x.id]?.due <= t).length };
 }
+// Zahlen im Ring, gleich gefärbt wie Ring und Karte: gelb am Lernen, grün an drei Tagen gewusst
+function tally(t) {
+  const y = t.seen - t.known, g = t.known;
+  return `<span class="tally">${y ? `<em class="y">${y}</em>` : ''}${g ? `<em class="g">${g}</em>` : ''}${y || g ? '' : '<em>0</em>'}</span>`;
+}
 // Tageslimit für Neues gilt je Bereich, damit ein anderer Bereich immer spielbar bleibt
 const newToday = (c, r) => pool(r).filter(x => c[x.id]?.born === today()).length;
 function week(me) { const t = today(), mon = t - ((t + 3) % 7); return [0, 1, 2, 3, 4, 5, 6].map(i => ({ on: !!me.days[mon + i], now: mon + i === t, l: 'MDMDFSS'[i] })); }
@@ -105,7 +110,7 @@ function home() {
     <button class="round glass" data-act="settings" aria-label="Einstellungen">${icon('gear')}</button></header><div class="side">${toggle()}</div>
   <section class="sheet glass">
     <div class="seg" role="group" aria-label="Was lernen?"><button data-act="mode" data-v="land" aria-pressed="${me.mode === 'land'}">Finden</button><button data-act="mode" data-v="nenn" aria-pressed="${me.mode === 'nenn'}">Benennen</button><button data-act="mode" data-v="stadt" aria-pressed="${me.mode === 'stadt'}">Hauptstädte</button></div>
-    <div class="rail" role="group" aria-label="Region">${Object.entries(REGIONS).map(([k, r]) => { const t = stats(k); return `<button class="tile ${k}" data-act="region" data-v="${k}" aria-pressed="${me.region === k}"><span class="ring" style="--s:${(t.seen / t.total * 100).toFixed(1)}%;--k:${(t.known / t.total * 100).toFixed(1)}%"><em>${t.known}</em></span><b>${r.name}</b><small>von ${t.total}</small></button>`; }).join('')}</div>
+    <div class="rail" role="group" aria-label="Region">${Object.entries(REGIONS).map(([k, r]) => { const t = stats(k); return `<button class="tile ${k}" data-act="region" data-v="${k}" aria-label="${r.name}: ${t.seen - t.known} am Lernen, ${t.known} gelernt, von ${t.total}" aria-pressed="${me.region === k}"><span class="ring" style="--s:${(t.seen / t.total * 100).toFixed(1)}%;--k:${(t.known / t.total * 100).toFixed(1)}%">${tally(t)}</span><b>${r.name}</b><small>von ${t.total}</small></button>`; }).join('')}</div>
     <button class="btn primary big" data-act="start"><b>Runde starten</b><small>${startLine()}</small></button>${newButton()}
   </section>`);
   measure(); globe.interactive = true; globe.onTap = homeTap; homeMap();
@@ -275,7 +280,7 @@ function settings() {
   show('settings', `<header class="top bar"><button class="round glass" data-act="home" aria-label="Schliessen">${icon('x')}</button></header><section class="sheet glass"><h2>Einstellungen</h2>
   <p class="soft">Lernstand und Eselsbrücken liegen nur auf diesem Gerät. Eine Sicherung schützt sie, falls Safari die Daten löscht.</p>
   <div class="stack"><button class="btn" data-act="export">Sicherung speichern</button><button class="btn" data-act="import">Sicherung einlesen</button><button class="btn danger" data-act="kill">Profil «${esc(store.me.name)}» löschen</button></div>
-  <details><summary>So lernt die App</summary><p>Falsches kommt nach vier anderen Ländern wieder und am nächsten Tag nochmals. Was du weisst, kommt in wachsenden Abständen: 1, 3, 7, 16, 35, 80 und 180 Tage. Als gelernt gilt, was du an drei verschiedenen Tagen richtig hattest. Finden, Benennen und Hauptstädte haben je einen eigenen Lernstand.</p></details>
+  <details><summary>So lernt die App</summary><p>Falsches kommt nach vier anderen Ländern wieder und am nächsten Tag nochmals. Was du weisst, kommt in wachsenden Abständen: 1, 3, 7, 16, 35, 80 und 180 Tage. <b>Gelb</b> ist, was schon drankam. <b>Grün</b> wird es, sobald du es an drei verschiedenen Tagen richtig hattest. Finden, Benennen und Hauptstädte haben je einen eigenen Lernstand.</p></details>
   <details><summary>So geht der Test</summary><p>Hast du in einem Bereich alles gesehen, kannst du den Test starten. Jedes Land kommt genau einmal, ohne Auswahl zum Antippen. Du kannst jederzeit schliessen und später weitermachen.</p></details>
   <details><summary>Daten und Lizenzen</summary><p>Karte: Natural Earth (gemeinfrei). Satellitenbild: NASA Blue Marble (gemeinfrei), eingefärbt. Flaggen: flag-icons (MIT). Fotos: Wikimedia Commons, zugeschnitten; Urheber und Lizenz stehen beim Bild. Funfacts: geprüft mit Wikipedia. Schrift: Figtree (OFL). Länderliste: world-countries (ODbL). Die Karte zeigt Grenzen vereinfacht; umstrittene Gebiete folgen der UNO-Sicht. Kosovo, Palästina, Taiwan und der Vatikan werden als eigene Länder abgefragt.</p></details></section>`);
   measure();

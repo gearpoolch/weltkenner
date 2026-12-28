@@ -17,14 +17,14 @@ const THEMES = {
   satellit: {
     sea: ['#3cbcbb', '#0b6b70'], land: '#8c9a7c', lake: '#2a9c9e', coast: 'rgba(190,245,240,.16)', dim: 'rgba(8,44,48,.56)',
     off: 'rgba(255,255,255,.2)', seam: 'rgba(6,36,40,.2)', line: a => `rgba(255,255,255,${a ? .42 : .6})`, focus: '255,255,255', dot: '#fff', shade: 'rgba(255,255,255,.26)',
-    tint: { learn: 'rgba(255,215,2,.62)', known: 'rgba(19,167,168,.66)', firm: 'rgba(19,167,168,.9)', right: 'rgba(255,215,2,.86)', wrong: 'rgba(254,101,57,.84)', near: 'rgba(255,222,204,.36)', rest: 'rgba(8,44,48,.46)', ask: 'rgba(255,215,2,.86)' },
+    tint: { learn: 'rgba(255,215,2,.62)', known: 'rgba(46,170,96,.7)', firm: 'rgba(46,170,96,.92)', right: 'rgba(255,215,2,.86)', wrong: 'rgba(254,101,57,.84)', near: 'rgba(255,222,204,.36)', rest: 'rgba(8,44,48,.46)', ask: 'rgba(255,215,2,.86)' },
     ink: { target: '#0d3236', neighbor: '#fff', neighborS: '#fff', other: 'rgba(255,255,255,.7)', city: '#0d3236', water: '#c4f3ef', lake: '#d2f7f4' },
     glow: [['rgba(3,28,32,.55)', 12, 0], ['rgba(3,28,32,.5)', 4, 1]],
   },
   karte: {
     sea: ['#5cc4c3', '#13a7a8'], land: '#e0e9e4', lake: '#4fbfbf', coast: 'rgba(255,255,255,.3)', dim: 'rgba(96,190,189,.6)',
     off: 'rgba(255,255,255,.55)', seam: 'rgba(255,255,255,.45)', line: a => `rgba(13,50,54,${a ? .42 : .55})`, focus: '13,50,54', dot: '#0d3236', shade: 'rgba(13,50,54,.18)',
-    tint: { learn: 'rgba(255,215,2,.9)', known: 'rgba(11,112,117,.62)', firm: 'rgba(11,112,117,.92)', right: '#ffd702', wrong: '#fe6539', near: '#ffdecc', rest: 'rgba(150,208,205,.45)', ask: '#ffd702' },
+    tint: { learn: 'rgba(255,215,2,.9)', known: 'rgba(26,128,69,.72)', firm: 'rgba(26,128,69,.96)', right: '#ffd702', wrong: '#fe6539', near: '#ffdecc', rest: 'rgba(150,208,205,.45)', ask: '#ffd702' },
     ink: { target: '#0d3236', neighbor: '#0d3236', neighborS: '#0d3236', other: 'rgba(13,50,54,.68)', city: '#0d3236', water: '#07464b', lake: '#0b6a70' },
     glow: [['rgba(255,255,255,.5)', 9, 0]],
   },
