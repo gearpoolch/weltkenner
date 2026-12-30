@@ -86,7 +86,7 @@ const examKey = me => me.mode + '.' + me.region;
 function newButton() {
   const me = store.me, s = stats(me.region), n = s.total - s.seen, t = me.tests[examKey(me)], best = me.best[examKey(me)];
   if (n && !t) return `<button class="btn fresh" data-act="more">${newName()}<small>noch ${n}</small></button>`;
-  if (t) { const e = new Exam(t); return `<button class="btn fresh" data-act="exam">Test fortsetzen<small>${e.done} von ${e.total}</small></button>`; }
+  if (t) { const e = new Exam(t); return `<button class="btn fresh" data-act="exam">${t.left.length ? 'Test fortsetzen' : 'Testergebnis ansehen'}<small>${e.done} von ${e.total}</small></button>`; }
   return `<button class="btn fresh" data-act="exam">Test: alle ${s.total}<small>${best === undefined ? 'Alles gesehen' : `Bestwert ${best}`}</small></button>`;
 }
 function homeMap() {
@@ -187,7 +187,8 @@ function start(extraNew = false) {
 function startExam() {
   const me = store.me, k = examKey(me), ids = pool(me.region).map(c => c.id), old = me.tests[k];
   if (old) { old.left = [...new Set(old.left)].filter(id => ids.includes(id) && !(id in old.res)); for (const id in old.res) if (!ids.includes(id)) delete old.res[id]; }
-  me.tests[k] = old?.left.length ? old : Exam.fresh(ids); store.save(); sess = new Exam(me.tests[k]); sess.key = k; next();
+  // Alles beantwortet, aber vor dem Ergebnis geschlossen: next() zeigt dann das Ergebnis, statt es zu verwerfen
+  me.tests[k] = old && (old.left.length || Object.keys(old.res).length) ? old : Exam.fresh(ids); store.save(); sess = new Exam(me.tests[k]); sess.key = k; next();
 }
 function finishExam() {
   const me = store.me, good = sess.results().filter(r => r.first).length; sess.old = me.best[sess.key];
@@ -292,7 +293,13 @@ async function doExport() {
 }
 function doImport() {
   const i = document.createElement('input'); i.type = 'file'; i.accept = '.json,application/json';
-  i.onchange = async () => { try { const n = store.import(await i.files[0].text()); toast(`${n} ${n === 1 ? 'Profil' : 'Profile'} eingelesen.`); home(); } catch { toast('Diese Datei ist keine gültige Sicherung.'); } };
+  i.hidden = true; document.body.append(i); // muss im Dokument hängen, sonst kann Safari das Feld vor der Auswahl wegräumen
+  i.oncancel = () => i.remove();
+  i.onchange = async () => {
+    const f = i.files[0]; i.remove(); if (!f) return; let n;
+    try { n = store.import(await f.text()); } catch (e) { return toast(e.message === 'speichern' ? 'Speichern nicht möglich. Es wurde nichts eingelesen.' : 'Diese Datei ist keine gültige Sicherung.'); }
+    home(); toast(`${n} ${n === 1 ? 'Profil' : 'Profile'} eingelesen.`);
+  };
   i.click();
 }
 
@@ -334,6 +341,15 @@ function keyboard() {
 vv?.addEventListener('resize', () => { keyboard(); scrollTo(0, 0); }); vv?.addEventListener('scroll', keyboard);
 document.addEventListener('gesturestart', e => e.preventDefault());
 store.onError = () => toast('Speichern nicht möglich. Ist der private Modus aktiv?');
+
+// Ein anderes Fenster hat gespeichert: Stand übernehmen. Ein laufender Test geht nur weiter, wenn er dort unverändert blieb.
+function sync() {
+  const id = store.me?.id; if (!globe || !store.sync()) return;
+  if (store.me?.id !== id) return home();
+  if (sess?.exam && sess.key && screen !== 'sum') { const t = store.me.tests[sess.key]; if (JSON.stringify(t) !== JSON.stringify(sess.state)) return home(); sess.state = t; }
+  if (screen === 'home') home();
+}
+addEventListener('storage', sync); addEventListener('pageshow', sync); document.addEventListener('visibilitychange', () => { if (!document.hidden) sync(); });
 
 // ---------- Start ----------
 try {

@@ -21,3 +21,22 @@ test('angefangener Test und Bestwert überstehen Speichern und Laden', async () 
   s = await load(mem.get('weltkenner.v1')); assert.deepEqual(s.me.tests['land.europa'], { left: ['FRA'], res: { ITA: 1 } }); assert.equal(s.me.best['land.asien'], 40);
 });
 test('Unlesbares wird als Kopie behalten', async () => { const s = await load('{kaputt'); assert.equal(s.me, null); assert.equal(mem.get('weltkenner.v1.kopie'), '{kaputt'); });
+test('Einlesen wählt ein Profil aus der Sicherung, vorhandene Profile bleiben', async () => {
+  const s = await load(); s.create('Neu', 0); s.import(JSON.stringify(old)); assert.equal(s.me.name, 'Alt'); assert.deepEqual(s.profiles.map(p => p.name), ['Neu', 'Alt']);
+  const again = await load(mem.get('weltkenner.v1')); assert.equal(again.me.name, 'Alt');
+});
+test('voller Speicher: Einlesen meldet den Fehler und ändert nichts', async () => {
+  const s = await load(); s.create('Neu', 0); const set = localStorage.setItem; localStorage.setItem = () => { throw new Error('voll'); };
+  try { assert.throws(() => s.import(JSON.stringify(old)), /speichern/); } finally { localStorage.setItem = set; }
+  assert.deepEqual(s.profiles.map(p => p.name), ['Neu']); assert.equal(s.me.name, 'Neu');
+});
+test('fehlender Modus oder Bereich wird ergänzt', async () => {
+  const x = structuredClone(old); delete x.profiles[0].mode; x.profiles[0].region = 'atlantis';
+  const s = await load(JSON.stringify(x)); assert.deepEqual([s.me.mode, s.me.region], ['land', 'europa']);
+});
+test('zwei Fenster überschreiben sich nicht', async () => {
+  const a = await load(JSON.stringify(old)), b = (await import('../src/store.js?zwei')).store;
+  assert.equal(a.sync(), false); a.me.notes.ITA = 'Stiefel'; a.save(); assert.equal(b.sync(), true); b.me.notes.DEU = 'Nachbar'; b.save();
+  assert.equal(a.sync(), true); assert.deepEqual(a.me.notes, { FRA: 'Sechseck', ITA: 'Stiefel', DEU: 'Nachbar' });
+  b.create('Zweites', 1); a.sync(); assert.equal(a.me.name, 'Alt'); // jedes Fenster behält sein Profil
+});
