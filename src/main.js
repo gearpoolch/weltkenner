@@ -27,7 +27,7 @@ const icon = n => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ico
 
 const mapStyle = () => (store.me?.map === 'satellit' ? 'satellit' : 'karte');
 const toggle = () => { const k = mapStyle() === 'karte'; return `<button class="round glass" data-act="style" aria-label="${k ? 'Zum Satellitenbild wechseln' : 'Zur Kartenansicht wechseln'}">${icon(k ? 'sat' : 'map')}</button>`; };
-const vv = window.visualViewport; let kb = 0, vt = 0; // Tastaturhöhe und Verschiebung des sichtbaren Bereichs
+const vv = window.visualViewport;
 let globe, screen = '', sess = null, q = null, run = 0;
 const pool = r => list.filter(c => r === 'welt' || c.continent === r);
 const cardsOf = (me = store.me) => me[me.mode];
@@ -39,13 +39,13 @@ const today = () => dayOf();
 let quiet = 0, down = 0;
 const hush = ms => { quiet = performance.now() + ms; }, early = () => down < quiet && performance.now() < quiet + 700;
 addEventListener('pointerdown', () => { down = performance.now(); }, true);
-let view = null; // Ausschnitt des aktuellen Bildes, wird nach Tastatur oder Drehen des Geräts neu berechnet
+let view = null; // Ausschnitt des aktuellen Bildes, wird nach dem Drehen des Geräts neu berechnet
 function show(name, html) {
   globe?.setStyle(mapStyle()); if (screen !== name || name === 'ask') hush(350); view = null;
   ui.className = 's-' + name + (screen === name ? ' same' : ''); screen = name; globe && (globe.onSettle = null); ui.innerHTML = html; keyboard();
 }
 function measure() {
-  const top = Math.max(ui.querySelector('.top')?.getBoundingClientRect().bottom ?? 60, vt), s = ui.querySelector('.sheet');
+  const top = ui.querySelector('.top')?.getBoundingClientRect().bottom ?? 60, s = ui.querySelector('.sheet');
   globe.setInset(top + 6, s ? Math.max(0, window.innerHeight - s.offsetTop) : 24);
 }
 let toastT;
@@ -202,9 +202,9 @@ function finishExam() {
   me.best[sess.key] = Math.max(good, sess.old ?? 0); delete me.tests[sess.key]; store.save(); summary();
 }
 function drill() { const ids = sess.results().filter(r => !r.first).map(r => r.id); sess = new Session(shuffle(ids), () => false); next(); }
-function playTop(prompt, small) {
-  return `<header class="top play ${prompt ? 'glass' : ''}"><div class="bar"><button class="round glass" data-act="quit" aria-label="Runde beenden">${icon('x')}</button><div class="prog glass" role="progressbar" aria-label="Fortschritt der Runde" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(sess.progress() * 100)}"><i style="width:${sess.progress() * 100}%"></i></div>${sess.exam ? `<span class="cnt glass">${sess.done} / ${sess.total}</span>` : ''}${toggle()}</div>
-  ${prompt ? `<div class="prompt"><small>${small}</small><h1>${prompt}</h1></div>` : ''}</header>`;
+function playTop(prompt, small, form) {
+  return `<header class="top play ${prompt || form ? 'glass' : ''} ${form ? 'typing' : ''}"><div class="bar"><button class="round glass" data-act="quit" aria-label="Runde beenden">${icon('x')}</button><div class="prog glass" role="progressbar" aria-label="Fortschritt der Runde" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(sess.progress() * 100)}"><i style="width:${sess.progress() * 100}%"></i></div>${sess.exam ? `<span class="cnt glass">${sess.done} / ${sess.total}</span>` : ''}${toggle()}</div>
+  ${prompt ? `<div class="prompt"><small>${small}</small><h1>${prompt}</h1></div>` : ''}${form || ''}</header>`;
 }
 function next() {
   run++; const id = sess.next(); if (!id) return sess.exam ? finishExam() : summary();
@@ -223,15 +223,17 @@ function next() {
   } else {
     const card = cardsOf()[id], city = me.mode === 'stadt', g = globe.byId.get(id); globe.onTap = null; globe.active = null; globe.focus = id;
     globe.fill = k => (k === id ? COL.ask : COL.rest);
-    let body;
+    let body, typed = false;
     if (!sess.exam && !card?.days) {
       const others = shuffle(list.filter(x => x.id !== id && x.continent === c.continent)).sort((a, b) => (b.sub === c.sub) - (a.sub === c.sub));
       q.options = shuffle([c, ...others.slice(0, 3)]);
       body = `<div class="opts">${q.options.map(o => `<button class="btn" data-act="opt" data-id="${o.id}">${esc(city ? o.capital : o.name)}</button>`).join('')}</div>`;
-    } else body = `<form data-form="city"><div class="row"><input name="city" aria-label="${city ? 'Hauptstadt' : 'Name des Landes'}" placeholder="${city ? 'Hauptstadt eintippen' : 'Land eintippen'}" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="done"><button class="btn primary">Prüfen</button></div></form>`;
-    show('ask', playTop() + `<section class="sheet glass">${city ? `<div class="who">${flag(c, 'lg')}<div><p><span>Welche Hauptstadt gehört zu</span></p><h2>${esc(c.name)}</h2></div></div>` : '<h2>Wie heisst dieses Land?</h2>'}${body}<button class="link" data-act="skip">Weiss ich nicht</button></section>`);
+    } else typed = true, body = `<form data-form="city"><div class="row"><input name="city" aria-label="${city ? 'Hauptstadt' : 'Name des Landes'}" placeholder="${city ? 'Hauptstadt eintippen' : 'Land eintippen'}" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="done"><button class="btn primary">Prüfen</button></div></form>`;
+    const inner = `${city ? `<div class="who">${flag(c, 'lg')}<div><p><span>Welche Hauptstadt gehört zu</span></p><h2>${esc(c.name)}</h2></div></div>` : '<h2>Wie heisst dieses Land?</h2>'}${body}<button class="link" data-act="skip">Weiss ich nicht</button>`;
+    // Getippt wird oben, wo die Tastatur nie hinkommt: Feld und Karte bleiben dadurch stehen
+    show('ask', typed ? playTop('', '', `<div class="typebox">${inner}</div>`) : playTop() + `<section class="sheet glass">${inner}</section>`);
     globe.pulse = city ? null : { id, t0: performance.now() + 700 };
-    (view = () => { measure(); globe.flyTo(g.c, { deg: city ? Math.max(4, Math.min(45, g.r * 2.4)) : Math.max(9, Math.min(48, g.r * 2.8)), ms: 900 }); })(); say(city ? `Welche Hauptstadt gehört zu: ${c.name}` : 'Wie heisst das markierte Land?');
+    (view = () => { typed ? globe.setInset($('.top').getBoundingClientRect().bottom + 6, innerWidth > innerHeight ? 10 : innerHeight * .43) : measure(); globe.flyTo(g.c, { deg: city ? Math.max(4, Math.min(45, g.r * 2.4)) : Math.max(9, Math.min(48, g.r * 2.8)), ms: 900 }); })(); say(city ? `Welche Hauptstadt gehört zu: ${c.name}` : 'Wie heisst das markierte Land?');
   }
 }
 function askTap(x, y) {
@@ -346,19 +348,19 @@ ui.addEventListener('input', e => { const t = e.target; if (!t.dataset.note) ret
 // Nach Grössenänderung der Karte unten: Land wieder in den sichtbaren Bereich rücken
 function refit(always) { if (!globe.focus || (!always && ui.querySelector('.fact.open'))) return; measure(); const g = globe.byId.get(globe.focus); const my = run; globe.flyTo(g.c, { deg: viewDeg(g), ms: 450 }).then(() => { if (my === run) globe.onSettle?.(); }); }
 // iOS verschiebt den sichtbaren Bereich erst nach dem Einblenden der Tastatur, darum auch auf «scroll» hören
-// Nur solange wirklich getippt wird: iOS meldet den alten Wert nach dem Schliessen noch eine Weile weiter
+// Nur solange wirklich getippt wird: iOS meldet den alten Wert nach dem Schliessen noch eine Weile weiter.
+// Die Weltkarte reagiert bewusst nie auf die Tastatur, denn iOS verschiebt den Bereich beim Tippen ständig.
+const typing = () => !!vv && ui.contains(document.activeElement) && document.activeElement.matches('input,textarea');
 function keyboard() {
-  const f = document.activeElement, typing = !!vv && ui.contains(f) && f.matches('input,textarea'), st = document.documentElement.style, old = kb + vt;
-  const open = typing ? Math.max(0, innerHeight - vv.height - vv.offsetTop) : 0;
-  vt = typing ? Math.max(0, vv.offsetTop) : 0; kb = open > 80 && !f.closest('.veil') ? open : 0; // hinter dem Notizfenster bleibt die Karte stehen
-  if (f?.closest?.('.veil')) { st.setProperty('--vt', vt + 'px'); vt = 0; } else st.setProperty('--vt', vt + 'px');
-  st.setProperty('--kb', kb + 'px'); if (kb + vt !== old) relayout();
+  const on = typing(), shift = on ? Math.max(0, vv.offsetTop) : 0, st = document.documentElement.style;
+  const open = on && innerHeight - vv.height > 80 && !document.activeElement.closest('.veil,.typing'); // nur für Felder in der Karte unten
+  st.setProperty('--vt', shift + 'px'); st.setProperty('--kb', (open ? Math.max(0, innerHeight - vv.height - shift) : 0) + 'px');
 }
-// Erst nach der Bewegung der Karte unten (.25s) neu ausrichten
+// Kurz warten, bis das Drehen abgeschlossen ist
 let layT;
 function relayout() { clearTimeout(layT); const my = run; layT = setTimeout(() => { if (my === run) view?.(); }, 300); }
 let size = [innerWidth, innerHeight];
-addEventListener('resize', () => { const [w, h] = size; if (innerWidth === w && Math.abs(innerHeight - h) < 60) return; size = [innerWidth, innerHeight]; relayout(); });
+addEventListener('resize', () => { const [w, h] = size; if (innerWidth === w && (typing() || Math.abs(innerHeight - h) < 60)) return; size = [innerWidth, innerHeight]; relayout(); });
 vv?.addEventListener('resize', () => { keyboard(); scrollTo(0, 0); }); vv?.addEventListener('scroll', keyboard);
 for (const t of ['focusin', 'focusout']) ui.addEventListener(t, () => setTimeout(keyboard));
 document.addEventListener('gesturestart', e => e.preventDefault());
