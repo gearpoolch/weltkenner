@@ -7,6 +7,7 @@ export const unit = (lon, lat) => {
   const c = Math.cos(lat * RAD);
   return [c * Math.cos(lon * RAD), c * Math.sin(lon * RAD), Math.sin(lat * RAD)];
 };
+const wrap = l => ((l + 180) % 360 + 360) % 360 - 180;
 export const angle = (a, b) => {
   const u = unit(...a), v = unit(...b);
   return Math.acos(clamp(u[0] * v[0] + u[1] * v[1] + u[2] * v[2], -1, 1)) / RAD;
@@ -107,7 +108,9 @@ export class Globe {
     if (first) { this.cy = this.H / 2; this.R = this.worldR(); }
     this.dirty = true;
   }
-  worldR() { return Math.min(this.W, this.H - this.inset.top - this.inset.bottom) * .46; }
+  // Freier Platz für den Globus. Nie unter 140: Bei offener Tastatur bliebe sonst nichts übrig und der Radius würde ungültig
+  get room() { return Math.max(140, Math.min(this.W, this.H - this.inset.top - this.inset.bottom)); }
+  worldR() { return this.room * .46; }
   targetCy() { return (this.inset.top + this.H - this.inset.bottom) / 2; }
   setInset(top, bottom) { this.inset = { top, bottom }; }
   setStyle(s) { this.style = THEMES[s] ? s : 'satellit'; this.dirty = true; }
@@ -116,13 +119,15 @@ export class Globe {
 
   // ---------- Kamera ----------
   radiusFor(deg) {
-    const half = Math.min(this.W, this.H - this.inset.top - this.inset.bottom) / 2;
+    const half = this.room / 2;
     return clamp(half * .94 / Math.sin(Math.min(deg, 85) * RAD), this.worldR() * .9, MAX_R);
   }
   flyTo([lon, lat], { deg, R, ms = 1100 } = {}) {
+    if (![this.lon, this.lat, this.R, this.cy].every(Number.isFinite)) { this.lon = lon; this.lat = 0; this.R = this.worldR(); this.cy = this.targetCy(); } // nie in einem kaputten Zustand hängen bleiben
+    this.lon = wrap(this.lon); // nach langem Drehen von selbst sonst eine Extrarunde
     const to = { lon, lat: clamp(lat, -78, 78), R: R ?? this.radiusFor(deg ?? 90), cy: this.targetCy() };
     const from = { lon: this.lon, lat: this.lat, R: this.R, cy: this.cy };
-    let dl = ((to.lon - from.lon + 540) % 360) - 180;
+    const dl = wrap(to.lon - from.lon);
     this.vel = null; this.spin = 0;
     const dist = angle([from.lon, from.lat], [to.lon, to.lat]);
     // Bei weiten Flügen kurz herauszoomen, damit man die Orientierung behält
@@ -173,7 +178,7 @@ export class Globe {
     const R = clamp(this.R * f, this.worldR() * .8, MAX_R);
     const before = this.invert(x, y); this.R = R;
     if (before) { const p = this.invert(x, y); if (p) {
-      this.lon += ((before[0] - p[0] + 540) % 360) - 180; this.lat = clamp(this.lat + before[1] - p[1], -85, 85);
+      this.lon += wrap(before[0] - p[0]); this.lat = clamp(this.lat + before[1] - p[1], -85, 85);
     } }
     this.dirty = true;
   }

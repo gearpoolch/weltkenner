@@ -27,6 +27,7 @@ const icon = n => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ico
 
 const mapStyle = () => (store.me?.map === 'satellit' ? 'satellit' : 'karte');
 const toggle = () => { const k = mapStyle() === 'karte'; return `<button class="round glass" data-act="style" aria-label="${k ? 'Zum Satellitenbild wechseln' : 'Zur Kartenansicht wechseln'}">${icon(k ? 'sat' : 'map')}</button>`; };
+const vv = window.visualViewport; let kb = 0, vt = 0; // Tastaturhöhe und Verschiebung des sichtbaren Bereichs
 let globe, screen = '', sess = null, q = null, run = 0;
 const pool = r => list.filter(c => r === 'welt' || c.continent === r);
 const cardsOf = (me = store.me) => me[me.mode];
@@ -34,12 +35,17 @@ const ctxDeg = g => Math.max(by.get(g.id).continent === 'ozeanien' ? 14 : 5.5, M
 const today = () => dayOf();
 
 // ---------- Rahmen ----------
+// Doppeltipps und Tipps genau im Moment des Wechsels gehören noch zum alten Bild und dürfen im neuen nichts auslösen
+let quiet = 0, down = 0;
+const hush = ms => { quiet = performance.now() + ms; }, early = () => down < quiet && performance.now() < quiet + 700;
+addEventListener('pointerdown', () => { down = performance.now(); }, true);
+let view = null; // Ausschnitt des aktuellen Bildes, wird nach Tastatur oder Drehen des Geräts neu berechnet
 function show(name, html) {
-  globe?.setStyle(mapStyle());
-  ui.className = 's-' + name + (screen === name ? ' same' : ''); screen = name; globe && (globe.onSettle = null); ui.innerHTML = html;
+  globe?.setStyle(mapStyle()); if (screen !== name || name === 'ask') hush(350); view = null;
+  ui.className = 's-' + name + (screen === name ? ' same' : ''); screen = name; globe && (globe.onSettle = null); ui.innerHTML = html; keyboard();
 }
 function measure() {
-  const top = ui.querySelector('.top')?.getBoundingClientRect().bottom ?? 60, s = ui.querySelector('.sheet');
+  const top = Math.max(ui.querySelector('.top')?.getBoundingClientRect().bottom ?? 60, vt), s = ui.querySelector('.sheet');
   globe.setInset(top + 6, s ? Math.max(0, window.innerHeight - s.offsetTop) : 24);
 }
 let toastT;
@@ -60,7 +66,7 @@ function profiles() {
     <div class="row"><input id="pname" name="name" maxlength="20" autocomplete="off" placeholder="Name" required><button class="btn primary">${has ? 'Anlegen' : 'Los gehts'}</button></div></form>
     ${has ? '' : '<button class="link" data-act="import">Sicherung einlesen</button>'}
   </section>`);
-  measure(); globe.flyTo(REGIONS.welt.c, { deg: 90 }).then(ok => { if (ok && screen === 'profiles') globe.spin = .004; });
+  (view = () => { measure(); globe.flyTo(REGIONS.welt.c, { deg: 90 }).then(ok => { if (ok && screen === 'profiles') globe.spin = .004; }); })();
 }
 
 // ---------- Start ----------
@@ -100,10 +106,11 @@ function setRegion(r) {
   for (const b of ui.querySelectorAll('.tile')) b.setAttribute('aria-pressed', b.dataset.v === r);
   ui.querySelector('[data-act=start] small').textContent = startLine(); ui.querySelector('.fresh').outerHTML = newButton(); measure(); homeMap();
 }
+let shownDay = 0;
 function home() {
   const me = store.me; if (!me) return profiles();
   run++; sess = null; q = null; globe.clearLabels();
-  const w = week(me), n = w.filter(d => d.on).length;
+  shownDay = today(); const w = week(me), n = w.filter(d => d.on).length;
   show('home', `<header class="top bar">
     <button class="pill glass" data-act="profiles" aria-label="Profil wechseln">${avatar(me)}<b>${esc(me.name)}</b></button>
     <div class="pill glass week" role="img" aria-label="${n} von 4 Lerntagen diese Woche"><span>Woche</span>${[0, 1, 2, 3].map(i => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</div>
@@ -113,7 +120,7 @@ function home() {
     <div class="rail" role="group" aria-label="Region">${Object.entries(REGIONS).map(([k, r]) => { const t = stats(k); return `<button class="tile ${k}" data-act="region" data-v="${k}" aria-label="${r.name}: ${t.seen - t.known} am Lernen, ${t.known} gelernt, von ${t.total}" aria-pressed="${me.region === k}"><span class="ring" style="--s:${(t.seen / t.total * 100).toFixed(1)}%;--k:${(t.known / t.total * 100).toFixed(1)}%">${tally(t)}</span><b>${r.name}</b><small>von ${t.total}</small></button>`; }).join('')}</div>
     <button class="btn primary big" data-act="start"><b>Runde starten</b><small>${startLine()}</small></button>${newButton()}
   </section>`);
-  measure(); globe.interactive = true; globe.onTap = homeTap; homeMap();
+  globe.interactive = true; globe.onTap = homeTap; (view = () => { measure(); homeMap(); })();
 }
 function homeTap(x, y) {
   const h = globe.hit(x, y); if (!h.id) return;
@@ -125,7 +132,7 @@ function info(id, from) {
   back = from; globe.focus = id; const c = by.get(id);
   show('info', `<header class="top bar"><button class="round glass" data-act="back" aria-label="Schliessen">${icon('x')}</button>${toggle()}</header>${sheet(c, '', `<button class="btn primary" data-act="back">Zurück</button>`)}`);
   globe.onTap = (x, y) => { const h = globe.hit(x, y); if (h.id && !h.ambiguous) info(h.id, from); else if (h.ambiguous) globe.loupe(x, y, h.small); };
-  reveal(id, { [id]: COL.right });
+  reveal(id, { [id]: COL.right }); view = () => refit(true);
 }
 
 // ---------- Länderkarte ----------
@@ -150,7 +157,7 @@ function memo(id) {
 }
 function closeMemo() {
   const d = ui.querySelector('.veil'); if (!d) return; const id = d.querySelector('textarea').dataset.note, note = store.me.notes[id] || '';
-  document.activeElement?.blur(); d.remove(); const m = ui.querySelector('.memo'); if (!m) return;
+  document.activeElement?.blur(); d.remove(); keyboard(); const m = ui.querySelector('.memo'); if (!m) return;
   m.outerHTML = memoRow(id, note, false); ui.querySelector('.memo').focus({ preventScroll: true }); refit(); if (note) toast('Eselsbrücke gespeichert.');
 }
 async function reveal(id, colors) {
@@ -206,9 +213,12 @@ function next() {
   if (me.mode === 'land') {
     globe.active = me.region === 'welt' ? null : new Set(pool(me.region).map(x => x.id)); globe.fill = () => COL.base;
     show('ask', playTop(esc(c.name), 'Finde auf dem Globus') + `<button class="skip glass" data-act="skip">Weiss ich nicht</button>`);
-    globe.setInset($('.top').getBoundingClientRect().bottom, 70); globe.onTap = askTap;
+    globe.onTap = askTap;
+    (view = () => {
+    globe.setInset($('.top').getBoundingClientRect().bottom, 70);
     if (me.region === 'welt') globe.flyTo([globe.lon, Math.max(-30, Math.min(35, globe.lat))], { R: globe.worldR(), ms: 700 });
     else globe.flyTo(R.c, { deg: R.deg, ms: 800 });
+    })();
     say(`Finde auf dem Globus: ${c.name}`);
   } else {
     const card = cardsOf()[id], city = me.mode === 'stadt', g = globe.byId.get(id); globe.onTap = null; globe.active = null; globe.focus = id;
@@ -220,12 +230,12 @@ function next() {
       body = `<div class="opts">${q.options.map(o => `<button class="btn" data-act="opt" data-id="${o.id}">${esc(city ? o.capital : o.name)}</button>`).join('')}</div>`;
     } else body = `<form data-form="city"><div class="row"><input name="city" aria-label="${city ? 'Hauptstadt' : 'Name des Landes'}" placeholder="${city ? 'Hauptstadt eintippen' : 'Land eintippen'}" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="done"><button class="btn primary">Prüfen</button></div></form>`;
     show('ask', playTop() + `<section class="sheet glass">${city ? `<div class="who">${flag(c, 'lg')}<div><p><span>Welche Hauptstadt gehört zu</span></p><h2>${esc(c.name)}</h2></div></div>` : '<h2>Wie heisst dieses Land?</h2>'}${body}<button class="link" data-act="skip">Weiss ich nicht</button></section>`);
-    measure(); globe.pulse = city ? null : { id, t0: performance.now() + 700 };
-    globe.flyTo(g.c, { deg: city ? Math.max(4, Math.min(45, g.r * 2.4)) : Math.max(9, Math.min(48, g.r * 2.8)), ms: 900 }); say(city ? `Welche Hauptstadt gehört zu: ${c.name}` : 'Wie heisst das markierte Land?');
+    globe.pulse = city ? null : { id, t0: performance.now() + 700 };
+    (view = () => { measure(); globe.flyTo(g.c, { deg: city ? Math.max(4, Math.min(45, g.r * 2.4)) : Math.max(9, Math.min(48, g.r * 2.8)), ms: 900 }); })(); say(city ? `Welche Hauptstadt gehört zu: ${c.name}` : 'Wie heisst das markierte Land?');
   }
 }
 function askTap(x, y) {
-  if (q.done) return; const h = globe.hit(x, y);
+  if (q.done || early()) return; const h = globe.hit(x, y);
   if (h.ambiguous) { toast('Etwas näher. Tippe jetzt genau.'); return void globe.loupe(x, y, h.small); }
   if (!h.id) return toast('Tippe auf ein Land.');
   resolve(h.id === q.id, h.id);
@@ -238,17 +248,19 @@ function resolve(ok, tapped, typed) {
   let detail = '';
   if (!ok) detail = me.mode === 'land' ? (tapped ? `Angetippt: ${by.get(tapped).name}` : 'Hier liegt es.') : typed ? `Deine Antwort: ${typed}` : me.mode === 'nenn' ? (tapped ? `Deine Antwort: ${by.get(tapped).name}` : 'So heisst es.') : tapped ? `${by.get(tapped).capital} gehört zu: ${by.get(tapped).name}` : 'So heisst sie.';
   if (sess.exam && ok) { // im Test geht es nach einer richtigen Antwort von selbst weiter
-    const my = ++run; globe.onTap = null; globe.focus = id; globe.fill = k => (k === id ? COL.right : me.mode === 'land' ? COL.base : COL.rest); globe.invalidate(); say('Richtig');
-    show('reveal', playTop() + `<section class="sheet glass"><div class="who">${flag(c)}<div><h2>${esc(me.mode === 'stadt' ? c.capital : c.name)}</h2></div><div class="verdict ok"><b>${icon('check')}Richtig</b></div></div></section>`);
-    return void setTimeout(() => { if (my === run && screen === 'reveal') next(); }, 850);
+    const my = ++run, go = () => { if (my !== run || screen !== 'reveal') return; next(); hush(600); };
+    globe.onTap = () => early() || go(); globe.focus = id; globe.fill = k => (k === id ? COL.right : me.mode === 'land' ? COL.base : COL.rest); globe.invalidate(); say('Richtig');
+    show('reveal', playTop() + `<section class="sheet glass" data-act="next"><div class="who">${flag(c)}<div><h2>${esc(me.mode === 'stadt' ? c.capital : c.name)}</h2></div><div class="verdict ok"><b>${icon('check')}Richtig</b></div></div></section>`);
+    return void setTimeout(go, 850);
   }
   const verdict = `<div class="verdict ${ok ? 'ok' : 'no'}" ><b>${ok ? icon('check') + 'Richtig' : 'Noch nicht'}</b><span>${esc(ok ? '' : detail)}</span></div>`;
   show('reveal', playTop() + sheet(c, verdict, `<button class="btn primary" data-act="next">Weiter${icon('next')}</button>`));
   globe.onTap = null;
   const colors = { [id]: COL.right }; if (!ok && tapped && me.mode === 'land') colors[tapped] = COL.wrong;
-  reveal(id, colors); say(`${ok ? 'Richtig' : 'Noch nicht. ' + detail}. ${c.name}, Hauptstadt ${c.capital}.`);
+  reveal(id, colors); view = () => refit(true); say(`${ok ? 'Richtig' : 'Noch nicht. ' + detail}. ${c.name}, Hauptstadt ${c.capital}.`);
 }
 const resList = r => `<ul class="res">${[...r].sort((a, b) => a.first - b.first).map(x => `<li><button data-act="info" data-id="${x.id}">${flag(by.get(x.id))}<b>${esc(by.get(x.id).name)}</b><small>${esc(by.get(x.id).capital)}</small><em class="${x.first ? 'ok' : 'no'}">${x.first ? 'gewusst' : 'kommt wieder'}</em></button></li>`).join('')}</ul>`;
+const sumView = () => (view = () => { measure(); const R = REGIONS[store.me.region]; globe.flyTo(R.c, { deg: R.deg }); })();
 function examSummary() {
   const r = sess.results(), me = store.me, good = r.filter(x => x.first).length, all = good === r.length, up = sess.old !== undefined && good > sess.old;
   globe.clearLabels(); globe.active = new Set(r.map(x => x.id)); globe.onTap = null; const ok = new Set(r.filter(x => x.first).map(x => x.id));
@@ -257,7 +269,7 @@ function examSummary() {
   <p class="soft">Test ${REGIONS[me.region].name}: ${Math.floor(good / r.length * 100)} Prozent.${up ? ` Neuer Bestwert, vorher ${sess.old}.` : ''}${all ? '' : ' Was gefehlt hat, kommt morgen wieder.'}</p>
   ${resList(r)}
   <div class="row acts"><button class="btn" data-act="exam">Nochmals</button>${all ? '<button class="btn primary" data-act="home">Fertig</button>' : '<button class="btn primary" data-act="drill">Fehler üben</button>'}</div></section>`);
-  measure(); const R = REGIONS[me.region]; globe.flyTo(R.c, { deg: R.deg }); say(`${good} von ${r.length} richtig`);
+  sumView(); say(`${good} von ${r.length} richtig`);
 }
 function summary() {
   if (sess.exam) return examSummary();
@@ -271,7 +283,7 @@ function summary() {
   ${resList(r)}
   ${quota ? `<p class="soft">Für heute hast du ${NEW_PER_DAY} neue gesehen. Wiederholen bringt jetzt am meisten.</p>` : ''}
   <div class="row acts">${s.seen < s.total ? `<button class="btn" data-act="more">${newName()}</button>` : '<button class="btn" data-act="exam">Test starten</button>'}<button class="btn primary" data-act="start">Nächste Runde</button></div></section>`);
-  measure(); const R = REGIONS[me.region]; globe.flyTo(R.c, { deg: R.deg }); say(`${good} von ${r.length} auf Anhieb gewusst`);
+  sumView(); say(`${good} von ${r.length} auf Anhieb gewusst`);
 }
 
 // ---------- Einstellungen ----------
@@ -284,7 +296,7 @@ function settings() {
   <details><summary>So lernt die App</summary><p>Falsches kommt nach vier anderen Ländern wieder und am nächsten Tag nochmals. Was du weisst, kommt in wachsenden Abständen: 1, 3, 7, 16, 35, 80 und 180 Tage. <b>Gelb</b> ist, was schon drankam. <b>Grün</b> wird es, sobald du es an drei verschiedenen Tagen richtig hattest. Finden, Benennen und Hauptstädte haben je einen eigenen Lernstand.</p></details>
   <details><summary>So geht der Test</summary><p>Hast du in einem Bereich alles gesehen, kannst du den Test starten. Jedes Land kommt genau einmal, ohne Auswahl zum Antippen. Du kannst jederzeit schliessen und später weitermachen.</p></details>
   <details><summary>Daten und Lizenzen</summary><p>Karte: Natural Earth (gemeinfrei). Satellitenbild: NASA Blue Marble (gemeinfrei), eingefärbt. Flaggen: flag-icons (MIT). Fotos: Wikimedia Commons, zugeschnitten; Urheber und Lizenz stehen beim Bild. Funfacts: geprüft mit Wikipedia. Schrift: Figtree (OFL). Länderliste: world-countries (ODbL). Die Karte zeigt Grenzen vereinfacht; umstrittene Gebiete folgen der UNO-Sicht. Kosovo, Palästina, Taiwan und der Vatikan werden als eigene Länder abgefragt.</p></details></section>`);
-  measure();
+  (view = measure)();
 }
 async function doExport() {
   const f = new File([store.export()], `weltkenner-${new Date().toISOString().slice(0, 10)}.json`, { type: 'application/json' });
@@ -313,8 +325,9 @@ const acts = {
   info: b => info(b.dataset.id, summary), back: () => (back || home)(),
   fact: b => { const f = $('#fact'); f.hidden = !f.hidden; b.setAttribute('aria-expanded', !f.hidden); f.parentElement.classList.toggle('open', !f.hidden); if (!f.hidden) f.parentElement.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); },
   memo: b => memo(b.dataset.id),
-  kill: b => { if (!killArmed) { killArmed = true; b.textContent = 'Wirklich löschen? Nochmals tippen'; return; } store.remove(store.me.id); store.me ? home() : profiles(); },
+  kill: b => { if (!killArmed) { killArmed = true; hush(700); b.textContent = 'Wirklich löschen? Nochmals tippen'; return; } store.remove(store.me.id); store.me ? home() : profiles(); },
 };
+ui.addEventListener('click', e => { if (e.detail && early()) { e.preventDefault(); e.stopPropagation(); } }, true); // detail 0: Tastatur und Screenreader
 ui.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b) acts[b.dataset.act](b); else if (e.target.classList.contains('veil')) closeMemo(); });
 ui.addEventListener('keydown', e => { if (e.key === 'Escape') closeMemo(); });
 ui.addEventListener('error', e => { if (e.target.closest?.('.tease')) e.target.remove(); }, true); // ohne Netz: Funfact ohne Bild
@@ -331,14 +344,23 @@ ui.addEventListener('submit', e => {
 });
 ui.addEventListener('input', e => { const t = e.target; if (!t.dataset.note) return; const n = store.me.notes; if (t.value.trim()) n[t.dataset.note] = t.value; else delete n[t.dataset.note]; store.save(); });
 // Nach Grössenänderung der Karte unten: Land wieder in den sichtbaren Bereich rücken
-function refit() { if (!globe.focus || ui.querySelector('.fact.open')) return; measure(); const g = globe.byId.get(globe.focus); const my = run; globe.flyTo(g.c, { deg: viewDeg(g), ms: 450 }).then(() => { if (my === run) globe.onSettle?.(); }); }
-const vv = window.visualViewport;
+function refit(always) { if (!globe.focus || (!always && ui.querySelector('.fact.open'))) return; measure(); const g = globe.byId.get(globe.focus); const my = run; globe.flyTo(g.c, { deg: viewDeg(g), ms: 450 }).then(() => { if (my === run) globe.onSettle?.(); }); }
 // iOS verschiebt den sichtbaren Bereich erst nach dem Einblenden der Tastatur, darum auch auf «scroll» hören
+// Nur solange wirklich getippt wird: iOS meldet den alten Wert nach dem Schliessen noch eine Weile weiter
 function keyboard() {
-  const kb = Math.max(0, innerHeight - vv.height - vv.offsetTop), st = document.documentElement.style;
-  st.setProperty('--kb', (kb > 80 ? kb : 0) + 'px'); st.setProperty('--vt', Math.max(0, vv.offsetTop) + 'px');
+  const f = document.activeElement, typing = !!vv && ui.contains(f) && f.matches('input,textarea'), st = document.documentElement.style, old = kb + vt;
+  const open = typing ? Math.max(0, innerHeight - vv.height - vv.offsetTop) : 0;
+  vt = typing ? Math.max(0, vv.offsetTop) : 0; kb = open > 80 && !f.closest('.veil') ? open : 0; // hinter dem Notizfenster bleibt die Karte stehen
+  if (f?.closest?.('.veil')) { st.setProperty('--vt', vt + 'px'); vt = 0; } else st.setProperty('--vt', vt + 'px');
+  st.setProperty('--kb', kb + 'px'); if (kb + vt !== old) relayout();
 }
+// Erst nach der Bewegung der Karte unten (.25s) neu ausrichten
+let layT;
+function relayout() { clearTimeout(layT); const my = run; layT = setTimeout(() => { if (my === run) view?.(); }, 300); }
+let size = [innerWidth, innerHeight];
+addEventListener('resize', () => { const [w, h] = size; if (innerWidth === w && Math.abs(innerHeight - h) < 60) return; size = [innerWidth, innerHeight]; relayout(); });
 vv?.addEventListener('resize', () => { keyboard(); scrollTo(0, 0); }); vv?.addEventListener('scroll', keyboard);
+for (const t of ['focusin', 'focusout']) ui.addEventListener(t, () => setTimeout(keyboard));
 document.addEventListener('gesturestart', e => e.preventDefault());
 store.onError = () => toast('Speichern nicht möglich. Ist der private Modus aktiv?');
 
@@ -349,7 +371,7 @@ function sync() {
   if (sess?.exam && sess.key && screen !== 'sum') { const t = store.me.tests[sess.key]; if (JSON.stringify(t) !== JSON.stringify(sess.state)) return home(); sess.state = t; }
   if (screen === 'home') home();
 }
-addEventListener('storage', sync); addEventListener('pageshow', sync); document.addEventListener('visibilitychange', () => { if (!document.hidden) sync(); });
+addEventListener('storage', sync); addEventListener('pageshow', sync); document.addEventListener('visibilitychange', () => { if (document.hidden) return; sync(); if (screen === 'home' && shownDay !== today()) home(); }); // neuer Tag: Fälliges neu zählen
 
 // ---------- Start ----------
 try {

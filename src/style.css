@@ -90,3 +90,6 @@ details{font-size:15px;line-height:1.45}summary{font-weight:700;padding:6px 0;cu
 
 .same .sheet{animation:none}
 .cnt{height:44px;border-radius:22px;padding:0 13px;display:grid;place-items:center;font-weight:700;font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}.play.glass .cnt{background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0 4px}.play.glass .cnt::before{display:none}.who .verdict{margin-left:auto}
+
+/* Sehr schmale Geräte und vergrösserte iPhone-Anzeige */
+@media (max-width:350px){.sheet:not(.card){padding:14px 12px}h2{font-size:24px;hyphens:auto;overflow-wrap:anywhere}.who{gap:11px}.flag.lg{width:56px}.seg button{font-size:12px;letter-spacing:.02em;padding:0 2px}.btn.big{font-size:18px;padding:0 16px}.btn.big small,.btn.fresh small{font-size:13px}.btn.fresh{font-size:16px;padding:0 16px}.prompt h1{font-size:30px;overflow-wrap:anywhere;hyphens:auto}}

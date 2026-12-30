@@ -47,7 +47,7 @@ void main(){
 export class Earth {
   constructor(onReady) {
     this.canvas = document.createElement('canvas'); this.onReady = onReady; this.ready = false; this.img = {};
-    this.canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); this.ready = false; });
+    this.canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); this.ready = false; this.onReady(); });
     this.canvas.addEventListener('webglcontextrestored', () => this.#init());
     const load = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
     Promise.all([load('./ocean.jpg'), load('./land.jpg')]).then(([a, b]) => { this.img = { a, b }; this.#init(); }).catch(() => { /* ohne Bild bleibt die schlichte Karte */ });
